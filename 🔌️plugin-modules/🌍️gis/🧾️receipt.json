@@ -1,0 +1,13 @@
+{
+  "schema": "semio.plugin.component-receipt/v1",
+  "pluginId": "gis",
+  "packageId": "semio:gis",
+  "profile": "release",
+  "target": "wasm32-wasip2",
+  "wasmSha256": "995917bc926eabf4d3e820133aa9687b3e892acbd5f11f5dc234e4a1219d6e63",
+  "wasmBytes": 207177763,
+  "semanticDescriptorSha256": "b0f22cf3d711964fb86ff46db99a7e8358218a99b092c39a5bd1d6e44468a076",
+  "toolchain": "rustc 1.99.0-nightly (9f36de775bc636c8e88c31a173c2bcb6995956a0)",
+  "sourceTreeDigest": "736c4e757b903a04282aec70ef9e7059f2a15c917ba4a38bc61baaed9002c810",
+  "provenanceSha256": "2f19f1ad69c7f9a6c4e79b72678e2a1777a4045926182cd3e419f77cc0bc97a1"
+}
