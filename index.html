@@ -53,7 +53,11 @@
 </main>
 <footer data-en="Your documents stay in this browser. Map tiles come from OpenStreetMap and OpenFreeMap." data-de="Deine Dokumente bleiben in diesem Browser. Die Kartenkacheln kommen von OpenStreetMap und OpenFreeMap."></footer>
 <script>
-  const key = "semio.gis.start.language";
+  const store = "semio.os.config", schema = "os.config.ui-preferences";
+  const read = () => {
+    const config = JSON.parse(localStorage.getItem(store) ?? '{"version":1,"preferences":{}}');
+    return { config, log: JSON.parse(config.preferences[schema] ?? '{"version":1,"events":[]}') };
+  };
   const show = (language) => {
     document.documentElement.lang = language;
     for (const node of document.querySelectorAll("[data-en]")) node.textContent = node.dataset[language];
@@ -61,10 +65,15 @@
     for (const node of document.querySelectorAll("[data-language]")) node.setAttribute("aria-pressed", String(node.dataset.language === language));
   };
   let stored = null;
-  try { stored = localStorage.getItem(key); } catch {}
+  try { stored = read().log.events.findLast((event) => event.mutation === "setLocale")?.locale ?? null; } catch {}
   show(stored ?? (navigator.languages.find((tag) => /^(en|de)\b/i.test(tag)) ?? "en").slice(0, 2).toLowerCase());
   for (const node of document.querySelectorAll("[data-language]")) node.addEventListener("click", () => {
-    try { localStorage.setItem(key, node.dataset.language); } catch {}
+    try {
+      const { config, log } = read();
+      log.events.push({ mutation: "setLocale", locale: node.dataset.language });
+      config.preferences[schema] = JSON.stringify(log);
+      localStorage.setItem(store, JSON.stringify(config));
+    } catch {}
     show(node.dataset.language);
   });
 </script>

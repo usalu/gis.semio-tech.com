@@ -13322,7 +13322,7 @@
                 }
               }
             ],
-            "iconId": "eye",
+            "iconId": "image",
             "id": "setRenderMode",
             "inPalette": false,
             "kind": "view",
@@ -13428,7 +13428,7 @@
                 }
               }
             ],
-            "iconId": "eye",
+            "iconId": "paintbrush",
             "id": "setVectorStyle",
             "inPalette": false,
             "kind": "view",
@@ -13444,6 +13444,62 @@
             },
             "semantics": {
               "audience": "chrome",
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "magnet",
+            "id": "toggleSnapping",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Einrasten umschalten",
+                "en": "Toggle Snapping"
+              },
+              "reuse": {
+                "de": "Einrasten umschalten",
+                "en": "Toggle Snapping"
+              }
+            },
+            "semantics": {
+              "audience": "chrome",
+              "description": {
+                "native": {
+                  "de": "Schaltet in diesem Kartenfenster das Einrasten gezeichneter und gezogener Stützpunkte an nahen Stützpunkten ein oder aus.",
+                  "en": "Switches snapping of drawn and dragged vertices to nearby vertices on or off in this map window."
+                },
+                "reuse": {
+                  "de": "Schaltet in diesem Kartenfenster das Einrasten gezeichneter und gezogener Stützpunkte an nahen Stützpunkten ein oder aus.",
+                  "en": "Switches snapping of drawn and dragged vertices to nearby vertices on or off in this map window."
+                }
+              },
               "effects": {
                 "destructive": false,
                 "external": false,
@@ -13787,7 +13843,39 @@
             }
           },
           {
-            "args": [],
+            "args": [
+              {
+                "default": "",
+                "description": {
+                  "native": {
+                    "de": "West, Süd, Ost und Nord in Grad; leer passt die Auswahl ein.",
+                    "en": "West, south, east and north in degrees; empty frames the selection."
+                  },
+                  "reuse": {
+                    "de": "West, Süd, Ost und Nord in Grad; leer passt die Auswahl ein.",
+                    "en": "West, south, east and north in degrees; empty frames the selection."
+                  }
+                },
+                "id": "area",
+                "label": {
+                  "native": {
+                    "de": "Bereich",
+                    "en": "Area"
+                  },
+                  "reuse": {
+                    "de": "Bereich",
+                    "en": "Area"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              }
+            ],
             "category": "view",
             "iconId": "scan",
             "id": "fitSelection",
@@ -13950,7 +14038,7 @@
                 }
               }
             ],
-            "iconId": "eye",
+            "iconId": "layers",
             "id": "moveLayer",
             "inPalette": false,
             "kind": "view",
@@ -14194,7 +14282,7 @@
                 }
               }
             ],
-            "iconId": "eye",
+            "iconId": "sliders-horizontal",
             "id": "setLayerStrokeScale",
             "inPalette": false,
             "kind": "view",
@@ -16707,19 +16795,20 @@
           },
           {
             "args": [],
-            "iconId": "mouse-pointer-2",
-            "id": "clearSelection",
+            "category": "selection",
+            "iconId": "maximize-2",
+            "id": "selectAll",
             "inPalette": true,
-            "keys": "escape",
+            "keys": "mod+a",
             "kind": "interaction",
             "label": {
               "native": {
-                "de": "Auswahl aufheben",
-                "en": "Clear Selection"
+                "de": "Alles auswählen",
+                "en": "Select All"
               },
               "reuse": {
-                "de": "Auswahl aufheben",
-                "en": "Clear Selection"
+                "de": "Alles auswählen",
+                "en": "Select All"
               }
             },
             "semantics": {
@@ -16753,19 +16842,20 @@
           },
           {
             "args": [],
-            "iconId": "maximize-2",
-            "id": "selectAll",
+            "category": "selection",
+            "iconId": "mouse-pointer-2",
+            "id": "clearSelection",
             "inPalette": true,
-            "keys": "mod+a",
+            "keys": "escape",
             "kind": "interaction",
             "label": {
               "native": {
-                "de": "Alles auswählen",
-                "en": "Select All"
+                "de": "Auswahl aufheben",
+                "en": "Clear Selection"
               },
               "reuse": {
-                "de": "Alles auswählen",
-                "en": "Select All"
+                "de": "Auswahl aufheben",
+                "en": "Clear Selection"
               }
             },
             "semantics": {
@@ -17353,7 +17443,7 @@
               }
             ],
             "category": "document",
-            "iconId": "sparkles",
+            "iconId": "map-pin",
             "id": "patchPositions",
             "inPalette": true,
             "keybindings": [],
@@ -17473,7 +17563,7 @@
               }
             ],
             "category": "document",
-            "iconId": "sparkles",
+            "iconId": "waypoints",
             "id": "patchRoutes",
             "inPalette": true,
             "keybindings": [],
@@ -17590,7 +17680,7 @@
               }
             ],
             "category": "document",
-            "iconId": "sparkles",
+            "iconId": "waypoints",
             "id": "patchRoute",
             "inPalette": true,
             "keybindings": [],
@@ -17781,7 +17871,7 @@
               }
             ],
             "category": "document",
-            "iconId": "sparkles",
+            "iconId": "plus",
             "id": "addFeature",
             "inPalette": true,
             "keybindings": [],
@@ -17953,7 +18043,7 @@
               }
             ],
             "category": "document",
-            "iconId": "sparkles",
+            "iconId": "move",
             "id": "moveFeature",
             "inPalette": true,
             "keybindings": [],
@@ -18105,7 +18195,7 @@
               }
             ],
             "category": "document",
-            "iconId": "sparkles",
+            "iconId": "pencil",
             "id": "renameFeature",
             "inPalette": true,
             "keybindings": [],
@@ -18275,7 +18365,7 @@
               }
             ],
             "category": "document",
-            "iconId": "sparkles",
+            "iconId": "tag",
             "id": "setFeatureProperty",
             "inPalette": true,
             "keybindings": [],
@@ -18409,7 +18499,7 @@
               }
             ],
             "category": "document",
-            "iconId": "sparkles",
+            "iconId": "trash-2",
             "id": "deleteFeature",
             "inPalette": true,
             "keybindings": [],
@@ -18465,7 +18555,7 @@
           {
             "args": [],
             "category": "document",
-            "iconId": "sparkles",
+            "iconId": "trash-2",
             "id": "deleteSelection",
             "inPalette": true,
             "keybindings": [],
@@ -18626,7 +18716,7 @@
               }
             ],
             "category": "document",
-            "iconId": "sparkles",
+            "iconId": "pen-tool",
             "id": "drawFeature",
             "inPalette": true,
             "keybindings": [],
@@ -18863,7 +18953,7 @@
               }
             ],
             "category": "document",
-            "iconId": "sparkles",
+            "iconId": "spline",
             "id": "editVertex",
             "inPalette": true,
             "keybindings": [],
@@ -19074,7 +19164,7 @@
               }
             ],
             "category": "document",
-            "iconId": "sparkles",
+            "iconId": "palette",
             "id": "setFeatureStyle",
             "inPalette": true,
             "keybindings": [],
@@ -19130,7 +19220,7 @@
           {
             "args": [],
             "category": "document",
-            "iconId": "sparkles",
+            "iconId": "copy",
             "id": "duplicateSelection",
             "inPalette": true,
             "keybindings": [],
@@ -19184,6 +19274,568 @@
             }
           },
           {
+            "args": [
+              {
+                "default": "positions",
+                "id": "collection",
+                "label": {
+                  "native": {
+                    "de": "Sammlung",
+                    "en": "Collection"
+                  },
+                  "reuse": {
+                    "de": "Sammlung",
+                    "en": "Collection"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Positionen",
+                          "en": "Positions"
+                        },
+                        "reuse": {
+                          "de": "Positionen",
+                          "en": "Positions"
+                        }
+                      },
+                      "value": "positions"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Routen",
+                          "en": "Routes"
+                        },
+                        "reuse": {
+                          "de": "Routen",
+                          "en": "Routes"
+                        }
+                      },
+                      "value": "routes"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Regionen",
+                          "en": "Regions"
+                        },
+                        "reuse": {
+                          "de": "Regionen",
+                          "en": "Regions"
+                        }
+                      },
+                      "value": "regions"
+                    }
+                  ]
+                }
+              },
+              {
+                "default": "",
+                "id": "featureId",
+                "label": {
+                  "native": {
+                    "de": "Objekt",
+                    "en": "Feature"
+                  },
+                  "reuse": {
+                    "de": "Objekt",
+                    "en": "Feature"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": "",
+                "id": "key",
+                "label": {
+                  "native": {
+                    "de": "Attribut",
+                    "en": "Attribute"
+                  },
+                  "reuse": {
+                    "de": "Attribut",
+                    "en": "Attribute"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": "text",
+                "id": "kind",
+                "label": {
+                  "native": {
+                    "de": "Art",
+                    "en": "Kind"
+                  },
+                  "reuse": {
+                    "de": "Art",
+                    "en": "Kind"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Text",
+                          "en": "Text"
+                        },
+                        "reuse": {
+                          "de": "Text",
+                          "en": "Text"
+                        }
+                      },
+                      "value": "text"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Zahl",
+                          "en": "Number"
+                        },
+                        "reuse": {
+                          "de": "Zahl",
+                          "en": "Number"
+                        }
+                      },
+                      "value": "number"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Ja/Nein",
+                          "en": "Yes/No"
+                        },
+                        "reuse": {
+                          "de": "Ja/Nein",
+                          "en": "Yes/No"
+                        }
+                      },
+                      "value": "boolean"
+                    }
+                  ]
+                }
+              },
+              {
+                "default": "",
+                "id": "value",
+                "label": {
+                  "native": {
+                    "de": "Wert",
+                    "en": "Value"
+                  },
+                  "reuse": {
+                    "de": "Wert",
+                    "en": "Value"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              }
+            ],
+            "category": "document",
+            "iconId": "tags",
+            "id": "addFeatureProperty",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Attribut hinzufügen",
+                "en": "Add Attribute"
+              },
+              "reuse": {
+                "de": "Attribut hinzufügen",
+                "en": "Add Attribute"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Fügt einem Kartenobjekt ein neues Text-, Zahlen- oder Ja/Nein-Attribut hinzu.",
+                  "en": "Adds a new text, number or yes/no attribute to a map feature."
+                },
+                "reuse": {
+                  "de": "Fügt einem Kartenobjekt ein neues Text-, Zahlen- oder Ja/Nein-Attribut hinzu.",
+                  "en": "Adds a new text, number or yes/no attribute to a map feature."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "default": "positions",
+                "id": "collection",
+                "label": {
+                  "native": {
+                    "de": "Sammlung",
+                    "en": "Collection"
+                  },
+                  "reuse": {
+                    "de": "Sammlung",
+                    "en": "Collection"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Positionen",
+                          "en": "Positions"
+                        },
+                        "reuse": {
+                          "de": "Positionen",
+                          "en": "Positions"
+                        }
+                      },
+                      "value": "positions"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Routen",
+                          "en": "Routes"
+                        },
+                        "reuse": {
+                          "de": "Routen",
+                          "en": "Routes"
+                        }
+                      },
+                      "value": "routes"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Regionen",
+                          "en": "Regions"
+                        },
+                        "reuse": {
+                          "de": "Regionen",
+                          "en": "Regions"
+                        }
+                      },
+                      "value": "regions"
+                    }
+                  ]
+                }
+              },
+              {
+                "default": "",
+                "id": "featureId",
+                "label": {
+                  "native": {
+                    "de": "Objekt",
+                    "en": "Feature"
+                  },
+                  "reuse": {
+                    "de": "Objekt",
+                    "en": "Feature"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": "",
+                "id": "key",
+                "label": {
+                  "native": {
+                    "de": "Attribut",
+                    "en": "Attribute"
+                  },
+                  "reuse": {
+                    "de": "Attribut",
+                    "en": "Attribute"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              }
+            ],
+            "category": "document",
+            "iconId": "minus",
+            "id": "removeFeatureProperty",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Attribut entfernen",
+                "en": "Remove Attribute"
+              },
+              "reuse": {
+                "de": "Attribut entfernen",
+                "en": "Remove Attribute"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Entfernt ein Attribut eines Kartenobjekts.",
+                  "en": "Removes one attribute of a map feature."
+                },
+                "reuse": {
+                  "de": "Entfernt ein Attribut eines Kartenobjekts.",
+                  "en": "Removes one attribute of a map feature."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "default": "",
+                "id": "featureId",
+                "label": {
+                  "native": {
+                    "de": "Objekt",
+                    "en": "Feature"
+                  },
+                  "reuse": {
+                    "de": "Objekt",
+                    "en": "Feature"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": 2,
+                "description": {
+                  "native": {
+                    "de": "Ab 1 gezählt, zwischen den beiden Enden der Route.",
+                    "en": "Counted from 1, between the two ends of the route."
+                  },
+                  "reuse": {
+                    "de": "Ab 1 gezählt, zwischen den beiden Enden der Route.",
+                    "en": "Counted from 1, between the two ends of the route."
+                  }
+                },
+                "id": "vertex",
+                "label": {
+                  "native": {
+                    "de": "Stützpunktnummer",
+                    "en": "Vertex Number"
+                  },
+                  "reuse": {
+                    "de": "Stützpunktnummer",
+                    "en": "Vertex Number"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "integer": false,
+                  "kind": "number"
+                }
+              },
+              {
+                "default": "",
+                "id": "place",
+                "label": {
+                  "native": {
+                    "de": "Ort",
+                    "en": "Place"
+                  },
+                  "reuse": {
+                    "de": "Ort",
+                    "en": "Place"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              }
+            ],
+            "category": "document",
+            "iconId": "scissors",
+            "id": "splitRoute",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Route teilen",
+                "en": "Split Route"
+              },
+              "reuse": {
+                "de": "Route teilen",
+                "en": "Split Route"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Teilt eine Route an einem Stützpunkt zwischen ihren Enden; beide behalten ihre Attribute und ihren Stil.",
+                  "en": "Splits a route in two at a vertex between its ends; both keep its attributes and style."
+                },
+                "reuse": {
+                  "de": "Teilt eine Route an einem Stützpunkt zwischen ihren Enden; beide behalten ihre Attribute und ihren Stil.",
+                  "en": "Splits a route in two at a vertex between its ends; both keep its attributes and style."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "git-merge",
+            "id": "joinRoutes",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Routen verbinden",
+                "en": "Join Routes"
+              },
+              "reuse": {
+                "de": "Routen verbinden",
+                "en": "Join Routes"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Verbindet zwei ausgewählte Routen an ihren nächsten Enden; Attribute und Stil der ersten bleiben.",
+                  "en": "Joins two selected routes at their nearest ends, keeping the first one's attributes and style."
+                },
+                "reuse": {
+                  "de": "Verbindet zwei ausgewählte Routen an ihren nächsten Enden; Attribute und Stil der ersten bleiben.",
+                  "en": "Joins two selected routes at their nearest ends, keeping the first one's attributes and style."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
             "args": [],
             "category": "transfer",
             "iconId": "import",
@@ -19204,12 +19856,12 @@
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Fügt der Karte die Objekte einer GeoJSON-, GPX-, KML- oder CSV-Datei mit höchstens 256 KiB und 1.000 Objekten als einen widerrufbaren Schritt hinzu.",
-                  "en": "Adds the features of a GeoJSON, GPX, KML or CSV file of up to 256 KiB and 1,000 features to the map as one undoable step."
+                  "de": "Fügt der Karte die Objekte einer GeoJSON-, GPX-, KML- oder CSV-Datei mit höchstens 256 KB, 1.000 Objekten und 512 KB Objektdaten als einen widerrufbaren Schritt hinzu. Bereits vergebene Ids werden umbenannt.",
+                  "en": "Adds the features of a GeoJSON, GPX, KML or CSV file of at most 256 KB, 1,000 features and 512 KB of feature data to the map as one undoable step. Ids already in use are renamed."
                 },
                 "reuse": {
-                  "de": "Fügt der Karte die Objekte einer GeoJSON-, GPX-, KML- oder CSV-Datei mit höchstens 256 KiB und 1.000 Objekten als einen widerrufbaren Schritt hinzu.",
-                  "en": "Adds the features of a GeoJSON, GPX, KML or CSV file of up to 256 KiB and 1,000 features to the map as one undoable step."
+                  "de": "Fügt der Karte die Objekte einer GeoJSON-, GPX-, KML- oder CSV-Datei mit höchstens 256 KB, 1.000 Objekten und 512 KB Objektdaten als einen widerrufbaren Schritt hinzu. Bereits vergebene Ids werden umbenannt.",
+                  "en": "Adds the features of a GeoJSON, GPX, KML or CSV file of at most 256 KB, 1,000 features and 512 KB of feature data to the map as one undoable step. Ids already in use are renamed."
                 }
               },
               "effects": {
@@ -19371,23 +20023,23 @@
             "kind": "shell",
             "label": {
               "native": {
-                "de": "Kartendatei exportieren…",
-                "en": "Export Map File…"
+                "de": "Kartendatei exportieren",
+                "en": "Export Map File"
               },
               "reuse": {
-                "de": "Kartendatei exportieren…",
-                "en": "Export Map File…"
+                "de": "Kartendatei exportieren",
+                "en": "Export Map File"
               }
             },
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Lädt die Karte als GeoJSON, GPX, KML oder CSV oder als SVG-, PNG-, PDF- oder DWG-Zeichnung herunter. GPX kennt keine Flächen und keine Objekt-Ids.",
-                  "en": "Downloads the map as GeoJSON, GPX, KML or CSV, or as an SVG, PNG, PDF or DWG drawing. GPX has no areas and no feature ids."
+                  "de": "Lädt die Karte als GeoJSON, GPX, KML oder CSV oder als SVG-, PNG-, PDF- oder DWG-Zeichnung mit höchstens 1 MB herunter. GPX hält Flächen als geschlossene Tracks, kennt keine Objekt-Ids und behält nur Name, Kommentar, Beschreibung, Symbol und Art.",
+                  "en": "Downloads the map as GeoJSON, GPX, KML or CSV, or as an SVG, PNG, PDF or DWG drawing of at most 1 MB. GPX keeps areas as closed tracks, has no feature ids and keeps only name, comment, description, symbol and kind."
                 },
                 "reuse": {
-                  "de": "Lädt die Karte als GeoJSON, GPX, KML oder CSV oder als SVG-, PNG-, PDF- oder DWG-Zeichnung herunter. GPX kennt keine Flächen und keine Objekt-Ids.",
-                  "en": "Downloads the map as GeoJSON, GPX, KML or CSV, or as an SVG, PNG, PDF or DWG drawing. GPX has no areas and no feature ids."
+                  "de": "Lädt die Karte als GeoJSON, GPX, KML oder CSV oder als SVG-, PNG-, PDF- oder DWG-Zeichnung mit höchstens 1 MB herunter. GPX hält Flächen als geschlossene Tracks, kennt keine Objekt-Ids und behält nur Name, Kommentar, Beschreibung, Symbol und Art.",
+                  "en": "Downloads the map as GeoJSON, GPX, KML or CSV, or as an SVG, PNG, PDF or DWG drawing of at most 1 MB. GPX keeps areas as closed tracks, has no feature ids and keeps only name, comment, description, symbol and kind."
                 }
               },
               "effects": {
@@ -19663,7 +20315,7 @@
           {
             "args": [],
             "category": "inference",
-            "iconId": "code",
+            "iconId": "square-dashed",
             "id": "proposeBoundsRegion",
             "inPalette": true,
             "keybindings": [],
@@ -19842,34 +20494,34 @@
           {
             "args": [],
             "category": "edit",
-            "iconId": "copy",
-            "id": "copy",
+            "iconId": "scissors",
+            "id": "cut",
             "inPalette": true,
             "keybindings": [
               {
-                "chord": "mod+c"
+                "chord": "mod+x"
               }
             ],
             "kind": "clipboard",
             "label": {
               "native": {
-                "de": "Kopieren",
-                "en": "Copy"
+                "de": "Ausschneiden",
+                "en": "Cut"
               },
               "reuse": {
-                "de": "Kopieren",
-                "en": "Copy"
+                "de": "Ausschneiden",
+                "en": "Cut"
               }
             },
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Kopiert die aktuelle Auswahl des fokussierten Fensters in die Zwischenablage.",
-                  "en": "Copies the current selection of the focused window onto the workspace clipboard."
+                  "de": "Entfernt die aktuelle Auswahl aus dem Artefakt und legt sie in der Zwischenablage ab.",
+                  "en": "Removes the current selection from the artifact and puts it on the workspace clipboard."
                 },
                 "reuse": {
-                  "de": "Kopiert die aktuelle Auswahl des fokussierten Fensters in die Zwischenablage.",
-                  "en": "Copies the current selection of the focused window onto the workspace clipboard."
+                  "de": "Entfernt die aktuelle Auswahl aus dem Artefakt und legt sie in der Zwischenablage ab.",
+                  "en": "Removes the current selection from the artifact and puts it on the workspace clipboard."
                 }
               },
               "effects": {
@@ -19899,34 +20551,34 @@
           {
             "args": [],
             "category": "edit",
-            "iconId": "scissors",
-            "id": "cut",
+            "iconId": "copy",
+            "id": "copy",
             "inPalette": true,
             "keybindings": [
               {
-                "chord": "mod+x"
+                "chord": "mod+c"
               }
             ],
             "kind": "clipboard",
             "label": {
               "native": {
-                "de": "Ausschneiden",
-                "en": "Cut"
+                "de": "Kopieren",
+                "en": "Copy"
               },
               "reuse": {
-                "de": "Ausschneiden",
-                "en": "Cut"
+                "de": "Kopieren",
+                "en": "Copy"
               }
             },
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Entfernt die aktuelle Auswahl aus dem Artefakt und legt sie in der Zwischenablage ab.",
-                  "en": "Removes the current selection from the artifact and puts it on the workspace clipboard."
+                  "de": "Kopiert die aktuelle Auswahl des fokussierten Fensters in die Zwischenablage.",
+                  "en": "Copies the current selection of the focused window onto the workspace clipboard."
                 },
                 "reuse": {
-                  "de": "Entfernt die aktuelle Auswahl aus dem Artefakt und legt sie in der Zwischenablage ab.",
-                  "en": "Removes the current selection from the artifact and puts it on the workspace clipboard."
+                  "de": "Kopiert die aktuelle Auswahl des fokussierten Fensters in die Zwischenablage.",
+                  "en": "Copies the current selection of the focused window onto the workspace clipboard."
                 }
               },
               "effects": {
@@ -20350,12 +21002,12 @@
             "code": "gis.map.import.file",
             "label": {
               "native": {
-                "de": "Wähle eine vollständige Kartendatei mit höchstens 256 KiB.",
-                "en": "Choose one complete map file of 256 KiB or smaller."
+                "de": "Wähle eine vollständige Kartendatei mit höchstens 256 KB.",
+                "en": "Choose one complete map file of 256 KB or smaller."
               },
               "reuse": {
-                "de": "Wähle eine vollständige Kartendatei mit höchstens 256 KiB.",
-                "en": "Choose one complete map file of 256 KiB or smaller."
+                "de": "Wähle eine vollständige Kartendatei mit höchstens 256 KB.",
+                "en": "Choose one complete map file of 256 KB or smaller."
               }
             }
           },
@@ -20376,12 +21028,103 @@
             "code": "gis.map.import.invalid",
             "label": {
               "native": {
-                "de": "Die Datei kann nicht importiert werden: {detail}",
-                "en": "The file cannot be imported: {detail}"
+                "de": "Die Datei kann nicht gelesen werden; sie ist beschädigt oder hat nicht das Format ihres Namens. Technische Angabe: {detail}",
+                "en": "The file cannot be read; it is damaged or not in the format its name says. Technical detail: {detail}"
               },
               "reuse": {
-                "de": "Die Datei kann nicht importiert werden: {detail}",
-                "en": "The file cannot be imported: {detail}"
+                "de": "Die Datei kann nicht gelesen werden; sie ist beschädigt oder hat nicht das Format ihres Namens. Technische Angabe: {detail}",
+                "en": "The file cannot be read; it is damaged or not in the format its name says. Technical detail: {detail}"
+              }
+            }
+          },
+          {
+            "code": "gis.map.import.number",
+            "label": {
+              "native": {
+                "de": "Die Datei kann nicht importiert werden: „{value}“{at} ist keine Zahl.",
+                "en": "The file cannot be imported: \"{value}\"{at} is not a number."
+              },
+              "reuse": {
+                "de": "Die Datei kann nicht importiert werden: „{value}“{at} ist keine Zahl.",
+                "en": "The file cannot be imported: \"{value}\"{at} is not a number."
+              }
+            }
+          },
+          {
+            "code": "gis.map.import.coordinate",
+            "label": {
+              "native": {
+                "de": "Die Datei kann nicht importiert werden: „{value}“{at} ist keine Koordinate aus Länge, Breite und optionaler Höhe.",
+                "en": "The file cannot be imported: \"{value}\"{at} is not a coordinate of longitude, latitude and optional height."
+              },
+              "reuse": {
+                "de": "Die Datei kann nicht importiert werden: „{value}“{at} ist keine Koordinate aus Länge, Breite und optionaler Höhe.",
+                "en": "The file cannot be imported: \"{value}\"{at} is not a coordinate of longitude, latitude and optional height."
+              }
+            }
+          },
+          {
+            "code": "gis.map.import.shape",
+            "label": {
+              "native": {
+                "de": "Die Datei kann nicht importiert werden: „{value}“{at} ist kein WKT-POINT, -LINESTRING oder -POLYGON.",
+                "en": "The file cannot be imported: \"{value}\"{at} is not a WKT POINT, LINESTRING or POLYGON."
+              },
+              "reuse": {
+                "de": "Die Datei kann nicht importiert werden: „{value}“{at} ist kein WKT-POINT, -LINESTRING oder -POLYGON.",
+                "en": "The file cannot be imported: \"{value}\"{at} is not a WKT POINT, LINESTRING or POLYGON."
+              }
+            }
+          },
+          {
+            "code": "gis.map.import.columns",
+            "label": {
+              "native": {
+                "de": "Die Datei kann nicht importiert werden: Eine CSV-Datei braucht eine Kopfzeile mit Spalten für Breite (latitude) und Länge (longitude) oder eine Spalte wkt.",
+                "en": "The file cannot be imported: a CSV file needs a header row with latitude and longitude columns or a wkt column."
+              },
+              "reuse": {
+                "de": "Die Datei kann nicht importiert werden: Eine CSV-Datei braucht eine Kopfzeile mit Spalten für Breite (latitude) und Länge (longitude) oder eine Spalte wkt.",
+                "en": "The file cannot be imported: a CSV file needs a header row with latitude and longitude columns or a wkt column."
+              }
+            }
+          },
+          {
+            "code": "gis.map.import.root",
+            "label": {
+              "native": {
+                "de": "Die Datei kann nicht importiert werden: Sie ist keine {value}-Datei.",
+                "en": "The file cannot be imported: it is not a {value} file."
+              },
+              "reuse": {
+                "de": "Die Datei kann nicht importiert werden: Sie ist keine {value}-Datei.",
+                "en": "The file cannot be imported: it is not a {value} file."
+              }
+            }
+          },
+          {
+            "code": "gis.map.import.depth",
+            "label": {
+              "native": {
+                "de": "Die Datei kann nicht importiert werden: Ihre Elemente sind tiefer als {limit} Ebenen verschachtelt.",
+                "en": "The file cannot be imported: its elements nest deeper than {limit} levels."
+              },
+              "reuse": {
+                "de": "Die Datei kann nicht importiert werden: Ihre Elemente sind tiefer als {limit} Ebenen verschachtelt.",
+                "en": "The file cannot be imported: its elements nest deeper than {limit} levels."
+              }
+            }
+          },
+          {
+            "code": "gis.map.import.geometry",
+            "label": {
+              "native": {
+                "de": "Die Datei kann nicht importiert werden: Das Objekt „{feature}“ hat einen Eintrag „{entry}“, den keine Karte zeichnen kann.",
+                "en": "The file cannot be imported: feature \"{feature}\" has a \"{entry}\" that no map can draw."
+              },
+              "reuse": {
+                "de": "Die Datei kann nicht importiert werden: Das Objekt „{feature}“ hat einen Eintrag „{entry}“, den keine Karte zeichnen kann.",
+                "en": "The file cannot be imported: feature \"{feature}\" has a \"{entry}\" that no map can draw."
               }
             }
           },
@@ -20402,12 +21145,25 @@
             "code": "gis.map.import.features",
             "label": {
               "native": {
-                "de": "Die Datei überschreitet die Grenze eines Imports: {detail}",
-                "en": "The file is above the limit of one import: {detail}"
+                "de": "Die Datei enthält {count} Objekte; ein Import nimmt höchstens {limit} auf. Teile die Datei auf.",
+                "en": "The file holds {count} features; one import takes at most {limit}. Split the file."
               },
               "reuse": {
-                "de": "Die Datei überschreitet die Grenze eines Imports: {detail}",
-                "en": "The file is above the limit of one import: {detail}"
+                "de": "Die Datei enthält {count} Objekte; ein Import nimmt höchstens {limit} auf. Teile die Datei auf.",
+                "en": "The file holds {count} features; one import takes at most {limit}. Split the file."
+              }
+            }
+          },
+          {
+            "code": "gis.map.import.size",
+            "label": {
+              "native": {
+                "de": "Die Objekte der Datei belegen {size}; ein Import nimmt höchstens {limit} auf. Teile die Datei auf.",
+                "en": "The features of the file take {size}; one import takes at most {limit}. Split the file."
+              },
+              "reuse": {
+                "de": "Die Objekte der Datei belegen {size}; ein Import nimmt höchstens {limit} auf. Teile die Datei auf.",
+                "en": "The features of the file take {size}; one import takes at most {limit}. Split the file."
               }
             }
           },
@@ -20421,6 +21177,19 @@
               "reuse": {
                 "de": "Die Karte kann nicht exportiert werden: {detail}",
                 "en": "The map cannot be exported: {detail}"
+              }
+            }
+          },
+          {
+            "code": "gis.map.export.size",
+            "label": {
+              "native": {
+                "de": "Die Kartendatei würde {size} belegen; ein Export fasst höchstens {limit}. Lösche Objekte oder exportiere einen Teil.",
+                "en": "The map file would take {size}; one export holds at most {limit}. Delete features or export a part."
+              },
+              "reuse": {
+                "de": "Die Kartendatei würde {size} belegen; ein Export fasst höchstens {limit}. Lösche Objekte oder exportiere einen Teil.",
+                "en": "The map file would take {size}; one export holds at most {limit}. Delete features or export a part."
               }
             }
           },
@@ -20473,6 +21242,110 @@
               "reuse": {
                 "de": "Kein Objekt und keine Koordinate passt zu diesem Ort.",
                 "en": "No feature or coordinate matches this place."
+              }
+            }
+          },
+          {
+            "code": "gis.map.property-not-editable",
+            "label": {
+              "native": {
+                "de": "Das Objekt hat kein solches Attribut, das sich ändern oder entfernen lässt.",
+                "en": "The feature has no such attribute to change or remove."
+              },
+              "reuse": {
+                "de": "Das Objekt hat kein solches Attribut, das sich ändern oder entfernen lässt.",
+                "en": "The feature has no such attribute to change or remove."
+              }
+            }
+          },
+          {
+            "code": "gis.map.attribute-key-empty",
+            "label": {
+              "native": {
+                "de": "Gib dem Attribut einen Namen.",
+                "en": "Give the attribute a name."
+              },
+              "reuse": {
+                "de": "Gib dem Attribut einen Namen.",
+                "en": "Give the attribute a name."
+              }
+            }
+          },
+          {
+            "code": "gis.map.attribute-key-duplicate",
+            "label": {
+              "native": {
+                "de": "Das Objekt hat bereits ein Attribut mit diesem Namen.",
+                "en": "The feature already has an attribute with this name."
+              },
+              "reuse": {
+                "de": "Das Objekt hat bereits ein Attribut mit diesem Namen.",
+                "en": "The feature already has an attribute with this name."
+              }
+            }
+          },
+          {
+            "code": "gis.map.attribute-key-reserved",
+            "label": {
+              "native": {
+                "de": "Dieser Name ist für Id, Beschriftung, Geometrie oder Stil eines Objekts reserviert. Wähle einen anderen.",
+                "en": "This name is reserved for the id, label, geometry or style of a feature. Choose another one."
+              },
+              "reuse": {
+                "de": "Dieser Name ist für Id, Beschriftung, Geometrie oder Stil eines Objekts reserviert. Wähle einen anderen.",
+                "en": "This name is reserved for the id, label, geometry or style of a feature. Choose another one."
+              }
+            }
+          },
+          {
+            "code": "gis.map.attribute-key-long",
+            "label": {
+              "native": {
+                "de": "Ein Attributname hat höchstens 64 Bytes.",
+                "en": "An attribute name has at most 64 bytes."
+              },
+              "reuse": {
+                "de": "Ein Attributname hat höchstens 64 Bytes.",
+                "en": "An attribute name has at most 64 bytes."
+              }
+            }
+          },
+          {
+            "code": "gis.map.attribute-value-invalid",
+            "label": {
+              "native": {
+                "de": "Der Wert passt nicht zur Art: Schreibe eine Zahl oder Ja bzw. Nein.",
+                "en": "The value does not fit its kind: write a number, or yes or no."
+              },
+              "reuse": {
+                "de": "Der Wert passt nicht zur Art: Schreibe eine Zahl oder Ja bzw. Nein.",
+                "en": "The value does not fit its kind: write a number, or yes or no."
+              }
+            }
+          },
+          {
+            "code": "gis.map.route-split-invalid",
+            "label": {
+              "native": {
+                "de": "Wähle eine Route und einen Stützpunkt zwischen ihren Enden, um sie dort zu teilen.",
+                "en": "Select one route and a vertex between its two ends to split it there."
+              },
+              "reuse": {
+                "de": "Wähle eine Route und einen Stützpunkt zwischen ihren Enden, um sie dort zu teilen.",
+                "en": "Select one route and a vertex between its two ends to split it there."
+              }
+            }
+          },
+          {
+            "code": "gis.map.route-join-invalid",
+            "label": {
+              "native": {
+                "de": "Wähle genau zwei Routen aus, um sie zu verbinden.",
+                "en": "Select exactly two routes to join them."
+              },
+              "reuse": {
+                "de": "Wähle genau zwei Routen aus, um sie zu verbinden.",
+                "en": "Select exactly two routes to join them."
               }
             }
           }
@@ -20650,17 +21523,17 @@
           },
           {
             "action": {
-              "action": "copy",
-              "controllerId": "s.gis.gismap@1/*#editor"
-            },
-            "keys": "mod+c"
-          },
-          {
-            "action": {
               "action": "cut",
               "controllerId": "s.gis.gismap@1/*#editor"
             },
             "keys": "mod+x"
+          },
+          {
+            "action": {
+              "action": "copy",
+              "controllerId": "s.gis.gismap@1/*#editor"
+            },
+            "keys": "mod+c"
           },
           {
             "action": {
@@ -20741,17 +21614,17 @@
           },
           {
             "action": {
-              "action": "clearSelection",
-              "controllerId": "s.gis.gismap@1/*#editor"
-            },
-            "keys": "escape"
-          },
-          {
-            "action": {
               "action": "selectAll",
               "controllerId": "s.gis.gismap@1/*#editor"
             },
             "keys": "mod+a"
+          },
+          {
+            "action": {
+              "action": "clearSelection",
+              "controllerId": "s.gis.gismap@1/*#editor"
+            },
+            "keys": "escape"
           }
         ],
         "label": {
@@ -21735,19 +22608,20 @@
           },
           {
             "args": [],
-            "iconId": "mouse-pointer-2",
-            "id": "clearSelection",
+            "category": "selection",
+            "iconId": "maximize-2",
+            "id": "selectAll",
             "inPalette": true,
-            "keys": "escape",
+            "keys": "mod+a",
             "kind": "interaction",
             "label": {
               "native": {
-                "de": "Auswahl aufheben",
-                "en": "Clear Selection"
+                "de": "Alles auswählen",
+                "en": "Select All"
               },
               "reuse": {
-                "de": "Auswahl aufheben",
-                "en": "Clear Selection"
+                "de": "Alles auswählen",
+                "en": "Select All"
               }
             },
             "semantics": {
@@ -21781,19 +22655,20 @@
           },
           {
             "args": [],
-            "iconId": "maximize-2",
-            "id": "selectAll",
+            "category": "selection",
+            "iconId": "mouse-pointer-2",
+            "id": "clearSelection",
             "inPalette": true,
-            "keys": "mod+a",
+            "keys": "escape",
             "kind": "interaction",
             "label": {
               "native": {
-                "de": "Alles auswählen",
-                "en": "Select All"
+                "de": "Auswahl aufheben",
+                "en": "Clear Selection"
               },
               "reuse": {
-                "de": "Alles auswählen",
-                "en": "Select All"
+                "de": "Auswahl aufheben",
+                "en": "Clear Selection"
               }
             },
             "semantics": {
@@ -22458,17 +23333,17 @@
           },
           {
             "action": {
-              "action": "clearSelection",
-              "controllerId": "s.gis.gismap@1/*#viewer"
-            },
-            "keys": "escape"
-          },
-          {
-            "action": {
               "action": "selectAll",
               "controllerId": "s.gis.gismap@1/*#viewer"
             },
             "keys": "mod+a"
+          },
+          {
+            "action": {
+              "action": "clearSelection",
+              "controllerId": "s.gis.gismap@1/*#viewer"
+            },
+            "keys": "escape"
           }
         ],
         "label": {
@@ -26435,19 +27310,20 @@
           },
           {
             "args": [],
-            "iconId": "mouse-pointer-2",
-            "id": "clearSelection",
+            "category": "selection",
+            "iconId": "maximize-2",
+            "id": "selectAll",
             "inPalette": true,
-            "keys": "escape",
+            "keys": "mod+a",
             "kind": "interaction",
             "label": {
               "native": {
-                "de": "Auswahl aufheben",
-                "en": "Clear Selection"
+                "de": "Alles auswählen",
+                "en": "Select All"
               },
               "reuse": {
-                "de": "Auswahl aufheben",
-                "en": "Clear Selection"
+                "de": "Alles auswählen",
+                "en": "Select All"
               }
             },
             "semantics": {
@@ -26481,19 +27357,20 @@
           },
           {
             "args": [],
-            "iconId": "maximize-2",
-            "id": "selectAll",
+            "category": "selection",
+            "iconId": "mouse-pointer-2",
+            "id": "clearSelection",
             "inPalette": true,
-            "keys": "mod+a",
+            "keys": "escape",
             "kind": "interaction",
             "label": {
               "native": {
-                "de": "Alles auswählen",
-                "en": "Select All"
+                "de": "Auswahl aufheben",
+                "en": "Clear Selection"
               },
               "reuse": {
-                "de": "Alles auswählen",
-                "en": "Select All"
+                "de": "Auswahl aufheben",
+                "en": "Clear Selection"
               }
             },
             "semantics": {
@@ -28462,12 +29339,12 @@
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Importiert ein WGS84-Esri-ASCII-Raster (.asc, bis zu 256 KiB) mit Höhen in Metern. Ersetzt das aktuelle Höhenraster.",
-                  "en": "Imports a WGS84 Esri ASCII Grid (.asc, up to 256 KiB) with elevations in metres. Replaces the current elevation grid."
+                  "de": "Importiert ein Esri-ASCII-Raster (.asc, bis zu 16 MB) mit Höhen in Metern, in WGS84-Grad oder projizierten Metern. Raster mit mehr als 129 Punkten pro Achse werden neu abgetastet. Ersetzt das aktuelle Höhenraster.",
+                  "en": "Imports an Esri ASCII Grid (.asc, up to 16 MB) with elevations in metres, in WGS84 degrees or projected metres. Grids above 129 samples per axis are resampled. Replaces the current elevation grid."
                 },
                 "reuse": {
-                  "de": "Importiert ein WGS84-Esri-ASCII-Raster (.asc, bis zu 256 KiB) mit Höhen in Metern. Ersetzt das aktuelle Höhenraster.",
-                  "en": "Imports a WGS84 Esri ASCII Grid (.asc, up to 256 KiB) with elevations in metres. Replaces the current elevation grid."
+                  "de": "Importiert ein Esri-ASCII-Raster (.asc, bis zu 16 MB) mit Höhen in Metern, in WGS84-Grad oder projizierten Metern. Raster mit mehr als 129 Punkten pro Achse werden neu abgetastet. Ersetzt das aktuelle Höhenraster.",
+                  "en": "Imports an Esri ASCII Grid (.asc, up to 16 MB) with elevations in metres, in WGS84 degrees or projected metres. Grids above 129 samples per axis are resampled. Replaces the current elevation grid."
                 }
               },
               "effects": {
@@ -28856,7 +29733,7 @@
                 "schema": {
                   "integer": true,
                   "kind": "number",
-                  "max": 262144
+                  "max": 16777216
                 }
               },
               {
@@ -28899,12 +29776,12 @@
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Lädt ein WGS84-Esri-ASCII-Raster aus einer ausgewählten lokalen Datei und ersetzt das aktuelle Höhenraster.",
-                  "en": "Loads a WGS84 Esri ASCII Grid from a selected local file, replacing the current elevation grid."
+                  "de": "Lädt ein Esri-ASCII-Raster aus einer ausgewählten lokalen Datei und ersetzt das aktuelle Höhenraster.",
+                  "en": "Loads an Esri ASCII Grid from a selected local file, replacing the current elevation grid."
                 },
                 "reuse": {
-                  "de": "Lädt ein WGS84-Esri-ASCII-Raster aus einer ausgewählten lokalen Datei und ersetzt das aktuelle Höhenraster.",
-                  "en": "Loads a WGS84 Esri ASCII Grid from a selected local file, replacing the current elevation grid."
+                  "de": "Lädt ein Esri-ASCII-Raster aus einer ausgewählten lokalen Datei und ersetzt das aktuelle Höhenraster.",
+                  "en": "Loads an Esri ASCII Grid from a selected local file, replacing the current elevation grid."
                 }
               },
               "effects": {
@@ -29161,12 +30038,12 @@
             "kind": "shell",
             "label": {
               "native": {
-                "de": "Geländedatei exportieren…",
-                "en": "Export Terrain File…"
+                "de": "Geländedatei exportieren",
+                "en": "Export Terrain File"
               },
               "reuse": {
-                "de": "Geländedatei exportieren…",
-                "en": "Export Terrain File…"
+                "de": "Geländedatei exportieren",
+                "en": "Export Terrain File"
               }
             },
             "semantics": {
@@ -29667,34 +30544,34 @@
           {
             "args": [],
             "category": "edit",
-            "iconId": "copy",
-            "id": "copy",
+            "iconId": "scissors",
+            "id": "cut",
             "inPalette": true,
             "keybindings": [
               {
-                "chord": "mod+c"
+                "chord": "mod+x"
               }
             ],
             "kind": "clipboard",
             "label": {
               "native": {
-                "de": "Kopieren",
-                "en": "Copy"
+                "de": "Ausschneiden",
+                "en": "Cut"
               },
               "reuse": {
-                "de": "Kopieren",
-                "en": "Copy"
+                "de": "Ausschneiden",
+                "en": "Cut"
               }
             },
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Kopiert die aktuelle Auswahl des fokussierten Fensters in die Zwischenablage.",
-                  "en": "Copies the current selection of the focused window onto the workspace clipboard."
+                  "de": "Entfernt die aktuelle Auswahl aus dem Artefakt und legt sie in der Zwischenablage ab.",
+                  "en": "Removes the current selection from the artifact and puts it on the workspace clipboard."
                 },
                 "reuse": {
-                  "de": "Kopiert die aktuelle Auswahl des fokussierten Fensters in die Zwischenablage.",
-                  "en": "Copies the current selection of the focused window onto the workspace clipboard."
+                  "de": "Entfernt die aktuelle Auswahl aus dem Artefakt und legt sie in der Zwischenablage ab.",
+                  "en": "Removes the current selection from the artifact and puts it on the workspace clipboard."
                 }
               },
               "effects": {
@@ -29724,34 +30601,34 @@
           {
             "args": [],
             "category": "edit",
-            "iconId": "scissors",
-            "id": "cut",
+            "iconId": "copy",
+            "id": "copy",
             "inPalette": true,
             "keybindings": [
               {
-                "chord": "mod+x"
+                "chord": "mod+c"
               }
             ],
             "kind": "clipboard",
             "label": {
               "native": {
-                "de": "Ausschneiden",
-                "en": "Cut"
+                "de": "Kopieren",
+                "en": "Copy"
               },
               "reuse": {
-                "de": "Ausschneiden",
-                "en": "Cut"
+                "de": "Kopieren",
+                "en": "Copy"
               }
             },
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Entfernt die aktuelle Auswahl aus dem Artefakt und legt sie in der Zwischenablage ab.",
-                  "en": "Removes the current selection from the artifact and puts it on the workspace clipboard."
+                  "de": "Kopiert die aktuelle Auswahl des fokussierten Fensters in die Zwischenablage.",
+                  "en": "Copies the current selection of the focused window onto the workspace clipboard."
                 },
                 "reuse": {
-                  "de": "Entfernt die aktuelle Auswahl aus dem Artefakt und legt sie in der Zwischenablage ab.",
-                  "en": "Removes the current selection from the artifact and puts it on the workspace clipboard."
+                  "de": "Kopiert die aktuelle Auswahl des fokussierten Fensters in die Zwischenablage.",
+                  "en": "Copies the current selection of the focused window onto the workspace clipboard."
                 }
               },
               "effects": {
@@ -30175,12 +31052,12 @@
             "code": "gis.terrain.import.size",
             "label": {
               "native": {
-                "de": "Wähle eine vollständige ASCII-Rasterdatei mit höchstens 256 KiB.",
-                "en": "Choose a complete ASCII Grid file of 256 KiB or smaller."
+                "de": "Wähle eine vollständige ASCII-Rasterdatei mit höchstens 16 MB.",
+                "en": "Choose a complete ASCII Grid file of 16 MB or smaller."
               },
               "reuse": {
-                "de": "Wähle eine vollständige ASCII-Rasterdatei mit höchstens 256 KiB.",
-                "en": "Choose a complete ASCII Grid file of 256 KiB or smaller."
+                "de": "Wähle eine vollständige ASCII-Rasterdatei mit höchstens 16 MB.",
+                "en": "Choose a complete ASCII Grid file of 16 MB or smaller."
               }
             }
           },
@@ -30201,12 +31078,12 @@
             "code": "gis.terrain.import.bounds",
             "label": {
               "native": {
-                "de": "Die Ausdehnung des ASCII-Rasters muss in WGS84-Längen- und Breitengraden angegeben sein.",
-                "en": "The ASCII Grid extent must be in WGS84 longitude and latitude degrees."
+                "de": "Die Ausdehnung des ASCII-Rasters ist keine gültige Fläche.",
+                "en": "The extent of the ASCII Grid is not a valid area."
               },
               "reuse": {
-                "de": "Die Ausdehnung des ASCII-Rasters muss in WGS84-Längen- und Breitengraden angegeben sein.",
-                "en": "The ASCII Grid extent must be in WGS84 longitude and latitude degrees."
+                "de": "Die Ausdehnung des ASCII-Rasters ist keine gültige Fläche.",
+                "en": "The extent of the ASCII Grid is not a valid area."
               }
             }
           },
@@ -30214,12 +31091,12 @@
             "code": "gis.terrain.import.dimensions",
             "label": {
               "native": {
-                "de": "Wähle ein Höhenraster mit 2 bis 129 Rasterpunkten pro Achse.",
-                "en": "Choose an elevation grid with 2 to 129 samples on each axis."
+                "de": "Wähle ein Höhenraster mit mindestens 2 Rasterpunkten pro Achse.",
+                "en": "Choose an elevation grid with at least 2 samples on each axis."
               },
               "reuse": {
-                "de": "Wähle ein Höhenraster mit 2 bis 129 Rasterpunkten pro Achse.",
-                "en": "Choose an elevation grid with 2 to 129 samples on each axis."
+                "de": "Wähle ein Höhenraster mit mindestens 2 Rasterpunkten pro Achse.",
+                "en": "Choose an elevation grid with at least 2 samples on each axis."
               }
             }
           },
@@ -30227,12 +31104,12 @@
             "code": "gis.terrain.import.samples",
             "label": {
               "native": {
-                "de": "Gib die angegebene Anzahl von Höhenwerten in Metern mit Millimetergenauigkeit an.",
-                "en": "Supply the declared number of samples in metres with exact millimetre precision."
+                "de": "Gib die angegebene Anzahl endlicher Höhenwerte in Metern an, zwischen -2147483 und 2147483.",
+                "en": "Supply the declared number of finite heights in metres, between -2147483 and 2147483."
               },
               "reuse": {
-                "de": "Gib die angegebene Anzahl von Höhenwerten in Metern mit Millimetergenauigkeit an.",
-                "en": "Supply the declared number of samples in metres with exact millimetre precision."
+                "de": "Gib die angegebene Anzahl endlicher Höhenwerte in Metern an, zwischen -2147483 und 2147483.",
+                "en": "Supply the declared number of finite heights in metres, between -2147483 and 2147483."
               }
             }
           },
@@ -31354,17 +32231,17 @@
           },
           {
             "action": {
-              "action": "copy",
-              "controllerId": "s.gis.gisterrain@1/*#editor"
-            },
-            "keys": "mod+c"
-          },
-          {
-            "action": {
               "action": "cut",
               "controllerId": "s.gis.gisterrain@1/*#editor"
             },
             "keys": "mod+x"
+          },
+          {
+            "action": {
+              "action": "copy",
+              "controllerId": "s.gis.gisterrain@1/*#editor"
+            },
+            "keys": "mod+c"
           },
           {
             "action": {
@@ -31455,17 +32332,17 @@
           },
           {
             "action": {
-              "action": "clearSelection",
-              "controllerId": "s.gis.gisterrain@1/*#editor"
-            },
-            "keys": "escape"
-          },
-          {
-            "action": {
               "action": "selectAll",
               "controllerId": "s.gis.gisterrain@1/*#editor"
             },
             "keys": "mod+a"
+          },
+          {
+            "action": {
+              "action": "clearSelection",
+              "controllerId": "s.gis.gisterrain@1/*#editor"
+            },
+            "keys": "escape"
           }
         ],
         "label": {
