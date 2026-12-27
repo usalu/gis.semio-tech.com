@@ -15,12 +15,11 @@
     <style>html{color-scheme:light dark}html,body,#root{height:var(--ui-available-height,100dvh);margin:0}body{background-color:#f7f3e3;color:#001117}html.dark body{background-color:#001117;color:#f7f3e3}html:not([data-semio-styled]) body{visibility:hidden}</style>
     <script>(function(){var d=document.documentElement,m=window.matchMedia("(prefers-color-scheme: dark)");var a=null;try{var c=JSON.parse(localStorage.getItem("semio.os.config")||"null");var l=c&&c.preferences&&c.preferences["os.config.ui-preferences"];var g=l?JSON.parse(l):null;if(g&&g.version===1&&g.events&&g.events.length){for(var i=0;i<g.events.length;i++){var e=g.events[i];if(e&&e.mutation==="setAppearance")a=e.appearance||null}}}catch(e){}var dark=a==="dark"||(a!=="light"&&m.matches);d.classList.toggle("dark",dark);d.dataset.uiAppearance=dark?"dark":"light";d.style.colorScheme=dark?"dark":"light";if(document.body){document.body.style.colorScheme=dark?"dark":"light";document.body.style.backgroundColor=dark?"#001117":"#f7f3e3";document.body.style.color=dark?"#f7f3e3":"#001117";}})();</script>
     <script>(function(){try{var c=JSON.parse(localStorage.getItem("semio.os.config")||"null");var l=c&&c.preferences&&c.preferences["os.config.ui-preferences"];var g=l?JSON.parse(l):null;if(!g||g.version!==1||!g.events)return;var id=null,themes={};for(var i=0;i<g.events.length;i++){var e=g.events[i];if(!e)continue;if(e.mutation==="setTheme")id=e.themeId||null;if(e.mutation==="setCustomTheme"){if(e.theme)themes[e.themeId]=e.theme;else delete themes[e.themeId]}}var stored=id?themes[id]:null;var t=stored&&stored.config;if(!t||!t.colors)return;var d=document.documentElement;var dark=d.classList.contains("dark");for(var k in t.colors){d.style.setProperty("--color-"+k.replace(/_/g,"-"),t.colors[k])}if(t.spacing)for(var s in t.spacing){d.style.setProperty("--spacing-"+s.replace(/_/g,"-"),t.spacing[s])}d.dataset.uiTheme=id;var appearance=t.appearances&&t.appearances[dark?"dark":"light"];var chrome=appearance&&appearance.chrome;function resolveSimple(ref){return ref&&ref.token&&t.colors[ref.token]?t.colors[ref.token]:undefined}var base=chrome&&resolveSimple(chrome.base);var fg=chrome&&resolveSimple(chrome.foreground);if(document.body){if(base)document.body.style.backgroundColor=base;if(fg)document.body.style.color=fg}}catch(e){}})();</script>
-    <script type="module" crossorigin src="/assets/entry-DvMYlp6E.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/chunk--b8GrhpH.js">
-    <link rel="modulepreload" crossorigin href="/assets/chunk-Bk_HUInH.js">
-    <link rel="modulepreload" crossorigin href="/assets/chunk-i8vUS5Cw.js">
+    <script type="module" crossorigin src="/assets/entry-DwkdAz43.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/chunk-C-0nBrAp.js">
     <link rel="stylesheet" crossorigin href="/assets/asset-BnuhLJ6X.css">
-    <link rel="stylesheet" crossorigin href="/assets/asset-CtZeoiCM.css">
+    <link rel="stylesheet" crossorigin href="/assets/asset-DkYFH4YE.css">
+    <meta name="semio-extension-store" content="static">
   </head>
   <body>
     <script>(function replaceRefusedStorage(scope) {
@@ -82,6 +81,8 @@
     overlay.lang = languages[0];
   const card = element("div", "width:min(28rem,90vw);padding:16px;border:1px solid;border-radius:8px;background:Canvas;color:CanvasText", overlay), heading = element("p", "margin:0 0 8px", card), missing = lacking(config.requirements, scope);
   if (missing.length > 0) {
+    page.documentElement.setAttribute("data-semio-browser-support", "none");
+    overlay.setAttribute("data-semio", "unsupported-browser");
     overlay.setAttribute("role", "alert");
     heading.textContent = text("unsupported", { missing: (language) => missing.map((name) => config.languages[language].requirements[name]).join(", ") });
     return;
@@ -106,12 +107,12 @@
     render();
   };
   render();
-  const resources = new scope.PerformanceObserver((list) => {
+  const resources = typeof scope.PerformanceObserver === "function" ? new scope.PerformanceObserver((list) => {
     for (const entry of list.getEntries())
       if (entry.initiatorType !== "fetch")
         count(entry.name, null);
-  });
-  resources.observe({ type: "resource", buffered: !0 });
+  }) : void 0;
+  resources?.observe({ type: "resource", buffered: !0 });
   const port = typeof scope.BroadcastChannel === "function" ? new scope.BroadcastChannel(config.channel) : null, fail = () => {
     overlay.setAttribute("role", "alert");
     overlay.style.cssText = full;
@@ -122,8 +123,9 @@
     reload.textContent = text("reload");
     reload.onclick = () => scope.location.reload();
     stop();
-  }, failedScript = (event) => {
-    if (event.target?.tagName === "SCRIPT")
+  }, failedAsset = (event) => {
+    const target = event.target;
+    if (target?.tagName === "SCRIPT" || target?.tagName === "LINK" && target.relList.contains("stylesheet"))
       fail();
   };
   if (port)
@@ -133,7 +135,7 @@
       else
         count(event.data.url, event.data.loaded);
     };
-  scope.addEventListener("error", failedScript, !0);
+  scope.addEventListener("error", failedAsset, !0);
   const watch = new scope.MutationObserver(() => {
     if (page.querySelector(config.ready)) {
       stop();
@@ -144,11 +146,11 @@
   watch.observe(page.documentElement, { subtree: !0, childList: !0 });
   function stop() {
     watch.disconnect();
-    resources.disconnect();
+    resources?.disconnect();
     port?.close();
-    scope.removeEventListener("error", failedScript, !0);
+    scope.removeEventListener("error", failedAsset, !0);
   }
-})({files:[["assets/chunk--b8GrhpH.js",8901],["assets/chunk-BMsWojm_.js",9219],["assets/chunk-Bk_HUInH.js",84159],["assets/chunk-DmuX7NBJ.js",44120],["assets/chunk-i8vUS5Cw.js",3218741],["assets/chunk-riGVem5v.js",4017285],["assets/entry-DvMYlp6E.js",129281],["🔌️plugin-modules/🌍️gis/semio_hub_gis_component.core.wasm.gz.bin",33190146],["🔌️plugin-modules/🌍️gis/semio_hub_gis_component.core2.wasm.gz.bin",542],["🔌️plugin-modules/🌍️gis/semio_hub_gis_component.core3.wasm.gz.bin",325]],requirements:["webassembly","jspi","workers","decompression","webgl2","secure-context"],ready:"#root [data-ui-node-id], #root [data-semio-window-fault], #root [data-plugin-recovery], #root [data-shell-route-not-found], #root [data-semio-bootstrap-status][role=alert]",channel:"semio.boot-progress",languages:{"en":{"loading":"Loading {title}","amount":"{loaded} of {total} MB","unsupported":"This browser cannot run {title}. Missing: {missing}. Use a current version of Chrome or Edge.","failed":"Loading {title} failed. Check the connection and reload.","reload":"Reload","requirements":{"webassembly":"WebAssembly","jspi":"WebAssembly JavaScript Promise Integration (JSPI)","workers":"Web Workers","decompression":"DecompressionStream","webgl2":"WebGL 2","secure-context":"a secure connection (HTTPS)"}},"de":{"loading":"{title} wird geladen","amount":"{loaded} von {total} MB","unsupported":"Dieser Browser kann {title} nicht ausführen. Es fehlt: {missing}. Verwenden Sie eine aktuelle Version von Chrome oder Edge.","failed":"{title} konnte nicht geladen werden. Prüfen Sie die Verbindung und laden Sie neu.","reload":"Neu laden","requirements":{"webassembly":"WebAssembly","jspi":"WebAssembly JavaScript Promise Integration (JSPI)","workers":"Web Workers","decompression":"DecompressionStream","webgl2":"WebGL 2","secure-context":"eine sichere Verbindung (HTTPS)"}}}},window,function bootLanguages(preferred, offered) {
+})({files:[["assets/chunk-C-0nBrAp.js",3356130],["assets/chunk-ZZRapNge.js",4509368],["assets/entry-DwkdAz43.js",133941],["🔌️plugin-modules/🌍️gis/semio_hub_gis_component.core.wasm.gz.bin",33606484],["🔌️plugin-modules/🌍️gis/semio_hub_gis_component.core2.wasm.gz.bin",542],["🔌️plugin-modules/🌍️gis/semio_hub_gis_component.core3.wasm.gz.bin",325]],requirements:["webassembly","jspi","workers","decompression","webgl2","secure-context"],ready:"#root [data-ui-node-id], #root [data-semio-window-fault], #root [data-plugin-recovery], #root [data-shell-route-not-found], #root [data-semio-bootstrap-status][role=alert]",channel:"semio.boot-progress",languages:{"en":{"loading":"Loading {title}","amount":"{loaded} of {total} MB","unsupported":"This browser cannot run {title} because it lacks {missing}. Try Chrome 137, Edge 137, Firefox 153, Safari 27, or a later version.","failed":"Loading {title} failed. Check the connection and reload.","reload":"Reload","requirements":{"webassembly":"WebAssembly","jspi":"WebAssembly JavaScript Promise Integration (JSPI)","workers":"Web Workers","decompression":"DecompressionStream","webgl2":"WebGL 2","secure-context":"a secure connection (HTTPS)"}},"de":{"loading":"{title} wird geladen","amount":"{loaded} von {total} MB","unsupported":"Dieser Browser kann {title} nicht ausführen, da {missing} fehlt. Verwenden Sie Chrome 137, Edge 137, Firefox 153, Safari 27 oder eine neuere Version.","failed":"{title} konnte nicht geladen werden. Prüfen Sie die Verbindung und laden Sie neu.","reload":"Neu laden","requirements":{"webassembly":"WebAssembly","jspi":"WebAssembly JavaScript Promise Integration (JSPI)","workers":"Web Workers","decompression":"DecompressionStream","webgl2":"WebGL 2","secure-context":"eine sichere Verbindung (HTTPS)"}}}},window,function bootLanguages(preferred, offered) {
   for (const tag of preferred) {
     const language = String(tag).toLowerCase().split("-")[0];
     if (offered.indexOf(language) >= 0)

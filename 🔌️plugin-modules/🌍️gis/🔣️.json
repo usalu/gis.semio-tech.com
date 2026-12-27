@@ -360,6 +360,25 @@
         }
       },
       {
+        "bodyKey": "gis2d.play.table",
+        "children": [],
+        "group": "workbench",
+        "kind": {
+          "id": "gis2d-table",
+          "kind": "app"
+        },
+        "label": {
+          "native": {
+            "de": "Tabelle",
+            "en": "Table"
+          },
+          "reuse": {
+            "de": "Tabelle",
+            "en": "Table"
+          }
+        }
+      },
+      {
         "bodyKey": "framework.body.history",
         "children": [],
         "group": "settings",
@@ -517,166 +536,6 @@
         "payload": {
           "codecs": [
             {
-              "artifactKind": "s.stdio.avi",
-              "definitionIdentity": "s.stdio.avi",
-              "descriptorCodecId": "s.stdio.avi.standard.1-0.codec.native-document.v1",
-              "extension": "semio",
-              "factoryId": "stdio.native.avi.v1",
-              "packSchemaHash": "9cf1539f213640bf8dadec0ecea48e514389221e3c2bd94ce22784d0f6f0b640",
-              "runtimeCapabilityId": "s.stdio.avi.standard.1-0.codec.codec-stdio-avi-extension-semio.v1",
-              "schema": "stdio.avi"
-            },
-            {
-              "artifactKind": "s.stdio.bcf",
-              "definitionIdentity": "s.stdio.bcf",
-              "descriptorCodecId": "s.stdio.bcf.standard.2-1.codec.native-document.v1",
-              "extension": "semio",
-              "factoryId": "stdio.native.bcf.v1",
-              "packSchemaHash": "3db82c280974ca9d731e2e307793fa20f8dec869248743cfc9c2e83c7b06c4d0",
-              "runtimeCapabilityId": "s.stdio.bcf.standard.2-1.codec.codec-stdio-bcf-extension-semio.v1",
-              "schema": "stdio.bcf"
-            },
-            {
-              "artifactKind": "s.stdio.bmp",
-              "definitionIdentity": "s.stdio.bmp",
-              "descriptorCodecId": "s.stdio.bmp.standard.v3.codec.native-document.v1",
-              "extension": "bmp",
-              "factoryId": "stdio.native.bmp.v1",
-              "packSchemaHash": "2a06f793b2efde7a3cce95eacb152fe562bc4ce3e7ad4ebb7e41c624a5c56f78",
-              "runtimeCapabilityId": "s.stdio.bmp.standard.v3.codec.codec-stdio-bmp-extension-bmp.v1",
-              "schema": "stdio.bmp"
-            },
-            {
-              "artifactKind": "s.stdio.csv",
-              "definitionIdentity": "s.stdio.csv",
-              "descriptorCodecId": "s.stdio.csv.standard.rfc4180.codec.native-document.v1",
-              "extension": "csv",
-              "factoryId": "stdio.native.csv.v1",
-              "packSchemaHash": "a5b7db2820045d52235b1443d8f75fd4fb1dc1029408e501d2132ae7e7912623",
-              "runtimeCapabilityId": "s.stdio.csv.standard.rfc4180.codec.codec-stdio-csv-extension-csv.v1",
-              "schema": "stdio.csv"
-            },
-            {
-              "artifactKind": "s.stdio.deflate",
-              "definitionIdentity": "s.stdio.deflate",
-              "descriptorCodecId": "s.stdio.deflate.standard.rfc1950.codec.native-document.v1",
-              "extension": "zz",
-              "factoryId": "stdio.native.deflate.v1",
-              "packSchemaHash": "8fb3ab47840a0b86ee612f4dae7b1922f080bb881d24fd691b1cb08b2bcd8035",
-              "runtimeCapabilityId": "s.stdio.deflate.standard.rfc1950.codec.codec-stdio-deflate-extension-zz.v1",
-              "schema": "stdio.deflate"
-            },
-            {
-              "artifactKind": "s.stdio.docx",
-              "definitionIdentity": "s.stdio.docx",
-              "descriptorCodecId": "s.stdio.docx.standard.ecma-376.codec.native-document.v1",
-              "extension": "docx",
-              "factoryId": "stdio.native.docx.v1",
-              "packSchemaHash": "8ab98ce506ac2e5d6b432dc20a85507f723dafe79071b08bdb0a74e18ebd070c",
-              "runtimeCapabilityId": "s.stdio.docx.standard.ecma-376.codec.codec-stdio-docx-extension-docx.v1",
-              "schema": "stdio.docx"
-            },
-            {
-              "artifactKind": "s.stdio.dwg",
-              "definitionIdentity": "s.stdio.dwg",
-              "descriptorCodecId": "s.stdio.dwg.standard.ac1024.codec.native-document.v1",
-              "extension": "dwg",
-              "factoryId": "stdio.native.dwg.v1",
-              "packSchemaHash": "29035528709921a6dadecf2968004525baa90f33690d5dc5e09ee4fe49852bb5",
-              "runtimeCapabilityId": "s.stdio.dwg.standard.ac1018.codec.codec-stdio-dwg-extension-dwg.v1",
-              "schema": "stdio.dwg"
-            },
-            {
-              "artifactKind": "s.stdio.dxf",
-              "definitionIdentity": "s.stdio.dxf",
-              "descriptorCodecId": "s.stdio.dxf.standard.r12.codec.native-document.v1",
-              "extension": "dxf",
-              "factoryId": "stdio.native.dxf.v1",
-              "packSchemaHash": "08a20dae60b12a9e0efa0a57df68b65791d368d2ca17c26c4cf88e1b0b4c3018",
-              "runtimeCapabilityId": "s.stdio.dxf.standard.r12.codec.codec-stdio-dxf-extension-dxf.v1",
-              "schema": "stdio.dxf"
-            },
-            {
-              "artifactKind": "s.stdio.gif",
-              "definitionIdentity": "s.stdio.gif",
-              "descriptorCodecId": "s.stdio.gif.standard.87a.codec.native-document.v1",
-              "extension": "gif",
-              "factoryId": "stdio.native.gif.87a.v1",
-              "packSchemaHash": "8153c839b3d18595c3de0997cb9b3ed9762d28f02d2539cafea2e01695f8e07f",
-              "runtimeCapabilityId": "s.stdio.gif.standard.87a.codec.codec-stdio-gif-extension-gif.v1",
-              "schema": "stdio.gif"
-            },
-            {
-              "artifactKind": "s.stdio.gif",
-              "definitionIdentity": "s.stdio.gif",
-              "descriptorCodecId": "s.stdio.gif.standard.89a.codec.native-document.v1",
-              "extension": "gif",
-              "factoryId": "stdio.native.gif.89a.v1",
-              "packSchemaHash": "a599ebc7a40f24e96e2da48d4b6e78713736c32be12694301b3436fde084f75b",
-              "runtimeCapabilityId": "s.stdio.gif.standard.89a.codec.codec-stdio-gif-89a-extension-gif.v1",
-              "schema": "stdio.gif.89a"
-            },
-            {
-              "artifactKind": "s.stdio.gltf",
-              "definitionIdentity": "s.stdio.gltf",
-              "descriptorCodecId": "s.stdio.gltf.standard.2-0.codec.native-document.v1",
-              "extension": "gltf",
-              "factoryId": "stdio.native.gltf.v1",
-              "packSchemaHash": "f00bfa9ea08ec5235139f7b262adf94c2f53908efbdeae1f98540d23cbf9c01f",
-              "runtimeCapabilityId": "s.stdio.gltf.standard.2-0.codec.codec-stdio-gltf-extension-gltf.v1",
-              "schema": "stdio.gltf"
-            },
-            {
-              "artifactKind": "s.stdio.html",
-              "definitionIdentity": "s.stdio.html",
-              "descriptorCodecId": "s.stdio.html.standard.5.codec.native-document.v1",
-              "extension": "html",
-              "factoryId": "stdio.native.html.v1",
-              "packSchemaHash": "563a275178326c5e528ca2c6a9c5c4b4da8b7e0c83af5d6d49b0ea5b8b0b3e0d",
-              "runtimeCapabilityId": "s.stdio.html.standard.5.codec.codec-stdio-html-extension-html.v1",
-              "schema": "stdio.html"
-            },
-            {
-              "artifactKind": "s.stdio.idml",
-              "definitionIdentity": "s.stdio.idml",
-              "descriptorCodecId": "s.stdio.idml.standard.8-0.codec.native-document.v1",
-              "extension": "idml",
-              "factoryId": "stdio.native.idml.v1",
-              "packSchemaHash": "32afdfb0a01bab498e3b3e63cc557cb8e1b9e5619be657d6bfdbd0993997757e",
-              "runtimeCapabilityId": "s.stdio.idml.standard.8-0.codec.codec-stdio-idml-extension-idml.v1",
-              "schema": "stdio.idml"
-            },
-            {
-              "artifactKind": "s.stdio.jpg",
-              "definitionIdentity": "s.stdio.jpg",
-              "descriptorCodecId": "s.stdio.jpg.standard.jfif-1-01.codec.native-document.v1",
-              "extension": "jpg",
-              "factoryId": "stdio.native.jpg.v1",
-              "packSchemaHash": "c243665f7783cf5feb236fb92a7613c5a3ff10c4b30e26b138f7cbe2bca0d38f",
-              "runtimeCapabilityId": "s.stdio.jpg.standard.jfif-1-01.codec.codec-stdio-jpg-extension-jpg.v1",
-              "schema": "stdio.jpg"
-            },
-            {
-              "artifactKind": "s.stdio.json",
-              "definitionIdentity": "s.stdio.json",
-              "descriptorCodecId": "s.stdio.json.standard.rfc8259.codec.native-document.v1",
-              "extension": "json",
-              "factoryId": "stdio.native.json.v1",
-              "packSchemaHash": "d6934119d75ee476e8935e7381ce17d6306238a8393cb47ade63a1ea5e5d362a",
-              "runtimeCapabilityId": "s.stdio.json.standard.rfc8259.codec.codec-stdio-json-extension-json.v1",
-              "schema": "stdio.json"
-            },
-            {
-              "artifactKind": "s.stdio.las",
-              "definitionIdentity": "s.stdio.las",
-              "descriptorCodecId": "s.stdio.las.standard.1-0.codec.native-document.v1",
-              "extension": "las",
-              "factoryId": "stdio.native.las.v1",
-              "packSchemaHash": "d87bca2d5758e45c87c770de1997f5d92e2b5a080e8ed3802dca83dfa78d404d",
-              "runtimeCapabilityId": "s.stdio.las.standard.1-0.codec.codec-stdio-las-extension-las.v1",
-              "schema": "stdio.las"
-            },
-            {
               "artifactKind": "s.stdio.md",
               "definitionIdentity": "s.stdio.md",
               "descriptorCodecId": "s.stdio.md.standard.commonmark.codec.native-document.v1",
@@ -685,186 +544,6 @@
               "packSchemaHash": "b1abe95d764849c42fc6c74af61b4efccbaf64881007bf05094c887643a0bbbe",
               "runtimeCapabilityId": "s.stdio.md.standard.commonmark.codec.codec-stdio-md-extension-md.v1",
               "schema": "stdio.md"
-            },
-            {
-              "artifactKind": "s.stdio.mp3",
-              "definitionIdentity": "s.stdio.mp3",
-              "descriptorCodecId": "s.stdio.mp3.standard.mpeg1-layer3.codec.native-document.v1",
-              "extension": "semio",
-              "factoryId": "stdio.native.mp3.v1",
-              "packSchemaHash": "f9b717aff034cbe4b3512df0c279ba08e5d23acb51aedc332ad23cbec39ed5bf",
-              "runtimeCapabilityId": "s.stdio.mp3.standard.mpeg1-layer3.codec.codec-stdio-mp3-extension-semio.v1",
-              "schema": "stdio.mp3"
-            },
-            {
-              "artifactKind": "s.stdio.mp4",
-              "definitionIdentity": "s.stdio.mp4",
-              "descriptorCodecId": "s.stdio.mp4.standard.isobmff.codec.native-document.v1",
-              "extension": "semio",
-              "factoryId": "stdio.native.mp4.v1",
-              "packSchemaHash": "9dad46e23ba09d65169082c99bb33dfccf19ea9047d383ebf7b8f9242e25028d",
-              "runtimeCapabilityId": "s.stdio.mp4.standard.isobmff.codec.codec-stdio-mp4-extension-semio.v1",
-              "schema": "stdio.mp4"
-            },
-            {
-              "artifactKind": "s.stdio.obj",
-              "definitionIdentity": "s.stdio.obj",
-              "descriptorCodecId": "s.stdio.obj.standard.3-0.codec.native-document.v1",
-              "extension": "obj",
-              "factoryId": "stdio.native.obj.v1",
-              "packSchemaHash": "beaa2742cc2a1451a46a0e3fe32b8eb26e214724cfaa64b0691499963ba1415d",
-              "runtimeCapabilityId": "s.stdio.obj.standard.3-0.codec.codec-stdio-obj-extension-obj.v1",
-              "schema": "stdio.obj"
-            },
-            {
-              "artifactKind": "s.stdio.pdf",
-              "definitionIdentity": "s.stdio.pdf",
-              "descriptorCodecId": "s.stdio.pdf.standard.1-4.codec.native-document.v1",
-              "extension": "pdf",
-              "factoryId": "stdio.native.pdf.v1",
-              "packSchemaHash": "b28921d3dd2e9e7b35883cec9e392147dff6904c7b17b27ed2fdcf919f5368c9",
-              "runtimeCapabilityId": "s.stdio.pdf.standard.1-4.codec.codec-stdio-pdf-extension-pdf.v1",
-              "schema": "stdio.pdf"
-            },
-            {
-              "artifactKind": "s.stdio.pdf",
-              "definitionIdentity": "s.stdio.pdf",
-              "descriptorCodecId": "s.stdio.pdf.standard.1-7.codec.native-document.v1",
-              "extension": "pdf",
-              "factoryId": "stdio.native.pdf17.v1",
-              "packSchemaHash": "c233e3e6bdb24c76b0b81d2d8d3e73a220bd5ab137e869a00f4856923cddc7d3",
-              "runtimeCapabilityId": "s.stdio.pdf.standard.1-7.codec.codec-stdio-pdf-1-7-extension-pdf.v1",
-              "schema": "stdio.pdf.1.7"
-            },
-            {
-              "artifactKind": "s.stdio.ply",
-              "definitionIdentity": "s.stdio.ply",
-              "descriptorCodecId": "s.stdio.ply.standard.1-0.codec.native-document.v1",
-              "extension": "ply",
-              "factoryId": "stdio.native.ply.v1",
-              "packSchemaHash": "b68749fcf458b876c161121f83e4fddda3adea098a3d3defd280711c7bacb2ce",
-              "runtimeCapabilityId": "s.stdio.ply.standard.1-0.codec.codec-stdio-ply-extension-ply.v1",
-              "schema": "stdio.ply"
-            },
-            {
-              "artifactKind": "s.stdio.png",
-              "definitionIdentity": "s.stdio.png",
-              "descriptorCodecId": "s.stdio.png.standard.1-2.codec.native-document.v1",
-              "extension": "png",
-              "factoryId": "stdio.native.png.v1",
-              "packSchemaHash": "cbc02a85fcf9bada1be49ad554972160f148cad24f78aad32ceae57d510d633b",
-              "runtimeCapabilityId": "s.stdio.png.standard.1-2.codec.codec-stdio-png-extension-png.v1",
-              "schema": "stdio.png"
-            },
-            {
-              "artifactKind": "s.stdio.pptx",
-              "definitionIdentity": "s.stdio.pptx",
-              "descriptorCodecId": "s.stdio.pptx.standard.ecma-376.codec.native-document.v1",
-              "extension": "pptx",
-              "factoryId": "stdio.native.pptx.v1",
-              "packSchemaHash": "324cd57d07e717ff5db917cbbc716e84ffcc10df177e630980a66142f4bc67b2",
-              "runtimeCapabilityId": "s.stdio.pptx.standard.ecma-376.codec.codec-stdio-pptx-extension-pptx.v1",
-              "schema": "stdio.pptx"
-            },
-            {
-              "artifactKind": "s.stdio.step",
-              "definitionIdentity": "s.stdio.step",
-              "descriptorCodecId": "s.stdio.step.standard.ap214.codec.native-document.v1",
-              "extension": "step",
-              "factoryId": "stdio.native.step.v1",
-              "packSchemaHash": "d0e5d4700932cb916d6b1a5bdb6674fa53cd5691e142f8d6314dd79677c3df92",
-              "runtimeCapabilityId": "s.stdio.step.standard.ap214.codec.codec-stdio-step-extension-step.v1",
-              "schema": "stdio.step"
-            },
-            {
-              "artifactKind": "s.stdio.stl",
-              "definitionIdentity": "s.stdio.stl",
-              "descriptorCodecId": "s.stdio.stl.standard.ascii.codec.native-document.v1",
-              "extension": "stl",
-              "factoryId": "stdio.native.stl.v1",
-              "packSchemaHash": "7cf1c0c897c63144f82cf57d1fa56a101698b8d0e29f66ce2bb49dd10835dbaa",
-              "runtimeCapabilityId": "s.stdio.stl.standard.ascii.codec.codec-stdio-stl-extension-stl.v1",
-              "schema": "stdio.stl"
-            },
-            {
-              "artifactKind": "s.stdio.svg",
-              "definitionIdentity": "s.stdio.svg",
-              "descriptorCodecId": "s.stdio.svg.standard.1-1.codec.native-document.v1",
-              "extension": "svg",
-              "factoryId": "stdio.native.svg.v1",
-              "packSchemaHash": "ce3f048645a3b7b1ce7910c2d2145528ab1e3e4178c8472116e06bb3d16240a8",
-              "runtimeCapabilityId": "s.stdio.svg.standard.1-1.codec.codec-stdio-svg-extension-svg.v1",
-              "schema": "stdio.svg"
-            },
-            {
-              "artifactKind": "s.stdio.tiff",
-              "definitionIdentity": "s.stdio.tiff",
-              "descriptorCodecId": "s.stdio.tiff.standard.6-0.codec.native-document.v1",
-              "extension": "tiff",
-              "factoryId": "stdio.native.tiff.v1",
-              "packSchemaHash": "a03332233369d8b4fe73673352f9eed2c828468b800bec3ab54a47f0d29f5327",
-              "runtimeCapabilityId": "s.stdio.tiff.standard.6-0.codec.codec-stdio-tiff-extension-tiff.v1",
-              "schema": "stdio.tiff"
-            },
-            {
-              "artifactKind": "s.stdio.tsv",
-              "definitionIdentity": "s.stdio.tsv",
-              "descriptorCodecId": "s.stdio.tsv.standard.iana.codec.native-document.v1",
-              "extension": "tsv",
-              "factoryId": "stdio.native.tsv.v1",
-              "packSchemaHash": "3fedd28ec78d3577df922b3bddf0d4c11fc82e796e4e8d08fd2206377beaaa65",
-              "runtimeCapabilityId": "s.stdio.tsv.standard.iana.codec.codec-stdio-tsv-extension-tsv.v1",
-              "schema": "stdio.tsv"
-            },
-            {
-              "artifactKind": "s.stdio.txt",
-              "definitionIdentity": "s.stdio.txt",
-              "descriptorCodecId": "s.stdio.txt.standard.utf-8.codec.native-document.v1",
-              "extension": "txt",
-              "factoryId": "stdio.native.txt.v1",
-              "packSchemaHash": "d416b7a0cf81eff01de894166b9c30e77106920a106bc8406807f9187b519536",
-              "runtimeCapabilityId": "s.stdio.txt.standard.utf-8.codec.codec-stdio-txt-extension-txt.v1",
-              "schema": "stdio.txt"
-            },
-            {
-              "artifactKind": "s.stdio.wav",
-              "definitionIdentity": "s.stdio.wav",
-              "descriptorCodecId": "s.stdio.wav.standard.riff-pcm.codec.native-document.v1",
-              "extension": "semio",
-              "factoryId": "stdio.native.wav.v1",
-              "packSchemaHash": "a90ed01f33ac476750694405d62fc88c077decec3bf5a14d3fbbed2981faf97f",
-              "runtimeCapabilityId": "s.stdio.wav.standard.riff-pcm.codec.codec-stdio-wav-extension-semio.v1",
-              "schema": "stdio.wav"
-            },
-            {
-              "artifactKind": "s.stdio.xlsx",
-              "definitionIdentity": "s.stdio.xlsx",
-              "descriptorCodecId": "s.stdio.xlsx.standard.ecma-376.codec.native-document.v1",
-              "extension": "xlsx",
-              "factoryId": "stdio.native.xlsx.v1",
-              "packSchemaHash": "b81858b598a8d0bdcbcc36b48291e9d3a3f638adf4cac479e5ebce714c9a1a17",
-              "runtimeCapabilityId": "s.stdio.xlsx.standard.ecma-376.codec.codec-stdio-xlsx-extension-xlsx.v1",
-              "schema": "stdio.xlsx"
-            },
-            {
-              "artifactKind": "s.stdio.xml",
-              "definitionIdentity": "s.stdio.xml",
-              "descriptorCodecId": "s.stdio.xml.standard.1-0.codec.native-document.v1",
-              "extension": "xml",
-              "factoryId": "stdio.native.xml.v1",
-              "packSchemaHash": "f49c2064c8186e50901760fc7be69d1ae1ad52978c53a084bceb38975809ceb5",
-              "runtimeCapabilityId": "s.stdio.xml.standard.1-0.codec.codec-stdio-xml-extension-xml.v1",
-              "schema": "stdio.xml"
-            },
-            {
-              "artifactKind": "s.stdio.zip",
-              "definitionIdentity": "s.stdio.zip",
-              "descriptorCodecId": "s.stdio.zip.standard.2-0.codec.native-document.v1",
-              "extension": "zip",
-              "factoryId": "stdio.native.zip.v1",
-              "packSchemaHash": "1007b6c067adf4d961d088cc640268bf897c8ca59109631e9baf4c92cfa9b6c8",
-              "runtimeCapabilityId": "s.stdio.zip.standard.2-0.codec.codec-stdio-zip-extension-zip.v1",
-              "schema": "stdio.zip"
             }
           ],
           "definitions": [
@@ -12951,7 +12630,7 @@
   "descriptorVersion": 1,
   "execution": "isolated",
   "executionProtocol": {
-    "appChannelVersion": 27
+    "appChannelVersion": 28
   },
   "manifest": {
     "apps": [
@@ -13731,6 +13410,314 @@
             },
             "semantics": {
               "audience": "chrome",
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "description": {
+                  "native": {
+                    "de": "Name des Attributs, wie ihn der Spaltenkopf der Objekttabelle zeigt.",
+                    "en": "Name of the attribute, as the feature table's column header shows it."
+                  },
+                  "reuse": {
+                    "de": "Name des Attributs, wie ihn der Spaltenkopf der Objekttabelle zeigt.",
+                    "en": "Name of the attribute, as the feature table's column header shows it."
+                  }
+                },
+                "id": "attribute",
+                "label": {
+                  "native": {
+                    "de": "Attribut",
+                    "en": "Attribute"
+                  },
+                  "reuse": {
+                    "de": "Attribut",
+                    "en": "Attribute"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": "equals",
+                "id": "operator",
+                "label": {
+                  "native": {
+                    "de": "Operator",
+                    "en": "Operator"
+                  },
+                  "reuse": {
+                    "de": "Operator",
+                    "en": "Operator"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Ist gleich",
+                          "en": "Equals"
+                        },
+                        "reuse": {
+                          "de": "Ist gleich",
+                          "en": "Equals"
+                        }
+                      },
+                      "value": "equals"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Ist ungleich",
+                          "en": "Does not equal"
+                        },
+                        "reuse": {
+                          "de": "Ist ungleich",
+                          "en": "Does not equal"
+                        }
+                      },
+                      "value": "notEquals"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Enthält",
+                          "en": "Contains"
+                        },
+                        "reuse": {
+                          "de": "Enthält",
+                          "en": "Contains"
+                        }
+                      },
+                      "value": "contains"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Kleiner als",
+                          "en": "Less than"
+                        },
+                        "reuse": {
+                          "de": "Kleiner als",
+                          "en": "Less than"
+                        }
+                      },
+                      "value": "less"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Größer als",
+                          "en": "Greater than"
+                        },
+                        "reuse": {
+                          "de": "Größer als",
+                          "en": "Greater than"
+                        }
+                      },
+                      "value": "greater"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Vorhanden",
+                          "en": "Exists"
+                        },
+                        "reuse": {
+                          "de": "Vorhanden",
+                          "en": "Exists"
+                        }
+                      },
+                      "value": "exists"
+                    }
+                  ]
+                }
+              },
+              {
+                "default": "",
+                "description": {
+                  "native": {
+                    "de": "Zahlen werden nach Größe verglichen; für Vorhanden nicht nötig.",
+                    "en": "Numbers compare by size; not needed for Exists."
+                  },
+                  "reuse": {
+                    "de": "Zahlen werden nach Größe verglichen; für Vorhanden nicht nötig.",
+                    "en": "Numbers compare by size; not needed for Exists."
+                  }
+                },
+                "id": "value",
+                "label": {
+                  "native": {
+                    "de": "Wert",
+                    "en": "Value"
+                  },
+                  "reuse": {
+                    "de": "Wert",
+                    "en": "Value"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              }
+            ],
+            "category": "view",
+            "iconId": "list",
+            "id": "selectByAttribute",
+            "inPalette": true,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Nach Attribut auswählen",
+                "en": "Select by Attribute"
+              },
+              "reuse": {
+                "de": "Nach Attribut auswählen",
+                "en": "Select by Attribute"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Ersetzt die Auswahl durch die Objekte, deren Attribut einem Wert gleicht, ihn enthält, kleiner oder größer ist oder vorhanden ist, und zeigt sie.",
+                  "en": "Replaces the selection with the features whose attribute equals, contains, is less or greater than a value or exists, and shows them."
+                },
+                "reuse": {
+                  "de": "Ersetzt die Auswahl durch die Objekte, deren Attribut einem Wert gleicht, ihn enthält, kleiner oder größer ist oder vorhanden ist, und zeigt sie.",
+                  "en": "Replaces the selection with the features whose attribute equals, contains, is less or greater than a value or exists, and shows them."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "id": "field",
+                "label": {
+                  "native": {
+                    "de": "Feld",
+                    "en": "Field"
+                  },
+                  "reuse": {
+                    "de": "Feld",
+                    "en": "Field"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": "",
+                "id": "value",
+                "label": {
+                  "native": {
+                    "de": "Wert",
+                    "en": "Value"
+                  },
+                  "reuse": {
+                    "de": "Wert",
+                    "en": "Value"
+                  }
+                },
+                "presentation": {
+                  "kind": "hidden"
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string"
+                }
+              }
+            ],
+            "iconId": "table",
+            "id": "setTableView",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Tabellenansicht festlegen",
+                "en": "Set Table View"
+              },
+              "reuse": {
+                "de": "Tabellenansicht festlegen",
+                "en": "Set Table View"
+              }
+            },
+            "semantics": {
+              "audience": "chrome",
+              "description": {
+                "native": {
+                  "de": "Filtert, sortiert oder blättert die Objekttabelle dieses Kartenfensters.",
+                  "en": "Filters, sorts or pages the feature table of this map window."
+                },
+                "reuse": {
+                  "de": "Filtert, sortiert oder blättert die Objekttabelle dieses Kartenfensters.",
+                  "en": "Filters, sorts or pages the feature table of this map window."
+                }
+              },
               "effects": {
                 "destructive": false,
                 "external": false,
@@ -18896,6 +18883,35 @@
               },
               {
                 "default": 0,
+                "description": {
+                  "native": {
+                    "de": "0 für die Linie oder den äußeren Ring, ab 1 für ein Loch einer Region.",
+                    "en": "0 for the line or outer ring, 1 and up for a hole of a region."
+                  },
+                  "reuse": {
+                    "de": "0 für die Linie oder den äußeren Ring, ab 1 für ein Loch einer Region.",
+                    "en": "0 for the line or outer ring, 1 and up for a hole of a region."
+                  }
+                },
+                "id": "ring",
+                "label": {
+                  "native": {
+                    "de": "Ring",
+                    "en": "Ring"
+                  },
+                  "reuse": {
+                    "de": "Ring",
+                    "en": "Ring"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "integer": false,
+                  "kind": "number"
+                }
+              },
+              {
+                "default": 0,
                 "id": "index",
                 "label": {
                   "native": {
@@ -19188,6 +19204,229 @@
                 "reuse": {
                   "de": "Setzt oder entfernt Farbe, Breite oder Deckkraft eines Kartenobjekts.",
                   "en": "Sets or removes the colour, width or opacity of one map feature."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "description": {
+                  "native": {
+                    "de": "Name des Attributs, wie ihn der Spaltenkopf der Objekttabelle zeigt.",
+                    "en": "Name of the attribute, as the feature table's column header shows it."
+                  },
+                  "reuse": {
+                    "de": "Name des Attributs, wie ihn der Spaltenkopf der Objekttabelle zeigt.",
+                    "en": "Name of the attribute, as the feature table's column header shows it."
+                  }
+                },
+                "id": "attribute",
+                "label": {
+                  "native": {
+                    "de": "Attribut",
+                    "en": "Attribute"
+                  },
+                  "reuse": {
+                    "de": "Attribut",
+                    "en": "Attribute"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string"
+                }
+              },
+              {
+                "default": "categories",
+                "id": "mode",
+                "label": {
+                  "native": {
+                    "de": "Einfärbung",
+                    "en": "Colouring"
+                  },
+                  "reuse": {
+                    "de": "Einfärbung",
+                    "en": "Colouring"
+                  }
+                },
+                "required": true,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Kategorien",
+                          "en": "Categories"
+                        },
+                        "reuse": {
+                          "de": "Kategorien",
+                          "en": "Categories"
+                        }
+                      },
+                      "value": "categories"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Klassen, gleiche Intervalle",
+                          "en": "Classes, equal intervals"
+                        },
+                        "reuse": {
+                          "de": "Klassen, gleiche Intervalle",
+                          "en": "Classes, equal intervals"
+                        }
+                      },
+                      "value": "equalInterval"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Klassen, Quantile",
+                          "en": "Classes, quantiles"
+                        },
+                        "reuse": {
+                          "de": "Klassen, Quantile",
+                          "en": "Classes, quantiles"
+                        }
+                      },
+                      "value": "quantile"
+                    }
+                  ]
+                }
+              },
+              {
+                "default": 5,
+                "id": "classes",
+                "label": {
+                  "native": {
+                    "de": "Anzahl Klassen",
+                    "en": "Number of Classes"
+                  },
+                  "reuse": {
+                    "de": "Anzahl Klassen",
+                    "en": "Number of Classes"
+                  }
+                },
+                "presentation": {
+                  "kind": "slider"
+                },
+                "required": false,
+                "schema": {
+                  "integer": false,
+                  "kind": "number",
+                  "max": 9,
+                  "min": 2
+                }
+              }
+            ],
+            "category": "document",
+            "iconId": "paintbrush",
+            "id": "colourByAttribute",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Nach Attribut färben",
+                "en": "Colour by Attribute"
+              },
+              "reuse": {
+                "de": "Nach Attribut färben",
+                "en": "Colour by Attribute"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Färbt die ausgewählten oder alle Objekte nach einem Attribut: bis zu 8 Kategorien oder Zahlenklassen, als ein widerrufbarer Schritt.",
+                  "en": "Colours the selected features, or all, by an attribute: up to 8 categories or numeric classes, as one undoable step."
+                },
+                "reuse": {
+                  "de": "Färbt die ausgewählten oder alle Objekte nach einem Attribut: bis zu 8 Kategorien oder Zahlenklassen, als ein widerrufbarer Schritt.",
+                  "en": "Colours the selected features, or all, by an attribute: up to 8 categories or numeric classes, as one undoable step."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "rotate-ccw",
+            "id": "resetSelectionStyle",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Stil der Auswahl zurücksetzen",
+                "en": "Reset Style of Selection"
+              },
+              "reuse": {
+                "de": "Stil der Auswahl zurücksetzen",
+                "en": "Reset Style of Selection"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Setzt Farbe, Breite und Deckkraft der ausgewählten Objekte auf den Ebenenstandard zurück.",
+                  "en": "Returns colour, width and opacity of the selected features to the layer default."
+                },
+                "reuse": {
+                  "de": "Setzt Farbe, Breite und Deckkraft der ausgewählten Objekte auf den Ebenenstandard zurück.",
+                  "en": "Returns colour, width and opacity of the selected features to the layer default."
                 }
               },
               "effects": {
@@ -19836,6 +20075,458 @@
             }
           },
           {
+            "args": [
+              {
+                "default": 100,
+                "description": {
+                  "native": {
+                    "de": "Von 1 bis 1000000 Metern.",
+                    "en": "From 1 to 1000000 metres."
+                  },
+                  "reuse": {
+                    "de": "Von 1 bis 1000000 Metern.",
+                    "en": "From 1 to 1000000 metres."
+                  }
+                },
+                "id": "distance",
+                "label": {
+                  "native": {
+                    "de": "Abstand (m)",
+                    "en": "Distance (m)"
+                  },
+                  "reuse": {
+                    "de": "Abstand (m)",
+                    "en": "Distance (m)"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "integer": false,
+                  "kind": "number"
+                }
+              }
+            ],
+            "category": "document",
+            "iconId": "circle-dashed",
+            "id": "bufferSelection",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Puffer um Auswahl",
+                "en": "Buffer Selection"
+              },
+              "reuse": {
+                "de": "Puffer um Auswahl",
+                "en": "Buffer Selection"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Fügt die Fläche im Abstand um die ausgewählten Positionen, Routen und Regionen als neue Regionen hinzu.",
+                  "en": "Adds the area within a distance of the selected positions, routes and regions as new regions."
+                },
+                "reuse": {
+                  "de": "Fügt die Fläche im Abstand um die ausgewählten Positionen, Routen und Regionen als neue Regionen hinzu.",
+                  "en": "Adds the area within a distance of the selected positions, routes and regions as new regions."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [
+              {
+                "default": 10,
+                "description": {
+                  "native": {
+                    "de": "Größter Abstand in Metern, den ein entfernter Stützpunkt vom Umriss haben darf.",
+                    "en": "Largest distance a removed vertex may have from the outline, in metres."
+                  },
+                  "reuse": {
+                    "de": "Größter Abstand in Metern, den ein entfernter Stützpunkt vom Umriss haben darf.",
+                    "en": "Largest distance a removed vertex may have from the outline, in metres."
+                  }
+                },
+                "id": "tolerance",
+                "label": {
+                  "native": {
+                    "de": "Toleranz (m)",
+                    "en": "Tolerance (m)"
+                  },
+                  "reuse": {
+                    "de": "Toleranz (m)",
+                    "en": "Tolerance (m)"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "integer": false,
+                  "kind": "number"
+                }
+              }
+            ],
+            "category": "document",
+            "iconId": "spline",
+            "id": "simplifySelection",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Auswahl vereinfachen",
+                "en": "Simplify Selection"
+              },
+              "reuse": {
+                "de": "Auswahl vereinfachen",
+                "en": "Simplify Selection"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Entfernt Stützpunkte der ausgewählten Routen und Regionen, die innerhalb einer Toleranz liegen; Ringe bleiben gültig.",
+                  "en": "Removes vertices of the selected routes and regions that stay within a tolerance; rings remain valid."
+                },
+                "reuse": {
+                  "de": "Entfernt Stützpunkte der ausgewählten Routen und Regionen, die innerhalb einer Toleranz liegen; Ringe bleiben gültig.",
+                  "en": "Removes vertices of the selected routes and regions that stay within a tolerance; rings remain valid."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "hexagon",
+            "id": "hullSelection",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Konvexe Hülle",
+                "en": "Convex Hull"
+              },
+              "reuse": {
+                "de": "Konvexe Hülle",
+                "en": "Convex Hull"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Fügt die konvexe Hülle der ausgewählten Objekte als Region hinzu.",
+                  "en": "Adds the convex hull of the selected features as a region."
+                },
+                "reuse": {
+                  "de": "Fügt die konvexe Hülle der ausgewählten Objekte als Region hinzu.",
+                  "en": "Adds the convex hull of the selected features as a region."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "crosshair",
+            "id": "centroidSelection",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Schwerpunkte",
+                "en": "Centroids"
+              },
+              "reuse": {
+                "de": "Schwerpunkte",
+                "en": "Centroids"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Fügt je ausgewählter Route und Region, oder für die ausgewählten Positionen, eine Position im Schwerpunkt hinzu.",
+                  "en": "Adds a position at the centroid of each selected route and region, or of the selected positions."
+                },
+                "reuse": {
+                  "de": "Fügt je ausgewählter Route und Region, oder für die ausgewählten Positionen, eine Position im Schwerpunkt hinzu.",
+                  "en": "Adds a position at the centroid of each selected route and region, or of the selected positions."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "combine",
+            "id": "uniteSelection",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Regionen vereinigen",
+                "en": "Union Regions"
+              },
+              "reuse": {
+                "de": "Regionen vereinigen",
+                "en": "Union Regions"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Fügt die Vereinigung der ausgewählten Regionen hinzu.",
+                  "en": "Adds the union of the selected regions."
+                },
+                "reuse": {
+                  "de": "Fügt die Vereinigung der ausgewählten Regionen hinzu.",
+                  "en": "Adds the union of the selected regions."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "circle-dot",
+            "id": "intersectSelection",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Regionen schneiden",
+                "en": "Intersect Regions"
+              },
+              "reuse": {
+                "de": "Regionen schneiden",
+                "en": "Intersect Regions"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Fügt die Fläche hinzu, die alle ausgewählten Regionen gemeinsam haben.",
+                  "en": "Adds the area all selected regions share."
+                },
+                "reuse": {
+                  "de": "Fügt die Fläche hinzu, die alle ausgewählten Regionen gemeinsam haben.",
+                  "en": "Adds the area all selected regions share."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "category": "document",
+            "iconId": "minus",
+            "id": "subtractSelection",
+            "inPalette": true,
+            "keybindings": [],
+            "kind": "mutation",
+            "label": {
+              "native": {
+                "de": "Regionen abziehen",
+                "en": "Subtract Regions"
+              },
+              "reuse": {
+                "de": "Regionen abziehen",
+                "en": "Subtract Regions"
+              }
+            },
+            "semantics": {
+              "description": {
+                "native": {
+                  "de": "Fügt die zuerst ausgewählte Region ohne die übrigen hinzu.",
+                  "en": "Adds the first selected region without the others."
+                },
+                "reuse": {
+                  "de": "Fügt die zuerst ausgewählte Region ohne die übrigen hinzu.",
+                  "en": "Adds the first selected region without the others."
+                }
+              },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reversible": true,
+                "writes": [
+                  "artifact:{self}"
+                ]
+              },
+              "execution": {
+                "cancellable": true,
+                "class": "interactive",
+                "expectedRevision": true,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "diff",
+                "undo": {
+                  "kind": "inverse"
+                }
+              },
+              "policy": {
+                "approval": "whenDestructive",
+                "scopes": [
+                  "artifacts.write"
+                ]
+              }
+            }
+          },
+          {
             "args": [],
             "category": "transfer",
             "iconId": "import",
@@ -19856,12 +20547,12 @@
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Fügt der Karte die Objekte einer GeoJSON-, GPX-, KML- oder CSV-Datei mit höchstens 256 KB, 1.000 Objekten und 512 KB Objektdaten als einen widerrufbaren Schritt hinzu. Bereits vergebene Ids werden umbenannt.",
-                  "en": "Adds the features of a GeoJSON, GPX, KML or CSV file of at most 256 KB, 1,000 features and 512 KB of feature data to the map as one undoable step. Ids already in use are renamed."
+                  "de": "Fügt der Karte die Objekte einer GeoJSON-, TopoJSON-, GPX-, KML-, KMZ-, CSV-, WKT- oder Shapefile-Datei (.zip oder .shp) mit höchstens 8 MB, 5.000 Objekten und 4 MB Objektdaten als einen widerrufbaren Schritt hinzu. Koordinaten in Web Mercator, UTM (WGS84, ETRS89) und den Schweizer LV95/LV03 (Näherung, etwa 1 m) werden nach WGS84 umgerechnet. Bereits vergebene Ids werden umbenannt.",
+                  "en": "Adds the features of a GeoJSON, TopoJSON, GPX, KML, KMZ, CSV, WKT or Shapefile (.zip or .shp) file of at most 8 MB, 5,000 features and 4 MB of feature data to the map as one undoable step. Web Mercator, UTM (WGS84, ETRS89) and Swiss LV95/LV03 coordinates (approximate, about 1 m) are converted to WGS84. Ids already in use are renamed."
                 },
                 "reuse": {
-                  "de": "Fügt der Karte die Objekte einer GeoJSON-, GPX-, KML- oder CSV-Datei mit höchstens 256 KB, 1.000 Objekten und 512 KB Objektdaten als einen widerrufbaren Schritt hinzu. Bereits vergebene Ids werden umbenannt.",
-                  "en": "Adds the features of a GeoJSON, GPX, KML or CSV file of at most 256 KB, 1,000 features and 512 KB of feature data to the map as one undoable step. Ids already in use are renamed."
+                  "de": "Fügt der Karte die Objekte einer GeoJSON-, TopoJSON-, GPX-, KML-, KMZ-, CSV-, WKT- oder Shapefile-Datei (.zip oder .shp) mit höchstens 8 MB, 5.000 Objekten und 4 MB Objektdaten als einen widerrufbaren Schritt hinzu. Koordinaten in Web Mercator, UTM (WGS84, ETRS89) und den Schweizer LV95/LV03 (Näherung, etwa 1 m) werden nach WGS84 umgerechnet. Bereits vergebene Ids werden umbenannt.",
+                  "en": "Adds the features of a GeoJSON, TopoJSON, GPX, KML, KMZ, CSV, WKT or Shapefile (.zip or .shp) file of at most 8 MB, 5,000 features and 4 MB of feature data to the map as one undoable step. Web Mercator, UTM (WGS84, ETRS89) and Swiss LV95/LV03 coordinates (approximate, about 1 m) are converted to WGS84. Ids already in use are renamed."
                 }
               },
               "effects": {
@@ -19949,6 +20640,19 @@
                     {
                       "label": {
                         "native": {
+                          "de": "KMZ",
+                          "en": "KMZ"
+                        },
+                        "reuse": {
+                          "de": "KMZ",
+                          "en": "KMZ"
+                        }
+                      },
+                      "value": "kmz"
+                    },
+                    {
+                      "label": {
+                        "native": {
                           "de": "CSV",
                           "en": "CSV"
                         },
@@ -19958,6 +20662,32 @@
                         }
                       },
                       "value": "csv"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "WKT",
+                          "en": "WKT"
+                        },
+                        "reuse": {
+                          "de": "WKT",
+                          "en": "WKT"
+                        }
+                      },
+                      "value": "wkt"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Shapefile (ZIP)",
+                          "en": "Shapefile (ZIP)"
+                        },
+                        "reuse": {
+                          "de": "Shapefile (ZIP)",
+                          "en": "Shapefile (ZIP)"
+                        }
+                      },
+                      "value": "shp"
                     },
                     {
                       "label": {
@@ -20034,12 +20764,12 @@
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Lädt die Karte als GeoJSON, GPX, KML oder CSV oder als SVG-, PNG-, PDF- oder DWG-Zeichnung mit höchstens 1 MB herunter. GPX hält Flächen als geschlossene Tracks, kennt keine Objekt-Ids und behält nur Name, Kommentar, Beschreibung, Symbol und Art.",
-                  "en": "Downloads the map as GeoJSON, GPX, KML or CSV, or as an SVG, PNG, PDF or DWG drawing of at most 1 MB. GPX keeps areas as closed tracks, has no feature ids and keeps only name, comment, description, symbol and kind."
+                  "de": "Lädt die Karte als GeoJSON, GPX, KML, KMZ, CSV, WKT oder gezipptes Shapefile oder als SVG-, PNG-, PDF- oder DWG-Zeichnung mit höchstens 16 MB herunter. GPX hält Flächen als geschlossene Tracks, kennt keine Objekt-Ids und behält nur Name, Kommentar, Beschreibung, Symbol und Art. WKT behält nur die Geometrie. Shapefiles kürzen Attributnamen auf 10 und Texte auf 254 Byte.",
+                  "en": "Downloads the map as GeoJSON, GPX, KML, KMZ, CSV, WKT or a zipped Shapefile, or as an SVG, PNG, PDF or DWG drawing of at most 16 MB. GPX keeps areas as closed tracks, has no feature ids and keeps only name, comment, description, symbol and kind. WKT keeps only geometry. Shapefiles keep attribute names to 10 and texts to 254 bytes."
                 },
                 "reuse": {
-                  "de": "Lädt die Karte als GeoJSON, GPX, KML oder CSV oder als SVG-, PNG-, PDF- oder DWG-Zeichnung mit höchstens 1 MB herunter. GPX hält Flächen als geschlossene Tracks, kennt keine Objekt-Ids und behält nur Name, Kommentar, Beschreibung, Symbol und Art.",
-                  "en": "Downloads the map as GeoJSON, GPX, KML or CSV, or as an SVG, PNG, PDF or DWG drawing of at most 1 MB. GPX keeps areas as closed tracks, has no feature ids and keeps only name, comment, description, symbol and kind."
+                  "de": "Lädt die Karte als GeoJSON, GPX, KML, KMZ, CSV, WKT oder gezipptes Shapefile oder als SVG-, PNG-, PDF- oder DWG-Zeichnung mit höchstens 16 MB herunter. GPX hält Flächen als geschlossene Tracks, kennt keine Objekt-Ids und behält nur Name, Kommentar, Beschreibung, Symbol und Art. WKT behält nur die Geometrie. Shapefiles kürzen Attributnamen auf 10 und Texte auf 254 Byte.",
+                  "en": "Downloads the map as GeoJSON, GPX, KML, KMZ, CSV, WKT or a zipped Shapefile, or as an SVG, PNG, PDF or DWG drawing of at most 16 MB. GPX keeps areas as closed tracks, has no feature ids and keeps only name, comment, description, symbol and kind. WKT keeps only geometry. Shapefiles keep attribute names to 10 and texts to 254 bytes."
                 }
               },
               "effects": {
@@ -20101,12 +20831,12 @@
               {
                 "description": {
                   "native": {
-                    "de": "Vollständiger Text der Kartendatei.",
-                    "en": "Complete text of the map file."
+                    "de": "Vollständige Kartendatei als Base64-Data-URL.",
+                    "en": "Complete map file as a base64 data URL."
                   },
                   "reuse": {
-                    "de": "Vollständiger Text der Kartendatei.",
-                    "en": "Complete text of the map file."
+                    "de": "Vollständige Kartendatei als Base64-Data-URL.",
+                    "en": "Complete map file as a base64 data URL."
                   }
                 },
                 "id": "payload",
@@ -20176,6 +20906,19 @@
                     {
                       "label": {
                         "native": {
+                          "de": ".topojson",
+                          "en": ".topojson"
+                        },
+                        "reuse": {
+                          "de": ".topojson",
+                          "en": ".topojson"
+                        }
+                      },
+                      "value": ".topojson"
+                    },
+                    {
+                      "label": {
+                        "native": {
                           "de": ".gpx",
                           "en": ".gpx"
                         },
@@ -20202,6 +20945,19 @@
                     {
                       "label": {
                         "native": {
+                          "de": ".kmz",
+                          "en": ".kmz"
+                        },
+                        "reuse": {
+                          "de": ".kmz",
+                          "en": ".kmz"
+                        }
+                      },
+                      "value": ".kmz"
+                    },
+                    {
+                      "label": {
+                        "native": {
                           "de": ".csv",
                           "en": ".csv"
                         },
@@ -20211,6 +20967,45 @@
                         }
                       },
                       "value": ".csv"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".wkt",
+                          "en": ".wkt"
+                        },
+                        "reuse": {
+                          "de": ".wkt",
+                          "en": ".wkt"
+                        }
+                      },
+                      "value": ".wkt"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".zip",
+                          "en": ".zip"
+                        },
+                        "reuse": {
+                          "de": ".zip",
+                          "en": ".zip"
+                        }
+                      },
+                      "value": ".zip"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".shp",
+                          "en": ".shp"
+                        },
+                        "reuse": {
+                          "de": ".shp",
+                          "en": ".shp"
+                        }
+                      },
+                      "value": ".shp"
                     }
                   ]
                 }
@@ -20234,27 +21029,7 @@
                 "schema": {
                   "integer": true,
                   "kind": "number",
-                  "max": 262144
-                }
-              },
-              {
-                "id": "fileDropText",
-                "label": {
-                  "native": {
-                    "de": "Abgelegte Datei als Text lesen",
-                    "en": "Dropped file read as text"
-                  },
-                  "reuse": {
-                    "de": "Abgelegte Datei als Text lesen",
-                    "en": "Dropped file read as text"
-                  }
-                },
-                "presentation": {
-                  "kind": "hidden"
-                },
-                "required": false,
-                "schema": {
-                  "kind": "boolean"
+                  "max": 8388608
                 }
               }
             ],
@@ -21002,12 +21777,12 @@
             "code": "gis.map.import.file",
             "label": {
               "native": {
-                "de": "Wähle eine vollständige Kartendatei mit höchstens 256 KB.",
-                "en": "Choose one complete map file of 256 KB or smaller."
+                "de": "Wähle eine vollständige Kartendatei mit höchstens 8 MB.",
+                "en": "Choose one complete map file of 8 MB or smaller."
               },
               "reuse": {
-                "de": "Wähle eine vollständige Kartendatei mit höchstens 256 KB.",
-                "en": "Choose one complete map file of 256 KB or smaller."
+                "de": "Wähle eine vollständige Kartendatei mit höchstens 8 MB.",
+                "en": "Choose one complete map file of 8 MB or smaller."
               }
             }
           },
@@ -21015,12 +21790,12 @@
             "code": "gis.map.import.format",
             "label": {
               "native": {
-                "de": "Wähle eine GeoJSON-, GPX-, KML- oder CSV-Datei: {detail}",
-                "en": "Choose a GeoJSON, GPX, KML or CSV file: {detail}"
+                "de": "Wähle eine GeoJSON-, TopoJSON-, GPX-, KML-, KMZ-, CSV-, WKT-, gezippte Shapefile- oder .shp-Datei: {detail}",
+                "en": "Choose a GeoJSON, TopoJSON, GPX, KML, KMZ, CSV, WKT, zipped Shapefile or .shp file: {detail}"
               },
               "reuse": {
-                "de": "Wähle eine GeoJSON-, GPX-, KML- oder CSV-Datei: {detail}",
-                "en": "Choose a GeoJSON, GPX, KML or CSV file: {detail}"
+                "de": "Wähle eine GeoJSON-, TopoJSON-, GPX-, KML-, KMZ-, CSV-, WKT-, gezippte Shapefile- oder .shp-Datei: {detail}",
+                "en": "Choose a GeoJSON, TopoJSON, GPX, KML, KMZ, CSV, WKT, zipped Shapefile or .shp file: {detail}"
               }
             }
           },
@@ -21067,12 +21842,12 @@
             "code": "gis.map.import.shape",
             "label": {
               "native": {
-                "de": "Die Datei kann nicht importiert werden: „{value}“{at} ist kein WKT-POINT, -LINESTRING oder -POLYGON.",
-                "en": "The file cannot be imported: \"{value}\"{at} is not a WKT POINT, LINESTRING or POLYGON."
+                "de": "Die Datei kann nicht importiert werden: „{value}“{at} ist keine WKT-Geometrie.",
+                "en": "The file cannot be imported: \"{value}\"{at} is not a WKT geometry."
               },
               "reuse": {
-                "de": "Die Datei kann nicht importiert werden: „{value}“{at} ist kein WKT-POINT, -LINESTRING oder -POLYGON.",
-                "en": "The file cannot be imported: \"{value}\"{at} is not a WKT POINT, LINESTRING or POLYGON."
+                "de": "Die Datei kann nicht importiert werden: „{value}“{at} ist keine WKT-Geometrie.",
+                "en": "The file cannot be imported: \"{value}\"{at} is not a WKT geometry."
               }
             }
           },
@@ -21164,6 +21939,84 @@
               "reuse": {
                 "de": "Die Objekte der Datei belegen {size}; ein Import nimmt höchstens {limit} auf. Teile die Datei auf.",
                 "en": "The features of the file take {size}; one import takes at most {limit}. Split the file."
+              }
+            }
+          },
+          {
+            "code": "gis.map.import.crs",
+            "label": {
+              "native": {
+                "de": "Die Datei kann nicht importiert werden: Das Koordinatensystem „{system}“ kann nicht umgerechnet werden. Unterstützt werden WGS84, Web Mercator (EPSG:3857), UTM auf WGS84 oder ETRS89 und die Schweizer LV95 oder LV03. Rechne die Datei zuerst nach WGS84 um.",
+                "en": "The file cannot be imported: the coordinate system \"{system}\" cannot be converted. Supported are WGS84, Web Mercator (EPSG:3857), UTM on WGS84 or ETRS89 and Swiss LV95 or LV03. Convert the file to WGS84 first."
+              },
+              "reuse": {
+                "de": "Die Datei kann nicht importiert werden: Das Koordinatensystem „{system}“ kann nicht umgerechnet werden. Unterstützt werden WGS84, Web Mercator (EPSG:3857), UTM auf WGS84 oder ETRS89 und die Schweizer LV95 oder LV03. Rechne die Datei zuerst nach WGS84 um.",
+                "en": "The file cannot be imported: the coordinate system \"{system}\" cannot be converted. Supported are WGS84, Web Mercator (EPSG:3857), UTM on WGS84 or ETRS89 and Swiss LV95 or LV03. Convert the file to WGS84 first."
+              }
+            }
+          },
+          {
+            "code": "gis.map.import.unprojected",
+            "label": {
+              "native": {
+                "de": "Die Datei kann nicht importiert werden: Sie nennt kein Koordinatensystem und ihre Koordinaten sind keine Grade. Packe das Shapefile zusammen mit seiner .prj-Datei in ein ZIP oder rechne nach WGS84 um.",
+                "en": "The file cannot be imported: it names no coordinate system and its coordinates are not degrees. Zip the Shapefile together with its .prj file, or convert to WGS84."
+              },
+              "reuse": {
+                "de": "Die Datei kann nicht importiert werden: Sie nennt kein Koordinatensystem und ihre Koordinaten sind keine Grade. Packe das Shapefile zusammen mit seiner .prj-Datei in ein ZIP oder rechne nach WGS84 um.",
+                "en": "The file cannot be imported: it names no coordinate system and its coordinates are not degrees. Zip the Shapefile together with its .prj file, or convert to WGS84."
+              }
+            }
+          },
+          {
+            "code": "gis.map.import.content",
+            "label": {
+              "native": {
+                "de": "Das Archiv enthält keine {value}-Datei.",
+                "en": "The archive holds no {value} file."
+              },
+              "reuse": {
+                "de": "Das Archiv enthält keine {value}-Datei.",
+                "en": "The archive holds no {value} file."
+              }
+            }
+          },
+          {
+            "code": "gis.map.import.archive",
+            "label": {
+              "native": {
+                "de": "Das Archiv kann nicht geöffnet werden; es ist beschädigt, verschlüsselt oder entpackt zu groß. Technische Angabe: {detail}",
+                "en": "The archive cannot be opened; it is damaged, encrypted or unpacks to too much. Technical detail: {detail}"
+              },
+              "reuse": {
+                "de": "Das Archiv kann nicht geöffnet werden; es ist beschädigt, verschlüsselt oder entpackt zu groß. Technische Angabe: {detail}",
+                "en": "The archive cannot be opened; it is damaged, encrypted or unpacks to too much. Technical detail: {detail}"
+              }
+            }
+          },
+          {
+            "code": "gis.map.import.encoding",
+            "label": {
+              "native": {
+                "de": "Die Attributtabelle verwendet die Zeichenkodierung {value}; gelesen werden nur UTF-8 und Windows-1252.",
+                "en": "The attribute table uses the text encoding {value}; only UTF-8 and Windows-1252 are read."
+              },
+              "reuse": {
+                "de": "Die Attributtabelle verwendet die Zeichenkodierung {value}; gelesen werden nur UTF-8 und Windows-1252.",
+                "en": "The attribute table uses the text encoding {value}; only UTF-8 and Windows-1252 are read."
+              }
+            }
+          },
+          {
+            "code": "gis.map.import.feature",
+            "label": {
+              "native": {
+                "de": "Das Objekt „{feature}“ belegt {size}; ein Objekt darf höchstens {limit} belegen. Vereinfache seine Geometrie.",
+                "en": "Feature \"{feature}\" takes {size}; one feature takes at most {limit}. Simplify its geometry."
+              },
+              "reuse": {
+                "de": "Das Objekt „{feature}“ belegt {size}; ein Objekt darf höchstens {limit} belegen. Vereinfache seine Geometrie.",
+                "en": "Feature \"{feature}\" takes {size}; one feature takes at most {limit}. Simplify its geometry."
               }
             }
           },
@@ -21346,6 +22199,201 @@
               "reuse": {
                 "de": "Wähle genau zwei Routen aus, um sie zu verbinden.",
                 "en": "Select exactly two routes to join them."
+              }
+            }
+          },
+          {
+            "code": "gis.map.geometry-selection",
+            "label": {
+              "native": {
+                "de": "Wähle passende Geometrie aus: mindestens zwei Regionen zum Vereinigen, Schneiden oder Abziehen, Routen oder Regionen zum Vereinfachen.",
+                "en": "Select geometry this operation can use: two or more regions to unite, intersect or subtract, routes or regions to simplify."
+              },
+              "reuse": {
+                "de": "Wähle passende Geometrie aus: mindestens zwei Regionen zum Vereinigen, Schneiden oder Abziehen, Routen oder Regionen zum Vereinfachen.",
+                "en": "Select geometry this operation can use: two or more regions to unite, intersect or subtract, routes or regions to simplify."
+              }
+            }
+          },
+          {
+            "code": "gis.map.geometry-vertices",
+            "label": {
+              "native": {
+                "de": "Die Auswahl hat zu viele Stützpunkte. Wähle weniger aus oder vereinfache sie zuerst; ein Puffer nimmt bis zu 2000 Abschnitte.",
+                "en": "The selection has too many vertices. Select less, or simplify it first; a buffer takes up to 2000 segments."
+              },
+              "reuse": {
+                "de": "Die Auswahl hat zu viele Stützpunkte. Wähle weniger aus oder vereinfache sie zuerst; ein Puffer nimmt bis zu 2000 Abschnitte.",
+                "en": "The selection has too many vertices. Select less, or simplify it first; a buffer takes up to 2000 segments."
+              }
+            }
+          },
+          {
+            "code": "gis.map.geometry-complex",
+            "label": {
+              "native": {
+                "de": "Die Umrisse kreuzen sich zu oft, um sie zu berechnen. Vereinfache sie zuerst.",
+                "en": "The outlines cross too often to be computed. Simplify them first."
+              },
+              "reuse": {
+                "de": "Die Umrisse kreuzen sich zu oft, um sie zu berechnen. Vereinfache sie zuerst.",
+                "en": "The outlines cross too often to be computed. Simplify them first."
+              }
+            }
+          },
+          {
+            "code": "gis.map.geometry-parts",
+            "label": {
+              "native": {
+                "de": "Das Ergebnis hätte mehr als 256 Teile. Wähle weniger aus.",
+                "en": "The result would have more than 256 parts. Select less."
+              },
+              "reuse": {
+                "de": "Das Ergebnis hätte mehr als 256 Teile. Wähle weniger aus.",
+                "en": "The result would have more than 256 parts. Select less."
+              }
+            }
+          },
+          {
+            "code": "gis.map.geometry-distance",
+            "label": {
+              "native": {
+                "de": "Gib einen Puffer von 1 bis 1000000 Metern an oder eine Toleranz über 0 und bis 1000000 Meter.",
+                "en": "Give a buffer from 1 to 1000000 metres, or a tolerance above 0 and up to 1000000 metres."
+              },
+              "reuse": {
+                "de": "Gib einen Puffer von 1 bis 1000000 Metern an oder eine Toleranz über 0 und bis 1000000 Meter.",
+                "en": "Give a buffer from 1 to 1000000 metres, or a tolerance above 0 and up to 1000000 metres."
+              }
+            }
+          },
+          {
+            "code": "gis.map.geometry-extent",
+            "label": {
+              "native": {
+                "de": "Die Auswahl umspannt mehr als den halben Globus oder reicht an einen Pol.",
+                "en": "The selection spans more than half the globe or reaches a pole."
+              },
+              "reuse": {
+                "de": "Die Auswahl umspannt mehr als den halben Globus oder reicht an einen Pol.",
+                "en": "The selection spans more than half the globe or reaches a pole."
+              }
+            }
+          },
+          {
+            "code": "gis.map.geometry-empty",
+            "label": {
+              "native": {
+                "de": "Das Ergebnis hat keine Fläche: Die Regionen überlappen nicht, oder es bleibt nichts übrig.",
+                "en": "The result has no area: the regions do not overlap, or nothing remains."
+              },
+              "reuse": {
+                "de": "Das Ergebnis hat keine Fläche: Die Regionen überlappen nicht, oder es bleibt nichts übrig.",
+                "en": "The result has no area: the regions do not overlap, or nothing remains."
+              }
+            }
+          },
+          {
+            "code": "gis.map.geometry-unchanged",
+            "label": {
+              "native": {
+                "de": "Kein Stützpunkt liegt innerhalb der Toleranz, es gibt nichts zu vereinfachen.",
+                "en": "No vertex is within the tolerance, so there is nothing to simplify."
+              },
+              "reuse": {
+                "de": "Kein Stützpunkt liegt innerhalb der Toleranz, es gibt nichts zu vereinfachen.",
+                "en": "No vertex is within the tolerance, so there is nothing to simplify."
+              }
+            }
+          },
+          {
+            "code": "gis.map.attribute-unknown",
+            "label": {
+              "native": {
+                "de": "Kein Objekt hat ein Attribut mit diesem Namen. Die Attributnamen stehen als Spaltenköpfe in der Objekttabelle.",
+                "en": "No feature has an attribute with this name. Attribute names are the column headers of the feature table."
+              },
+              "reuse": {
+                "de": "Kein Objekt hat ein Attribut mit diesem Namen. Die Attributnamen stehen als Spaltenköpfe in der Objekttabelle.",
+                "en": "No feature has an attribute with this name. Attribute names are the column headers of the feature table."
+              }
+            }
+          },
+          {
+            "code": "gis.map.attribute-query-invalid",
+            "label": {
+              "native": {
+                "de": "Dieser Vergleich ist unvollständig: Kleiner und größer brauchen eine Zahl, Enthält braucht einen Text.",
+                "en": "This comparison is not complete: less and greater need a number, contains needs a text."
+              },
+              "reuse": {
+                "de": "Dieser Vergleich ist unvollständig: Kleiner und größer brauchen eine Zahl, Enthält braucht einen Text.",
+                "en": "This comparison is not complete: less and greater need a number, contains needs a text."
+              }
+            }
+          },
+          {
+            "code": "gis.map.attribute-not-numeric",
+            "label": {
+              "native": {
+                "de": "Klassen brauchen Zahlen, dieses Attribut enthält aber auch Text. Färbe es stattdessen nach Kategorien.",
+                "en": "Classes need numbers, but this attribute also holds text. Colour it by categories instead."
+              },
+              "reuse": {
+                "de": "Klassen brauchen Zahlen, dieses Attribut enthält aber auch Text. Färbe es stattdessen nach Kategorien.",
+                "en": "Classes need numbers, but this attribute also holds text. Colour it by categories instead."
+              }
+            }
+          },
+          {
+            "code": "gis.map.attribute-categories-many",
+            "label": {
+              "native": {
+                "de": "Dieses Attribut hat mehr als 8 verschiedene Werte, die sich farblich nicht unterscheiden lassen. Nutze Klassen für Zahlen oder wähle zuerst weniger Objekte aus.",
+                "en": "This attribute has more than 8 different values, which colours cannot tell apart. Use classes for numbers, or select fewer features first."
+              },
+              "reuse": {
+                "de": "Dieses Attribut hat mehr als 8 verschiedene Werte, die sich farblich nicht unterscheiden lassen. Nutze Klassen für Zahlen oder wähle zuerst weniger Objekte aus.",
+                "en": "This attribute has more than 8 different values, which colours cannot tell apart. Use classes for numbers, or select fewer features first."
+              }
+            }
+          },
+          {
+            "code": "gis.map.attribute-classes-invalid",
+            "label": {
+              "native": {
+                "de": "Wähle Kategorien, gleiche Intervalle oder Quantile mit 2 bis 9 Klassen.",
+                "en": "Choose categories, equal intervals or quantiles, with 2 to 9 classes."
+              },
+              "reuse": {
+                "de": "Wähle Kategorien, gleiche Intervalle oder Quantile mit 2 bis 9 Klassen.",
+                "en": "Choose categories, equal intervals or quantiles, with 2 to 9 classes."
+              }
+            }
+          },
+          {
+            "code": "gis.map.attribute-selection-empty",
+            "label": {
+              "native": {
+                "de": "Wähle zuerst die Objekte aus, deren Stil zurückgesetzt werden soll.",
+                "en": "Select the features whose style to reset first."
+              },
+              "reuse": {
+                "de": "Wähle zuerst die Objekte aus, deren Stil zurückgesetzt werden soll.",
+                "en": "Select the features whose style to reset first."
+              }
+            }
+          },
+          {
+            "code": "gis.map.attribute-too-large",
+            "label": {
+              "native": {
+                "de": "Damit würden mehr als 5.000 Objekte auf einmal geändert. Wähle zuerst weniger Objekte aus.",
+                "en": "This would change more than 5,000 features at once. Select fewer features first."
+              },
+              "reuse": {
+                "de": "Damit würden mehr als 5.000 Objekte auf einmal geändert. Wähle zuerst weniger Objekte aus.",
+                "en": "This would change more than 5,000 features at once. Select fewer features first."
               }
             }
           }
@@ -21760,6 +22808,25 @@
             }
           },
           {
+            "bodyKey": "gis2d.play.table",
+            "children": [],
+            "group": "workbench",
+            "kind": {
+              "id": "gis2d-table",
+              "kind": "app"
+            },
+            "label": {
+              "native": {
+                "de": "Tabelle",
+                "en": "Table"
+              },
+              "reuse": {
+                "de": "Tabelle",
+                "en": "Table"
+              }
+            }
+          },
+          {
             "bodyKey": "framework.body.history",
             "children": [],
             "group": "settings",
@@ -21928,6 +22995,7 @@
             }
           }
         ],
+        "utilityGroups": {},
         "windowKinds": [
           {
             "actions": [],
@@ -23442,6 +24510,7 @@
         "tools": [],
         "tutorials": [],
         "utilities": [],
+        "utilityGroups": {},
         "windowKinds": [
           {
             "actions": [
@@ -29138,6 +30207,32 @@
                         }
                       },
                       "value": "level"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Rampe entlang des Strichs",
+                          "en": "Ramp Along Stroke"
+                        },
+                        "reuse": {
+                          "de": "Rampe entlang des Strichs",
+                          "en": "Ramp Along Stroke"
+                        }
+                      },
+                      "value": "ramp"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Gelände aufrauen",
+                          "en": "Add Roughness"
+                        },
+                        "reuse": {
+                          "de": "Gelände aufrauen",
+                          "en": "Add Roughness"
+                        }
+                      },
+                      "value": "noise"
                     }
                   ]
                 }
@@ -29262,6 +30357,27 @@
                   "maxItems": 64,
                   "minItems": 1
                 }
+              },
+              {
+                "id": "seed",
+                "label": {
+                  "native": {
+                    "de": "Rausch-Startwert",
+                    "en": "Noise Seed"
+                  },
+                  "reuse": {
+                    "de": "Rausch-Startwert",
+                    "en": "Noise Seed"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "integer": true,
+                  "kind": "number",
+                  "max": 2147483647,
+                  "min": 0,
+                  "step": 1
+                }
               }
             ],
             "category": "document",
@@ -29319,7 +30435,192 @@
             }
           },
           {
-            "args": [],
+            "args": [
+              {
+                "default": "auto",
+                "id": "system",
+                "label": {
+                  "native": {
+                    "de": "Bezugssystem",
+                    "en": "Reference System"
+                  },
+                  "reuse": {
+                    "de": "Bezugssystem",
+                    "en": "Reference System"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "kind": "string",
+                  "options": [
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Aus der Datei",
+                          "en": "From the File"
+                        },
+                        "reuse": {
+                          "de": "Aus der Datei",
+                          "en": "From the File"
+                        }
+                      },
+                      "value": "auto"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Unbekannt: um das aktuelle Gelände",
+                          "en": "Unknown: Around the Current Terrain"
+                        },
+                        "reuse": {
+                          "de": "Unbekannt: um das aktuelle Gelände",
+                          "en": "Unknown: Around the Current Terrain"
+                        }
+                      },
+                      "value": "local"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "WGS84 / ETRS89 in Grad",
+                          "en": "WGS84 / ETRS89 Degrees"
+                        },
+                        "reuse": {
+                          "de": "WGS84 / ETRS89 in Grad",
+                          "en": "WGS84 / ETRS89 Degrees"
+                        }
+                      },
+                      "value": "geographic"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Web Mercator",
+                          "en": "Web Mercator"
+                        },
+                        "reuse": {
+                          "de": "Web Mercator",
+                          "en": "Web Mercator"
+                        }
+                      },
+                      "value": "web-mercator"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "UTM Nord",
+                          "en": "UTM North"
+                        },
+                        "reuse": {
+                          "de": "UTM Nord",
+                          "en": "UTM North"
+                        }
+                      },
+                      "value": "utm-north"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "UTM Süd",
+                          "en": "UTM South"
+                        },
+                        "reuse": {
+                          "de": "UTM Süd",
+                          "en": "UTM South"
+                        }
+                      },
+                      "value": "utm-south"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Schweizer LV95",
+                          "en": "Swiss LV95"
+                        },
+                        "reuse": {
+                          "de": "Schweizer LV95",
+                          "en": "Swiss LV95"
+                        }
+                      },
+                      "value": "lv95"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "Schweizer LV03",
+                          "en": "Swiss LV03"
+                        },
+                        "reuse": {
+                          "de": "Schweizer LV03",
+                          "en": "Swiss LV03"
+                        }
+                      },
+                      "value": "lv03"
+                    }
+                  ]
+                }
+              },
+              {
+                "default": 32,
+                "id": "zone",
+                "label": {
+                  "native": {
+                    "de": "UTM-Zone",
+                    "en": "UTM Zone"
+                  },
+                  "reuse": {
+                    "de": "UTM-Zone",
+                    "en": "UTM Zone"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "integer": true,
+                  "kind": "number",
+                  "max": 60,
+                  "min": 1,
+                  "step": 1
+                }
+              },
+              {
+                "default": 0,
+                "id": "lowest",
+                "label": {
+                  "native": {
+                    "de": "PNG Schwarz (m)",
+                    "en": "PNG Black (m)"
+                  },
+                  "reuse": {
+                    "de": "PNG Schwarz (m)",
+                    "en": "PNG Black (m)"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "integer": false,
+                  "kind": "number"
+                }
+              },
+              {
+                "default": 1000,
+                "id": "highest",
+                "label": {
+                  "native": {
+                    "de": "PNG Weiß (m)",
+                    "en": "PNG White (m)"
+                  },
+                  "reuse": {
+                    "de": "PNG Weiß (m)",
+                    "en": "PNG White (m)"
+                  }
+                },
+                "required": false,
+                "schema": {
+                  "integer": false,
+                  "kind": "number"
+                }
+              }
+            ],
             "category": "transfer",
             "iconId": "import",
             "id": "importElevationGrid",
@@ -29328,23 +30629,23 @@
             "kind": "shell",
             "label": {
               "native": {
-                "de": "Höhenraster importieren…",
-                "en": "Import Elevation Grid…"
+                "de": "Höhendatei importieren…",
+                "en": "Import Elevation File…"
               },
               "reuse": {
-                "de": "Höhenraster importieren…",
-                "en": "Import Elevation Grid…"
+                "de": "Höhendatei importieren…",
+                "en": "Import Elevation File…"
               }
             },
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Importiert ein Esri-ASCII-Raster (.asc, bis zu 16 MB) mit Höhen in Metern, in WGS84-Grad oder projizierten Metern. Raster mit mehr als 129 Punkten pro Achse werden neu abgetastet. Ersetzt das aktuelle Höhenraster.",
-                  "en": "Imports an Esri ASCII Grid (.asc, up to 16 MB) with elevations in metres, in WGS84 degrees or projected metres. Grids above 129 samples per axis are resampled. Replaces the current elevation grid."
+                  "de": "Importiert ein Esri-ASCII-Raster, XYZ-Text, GeoTIFF oder Graustufen-PNG mit 8 oder 16 Bit (bis zu 16 MB) oder eine SRTM-.hgt-Kachel mit Höhen in Metern. Koordinaten in WGS84, ETRS89, Web Mercator, UTM, LV95 oder LV03 werden umgerechnet. Raster mit mehr als 129 Punkten pro Achse werden neu abgetastet. Ersetzt das aktuelle Höhenraster.",
+                  "en": "Imports an Esri ASCII Grid, XYZ text, GeoTIFF or 8 or 16 bit grey PNG (up to 16 MB) or an SRTM .hgt tile with elevations in metres. Coordinates in WGS84, ETRS89, Web Mercator, UTM, LV95 or LV03 are converted. Grids above 129 samples per axis are resampled. Replaces the current elevation grid."
                 },
                 "reuse": {
-                  "de": "Importiert ein Esri-ASCII-Raster (.asc, bis zu 16 MB) mit Höhen in Metern, in WGS84-Grad oder projizierten Metern. Raster mit mehr als 129 Punkten pro Achse werden neu abgetastet. Ersetzt das aktuelle Höhenraster.",
-                  "en": "Imports an Esri ASCII Grid (.asc, up to 16 MB) with elevations in metres, in WGS84 degrees or projected metres. Grids above 129 samples per axis are resampled. Replaces the current elevation grid."
+                  "de": "Importiert ein Esri-ASCII-Raster, XYZ-Text, GeoTIFF oder Graustufen-PNG mit 8 oder 16 Bit (bis zu 16 MB) oder eine SRTM-.hgt-Kachel mit Höhen in Metern. Koordinaten in WGS84, ETRS89, Web Mercator, UTM, LV95 oder LV03 werden umgerechnet. Raster mit mehr als 129 Punkten pro Achse werden neu abgetastet. Ersetzt das aktuelle Höhenraster.",
+                  "en": "Imports an Esri ASCII Grid, XYZ text, GeoTIFF or 8 or 16 bit grey PNG (up to 16 MB) or an SRTM .hgt tile with elevations in metres. Coordinates in WGS84, ETRS89, Web Mercator, UTM, LV95 or LV03 are converted. Grids above 129 samples per axis are resampled. Replaces the current elevation grid."
                 }
               },
               "effects": {
@@ -29710,6 +31011,71 @@
                         }
                       },
                       "value": ".asc"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".xyz",
+                          "en": ".xyz"
+                        },
+                        "reuse": {
+                          "de": ".xyz",
+                          "en": ".xyz"
+                        }
+                      },
+                      "value": ".xyz"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".hgt",
+                          "en": ".hgt"
+                        },
+                        "reuse": {
+                          "de": ".hgt",
+                          "en": ".hgt"
+                        }
+                      },
+                      "value": ".hgt"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".tif",
+                          "en": ".tif"
+                        },
+                        "reuse": {
+                          "de": ".tif",
+                          "en": ".tif"
+                        }
+                      },
+                      "value": ".tif"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".tiff",
+                          "en": ".tiff"
+                        },
+                        "reuse": {
+                          "de": ".tiff",
+                          "en": ".tiff"
+                        }
+                      },
+                      "value": ".tiff"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": ".png",
+                          "en": ".png"
+                        },
+                        "reuse": {
+                          "de": ".png",
+                          "en": ".png"
+                        }
+                      },
+                      "value": ".png"
                     }
                   ]
                 }
@@ -29733,27 +31099,7 @@
                 "schema": {
                   "integer": true,
                   "kind": "number",
-                  "max": 16777216
-                }
-              },
-              {
-                "id": "fileDropText",
-                "label": {
-                  "native": {
-                    "de": "Abgelegte Datei als Text lesen",
-                    "en": "Dropped file read as text"
-                  },
-                  "reuse": {
-                    "de": "Abgelegte Datei als Text lesen",
-                    "en": "Dropped file read as text"
-                  }
-                },
-                "presentation": {
-                  "kind": "hidden"
-                },
-                "required": false,
-                "schema": {
-                  "kind": "boolean"
+                  "max": 25934402
                 }
               }
             ],
@@ -29765,23 +31111,23 @@
             "kind": "mutation",
             "label": {
               "native": {
-                "de": "Höhenraster laden",
-                "en": "Load Elevation Grid"
+                "de": "Höhendatei laden",
+                "en": "Load Elevation File"
               },
               "reuse": {
-                "de": "Höhenraster laden",
-                "en": "Load Elevation Grid"
+                "de": "Höhendatei laden",
+                "en": "Load Elevation File"
               }
             },
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Lädt ein Esri-ASCII-Raster aus einer ausgewählten lokalen Datei und ersetzt das aktuelle Höhenraster.",
-                  "en": "Loads an Esri ASCII Grid from a selected local file, replacing the current elevation grid."
+                  "de": "Lädt eine Höhendatei als ASCII-Raster, XYZ, SRTM, GeoTIFF oder PNG und ersetzt das aktuelle Höhenraster.",
+                  "en": "Loads an ASCII Grid, XYZ, SRTM, GeoTIFF or PNG elevation file, replacing the current elevation grid."
                 },
                 "reuse": {
-                  "de": "Lädt ein Esri-ASCII-Raster aus einer ausgewählten lokalen Datei und ersetzt das aktuelle Höhenraster.",
-                  "en": "Loads an Esri ASCII Grid from a selected local file, replacing the current elevation grid."
+                  "de": "Lädt eine Höhendatei als ASCII-Raster, XYZ, SRTM, GeoTIFF oder PNG und ersetzt das aktuelle Höhenraster.",
+                  "en": "Loads an ASCII Grid, XYZ, SRTM, GeoTIFF or PNG elevation file, replacing the current elevation grid."
                 }
               },
               "effects": {
@@ -29990,15 +31336,41 @@
                     {
                       "label": {
                         "native": {
-                          "de": "PNG",
-                          "en": "PNG"
+                          "de": "PNG-Bild",
+                          "en": "PNG Picture"
                         },
                         "reuse": {
-                          "de": "PNG",
-                          "en": "PNG"
+                          "de": "PNG-Bild",
+                          "en": "PNG Picture"
                         }
                       },
                       "value": "png"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "PNG-Höhenbild (16 Bit)",
+                          "en": "PNG Heightmap (16 bit)"
+                        },
+                        "reuse": {
+                          "de": "PNG-Höhenbild (16 Bit)",
+                          "en": "PNG Heightmap (16 bit)"
+                        }
+                      },
+                      "value": "heightmap-png"
+                    },
+                    {
+                      "label": {
+                        "native": {
+                          "de": "GeoTIFF (Float32, WGS84)",
+                          "en": "GeoTIFF (float32, WGS84)"
+                        },
+                        "reuse": {
+                          "de": "GeoTIFF (Float32, WGS84)",
+                          "en": "GeoTIFF (float32, WGS84)"
+                        }
+                      },
+                      "value": "geotiff"
                     },
                     {
                       "label": {
@@ -30049,12 +31421,12 @@
             "semantics": {
               "description": {
                 "native": {
-                  "de": "Lädt das Gelände als glTF, GLB, OBJ, STL, PLY, LAS, DWG, DXF, PNG, JSON oder Text herunter.",
-                  "en": "Downloads the terrain as glTF, GLB, OBJ, STL, PLY, LAS, DWG, DXF, PNG, JSON or text."
+                  "de": "Lädt das Gelände als glTF, GLB, OBJ, STL, PLY, LAS, DWG, DXF, PNG-Bild, 16-Bit-PNG-Höhenbild, Float32-GeoTIFF in WGS84, JSON oder Text herunter.",
+                  "en": "Downloads the terrain as glTF, GLB, OBJ, STL, PLY, LAS, DWG, DXF, PNG picture, 16 bit PNG heightmap, float32 WGS84 GeoTIFF, JSON or text."
                 },
                 "reuse": {
-                  "de": "Lädt das Gelände als glTF, GLB, OBJ, STL, PLY, LAS, DWG, DXF, PNG, JSON oder Text herunter.",
-                  "en": "Downloads the terrain as glTF, GLB, OBJ, STL, PLY, LAS, DWG, DXF, PNG, JSON or text."
+                  "de": "Lädt das Gelände als glTF, GLB, OBJ, STL, PLY, LAS, DWG, DXF, PNG-Bild, 16-Bit-PNG-Höhenbild, Float32-GeoTIFF in WGS84, JSON oder Text herunter.",
+                  "en": "Downloads the terrain as glTF, GLB, OBJ, STL, PLY, LAS, DWG, DXF, PNG picture, 16 bit PNG heightmap, float32 WGS84 GeoTIFF, JSON or text."
                 }
               },
               "effects": {
@@ -31052,12 +32424,12 @@
             "code": "gis.terrain.import.size",
             "label": {
               "native": {
-                "de": "Wähle eine vollständige ASCII-Rasterdatei mit höchstens 16 MB.",
-                "en": "Choose a complete ASCII Grid file of 16 MB or smaller."
+                "de": "Wähle eine vollständige Höhendatei mit höchstens 16 MB oder eine SRTM-Kachel.",
+                "en": "Choose a complete elevation file of 16 MB or smaller, or an SRTM tile."
               },
               "reuse": {
-                "de": "Wähle eine vollständige ASCII-Rasterdatei mit höchstens 16 MB.",
-                "en": "Choose a complete ASCII Grid file of 16 MB or smaller."
+                "de": "Wähle eine vollständige Höhendatei mit höchstens 16 MB oder eine SRTM-Kachel.",
+                "en": "Choose a complete elevation file of 16 MB or smaller, or an SRTM tile."
               }
             }
           },
@@ -31065,12 +32437,12 @@
             "code": "gis.terrain.import.header",
             "label": {
               "native": {
-                "de": "Der ASCII-Rasterkopf benötigt Abmessungen, Zellgröße oder DX und DY sowie zusammengehörige Eck- oder Mittelpunktkoordinaten.",
-                "en": "The ASCII Grid header requires dimensions, cell size or DX and DY, and a matching corner or centre origin."
+                "de": "Der Dateikopf ist unvollständig oder die Punkte bilden kein regelmäßiges Raster. Ein ASCII-Raster benötigt Abmessungen, Zellgröße oder DX und DY sowie zusammengehörige Eck- oder Mittelpunktkoordinaten.",
+                "en": "The file header is incomplete or its points do not form a regular grid. An ASCII Grid needs dimensions, cell size or DX and DY, and a matching corner or centre origin."
               },
               "reuse": {
-                "de": "Der ASCII-Rasterkopf benötigt Abmessungen, Zellgröße oder DX und DY sowie zusammengehörige Eck- oder Mittelpunktkoordinaten.",
-                "en": "The ASCII Grid header requires dimensions, cell size or DX and DY, and a matching corner or centre origin."
+                "de": "Der Dateikopf ist unvollständig oder die Punkte bilden kein regelmäßiges Raster. Ein ASCII-Raster benötigt Abmessungen, Zellgröße oder DX und DY sowie zusammengehörige Eck- oder Mittelpunktkoordinaten.",
+                "en": "The file header is incomplete or its points do not form a regular grid. An ASCII Grid needs dimensions, cell size or DX and DY, and a matching corner or centre origin."
               }
             }
           },
@@ -31078,12 +32450,12 @@
             "code": "gis.terrain.import.bounds",
             "label": {
               "native": {
-                "de": "Die Ausdehnung des ASCII-Rasters ist keine gültige Fläche.",
-                "en": "The extent of the ASCII Grid is not a valid area."
+                "de": "Die Ausdehnung des Rasters ist im gewählten Bezugssystem keine gültige Fläche.",
+                "en": "The extent of the grid is not a valid area in the chosen reference system."
               },
               "reuse": {
-                "de": "Die Ausdehnung des ASCII-Rasters ist keine gültige Fläche.",
-                "en": "The extent of the ASCII Grid is not a valid area."
+                "de": "Die Ausdehnung des Rasters ist im gewählten Bezugssystem keine gültige Fläche.",
+                "en": "The extent of the grid is not a valid area in the chosen reference system."
               }
             }
           },
@@ -31091,12 +32463,12 @@
             "code": "gis.terrain.import.dimensions",
             "label": {
               "native": {
-                "de": "Wähle ein Höhenraster mit mindestens 2 Rasterpunkten pro Achse.",
-                "en": "Choose an elevation grid with at least 2 samples on each axis."
+                "de": "Wähle ein Höhenraster mit mindestens 2 Rasterpunkten pro Achse und höchstens 36 Millionen Rasterpunkten.",
+                "en": "Choose an elevation grid with at least 2 samples on each axis and at most 36 million samples."
               },
               "reuse": {
-                "de": "Wähle ein Höhenraster mit mindestens 2 Rasterpunkten pro Achse.",
-                "en": "Choose an elevation grid with at least 2 samples on each axis."
+                "de": "Wähle ein Höhenraster mit mindestens 2 Rasterpunkten pro Achse und höchstens 36 Millionen Rasterpunkten.",
+                "en": "Choose an elevation grid with at least 2 samples on each axis and at most 36 million samples."
               }
             }
           },
@@ -31123,6 +32495,110 @@
               "reuse": {
                 "de": "Dieses Gelände hat kein gespeichertes Höhenraster.",
                 "en": "This terrain has no saved elevation grid."
+              }
+            }
+          },
+          {
+            "code": "gis.terrain.import.format",
+            "label": {
+              "native": {
+                "de": "Wähle eine ASCII-Raster-, XYZ-, SRTM- (.hgt), GeoTIFF- oder PNG-Datei.",
+                "en": "Choose an ASCII Grid, XYZ, SRTM (.hgt), GeoTIFF or PNG file."
+              },
+              "reuse": {
+                "de": "Wähle eine ASCII-Raster-, XYZ-, SRTM- (.hgt), GeoTIFF- oder PNG-Datei.",
+                "en": "Choose an ASCII Grid, XYZ, SRTM (.hgt), GeoTIFF or PNG file."
+              }
+            }
+          },
+          {
+            "code": "gis.terrain.import.truncated",
+            "label": {
+              "native": {
+                "de": "Die Datei ist unvollständig.",
+                "en": "The file is incomplete."
+              },
+              "reuse": {
+                "de": "Die Datei ist unvollständig.",
+                "en": "The file is incomplete."
+              }
+            }
+          },
+          {
+            "code": "gis.terrain.import.encoding",
+            "label": {
+              "native": {
+                "de": "Die Datei kam nicht unversehrt an. Wähle sie erneut.",
+                "en": "The file did not arrive intact. Choose it again."
+              },
+              "reuse": {
+                "de": "Die Datei kam nicht unversehrt an. Wähle sie erneut.",
+                "en": "The file did not arrive intact. Choose it again."
+              }
+            }
+          },
+          {
+            "code": "gis.terrain.import.unsupported",
+            "label": {
+              "native": {
+                "de": "Diese Variante wird nicht unterstützt. GeoTIFF: ein Kanal mit 16- oder 32-Bit-Ganzzahlen oder 32-Bit-Gleitkommazahlen, unkomprimiert, PackBits, LZW oder Deflate. PNG: 8 oder 16 Bit Graustufen ohne Interlacing.",
+                "en": "This variant is not supported. GeoTIFF: one band of 16 or 32 bit integers or 32 bit floats, stored, PackBits, LZW or Deflate. PNG: 8 or 16 bit grey without interlacing."
+              },
+              "reuse": {
+                "de": "Diese Variante wird nicht unterstützt. GeoTIFF: ein Kanal mit 16- oder 32-Bit-Ganzzahlen oder 32-Bit-Gleitkommazahlen, unkomprimiert, PackBits, LZW oder Deflate. PNG: 8 oder 16 Bit Graustufen ohne Interlacing.",
+                "en": "This variant is not supported. GeoTIFF: one band of 16 or 32 bit integers or 32 bit floats, stored, PackBits, LZW or Deflate. PNG: 8 or 16 bit grey without interlacing."
+              }
+            }
+          },
+          {
+            "code": "gis.terrain.import.georeference",
+            "label": {
+              "native": {
+                "de": "Die GeoTIFF-Datei hat keine verwendbare, nach Norden ausgerichtete Georeferenz.",
+                "en": "The GeoTIFF has no usable north-up georeference."
+              },
+              "reuse": {
+                "de": "Die GeoTIFF-Datei hat keine verwendbare, nach Norden ausgerichtete Georeferenz.",
+                "en": "The GeoTIFF has no usable north-up georeference."
+              }
+            }
+          },
+          {
+            "code": "gis.terrain.import.system",
+            "label": {
+              "native": {
+                "de": "Das Bezugssystem ist nicht bekannt. Wähle WGS84, ETRS89, Web Mercator, UTM, LV95 oder LV03 oder importiere es als unbekannt.",
+                "en": "The reference system is not known. Choose WGS84, ETRS89, Web Mercator, UTM, LV95 or LV03, or import it as unknown."
+              },
+              "reuse": {
+                "de": "Das Bezugssystem ist nicht bekannt. Wähle WGS84, ETRS89, Web Mercator, UTM, LV95 oder LV03 oder importiere es als unbekannt.",
+                "en": "The reference system is not known. Choose WGS84, ETRS89, Web Mercator, UTM, LV95 or LV03, or import it as unknown."
+              }
+            }
+          },
+          {
+            "code": "gis.terrain.import.tile",
+            "label": {
+              "native": {
+                "de": "Eine SRTM-Kachel braucht ihren ursprünglichen Namen, etwa N46E007.hgt.",
+                "en": "An SRTM tile needs its original name, such as N46E007.hgt."
+              },
+              "reuse": {
+                "de": "Eine SRTM-Kachel braucht ihren ursprünglichen Namen, etwa N46E007.hgt.",
+                "en": "An SRTM tile needs its original name, such as N46E007.hgt."
+              }
+            }
+          },
+          {
+            "code": "gis.terrain.import.heights",
+            "label": {
+              "native": {
+                "de": "Die Höhe für Schwarz muss unter der Höhe für Weiß liegen.",
+                "en": "The height of black must be below the height of white."
+              },
+              "reuse": {
+                "de": "Die Höhe für Schwarz muss unter der Höhe für Weiß liegen.",
+                "en": "The height of black must be below the height of white."
               }
             }
           },
@@ -31959,6 +33435,32 @@
             }
           },
           {
+            "code": "gis.terrain.camera.invalid",
+            "label": {
+              "native": {
+                "de": "Die Kameraposition ist ungültig.",
+                "en": "The camera position is invalid."
+              },
+              "reuse": {
+                "de": "Die Kameraposition ist ungültig.",
+                "en": "The camera position is invalid."
+              }
+            }
+          },
+          {
+            "code": "gis.terrain.action.unknown",
+            "label": {
+              "native": {
+                "de": "Diese Aktion ist für das Gelände nicht verfügbar.",
+                "en": "This action is not available for the terrain."
+              },
+              "reuse": {
+                "de": "Diese Aktion ist für das Gelände nicht verfügbar.",
+                "en": "This action is not available for the terrain."
+              }
+            }
+          },
+          {
             "code": "gis.terrain.brush.settings-invalid",
             "label": {
               "native": {
@@ -32304,6 +33806,26 @@
             "action": {
               "action": "setActiveUtility",
               "args": {
+                "utilityId": "terrainRamp"
+              },
+              "controllerId": "s.gis.gisterrain@1/*#editor"
+            },
+            "keys": "p"
+          },
+          {
+            "action": {
+              "action": "setActiveUtility",
+              "args": {
+                "utilityId": "terrainNoise"
+              },
+              "controllerId": "s.gis.gisterrain@1/*#editor"
+            },
+            "keys": "n"
+          },
+          {
+            "action": {
+              "action": "setActiveUtility",
+              "args": {
                 "utilityId": "terrainGrade"
               },
               "controllerId": "s.gis.gisterrain@1/*#editor"
@@ -32571,6 +34093,40 @@
           {
             "allowsActionsWhileActive": true,
             "cursor": "crosshair",
+            "iconId": "triangle",
+            "id": "terrainRamp",
+            "keys": "p",
+            "label": {
+              "native": {
+                "de": "Rampe zeichnen",
+                "en": "Draw Ramp"
+              },
+              "reuse": {
+                "de": "Rampe zeichnen",
+                "en": "Draw Ramp"
+              }
+            }
+          },
+          {
+            "allowsActionsWhileActive": true,
+            "cursor": "crosshair",
+            "iconId": "sparkles",
+            "id": "terrainNoise",
+            "keys": "n",
+            "label": {
+              "native": {
+                "de": "Gelände aufrauen",
+                "en": "Roughen Terrain"
+              },
+              "reuse": {
+                "de": "Gelände aufrauen",
+                "en": "Roughen Terrain"
+              }
+            }
+          },
+          {
+            "allowsActionsWhileActive": true,
+            "cursor": "crosshair",
             "iconId": "square-dashed",
             "id": "terrainGrade",
             "keys": "g",
@@ -32620,6 +34176,7 @@
             }
           }
         ],
+        "utilityGroups": {},
         "windowKinds": [
           {
             "actions": [],
@@ -32653,6 +34210,8 @@
               "terrainLower",
               "terrainSmooth",
               "terrainFlatten",
+              "terrainRamp",
+              "terrainNoise",
               "terrainGrade",
               "terrainMovePosition",
               "terrainMeasure"
@@ -33302,7 +34861,73 @@
           "subset": "*"
         },
         "dialogs": [],
-        "faultNotices": [],
+        "faultNotices": [
+          {
+            "code": "gis.terrain.viewer.window-required",
+            "label": {
+              "native": {
+                "de": "Wähle das Geländefenster für die Einstellung.",
+                "en": "Choose the terrain window to configure."
+              },
+              "reuse": {
+                "de": "Wähle das Geländefenster für die Einstellung.",
+                "en": "Choose the terrain window to configure."
+              }
+            }
+          },
+          {
+            "code": "gis.terrain.viewer.camera-invalid",
+            "label": {
+              "native": {
+                "de": "Die Kameraposition ist ungültig.",
+                "en": "The camera position is invalid."
+              },
+              "reuse": {
+                "de": "Die Kameraposition ist ungültig.",
+                "en": "The camera position is invalid."
+              }
+            }
+          },
+          {
+            "code": "gis.terrain.viewer.display-invalid",
+            "label": {
+              "native": {
+                "de": "Wähle eine aufgeführte Darstellung und einen aufgeführten Farbverlauf, einen Sonnenazimut von 0° bis 360° und eine Sonnenhöhe von 0° bis 90°.",
+                "en": "Choose a listed display and colour ramp, a sun azimuth from 0° to 360° and an altitude from 0° to 90°."
+              },
+              "reuse": {
+                "de": "Wähle eine aufgeführte Darstellung und einen aufgeführten Farbverlauf, einen Sonnenazimut von 0° bis 360° und eine Sonnenhöhe von 0° bis 90°.",
+                "en": "Choose a listed display and colour ramp, a sun azimuth from 0° to 360° and an altitude from 0° to 90°."
+              }
+            }
+          },
+          {
+            "code": "gis.terrain.viewer.action-unknown",
+            "label": {
+              "native": {
+                "de": "Diese Aktion ist im Geländebetrachter nicht verfügbar.",
+                "en": "This action is not available in the terrain viewer."
+              },
+              "reuse": {
+                "de": "Diese Aktion ist im Geländebetrachter nicht verfügbar.",
+                "en": "This action is not available in the terrain viewer."
+              }
+            }
+          },
+          {
+            "code": "gis.terrain.viewer.retained-route-required",
+            "label": {
+              "native": {
+                "de": "Die Fenstereinstellung konnte nicht übernommen werden.",
+                "en": "The window setting could not be applied."
+              },
+              "reuse": {
+                "de": "Die Fenstereinstellung konnte nicht übernommen werden.",
+                "en": "The window setting could not be applied."
+              }
+            }
+          }
+        ],
         "iconId": "gis3d",
         "id": "s.gis.gisterrain@1/*#viewer",
         "interactions": [],
@@ -33436,6 +35061,7 @@
         "tools": [],
         "tutorials": [],
         "utilities": [],
+        "utilityGroups": {},
         "windowKinds": [
           {
             "actions": [
@@ -33928,6 +35554,7 @@
     "commands": [],
     "dependencies": [
       {
+        "activation": "on-demand",
         "pluginId": "stdio",
         "version": "=0.1.0"
       }
@@ -34045,170 +35672,13 @@
       }
     },
     "pluginId": "gis",
+    "tags": [
+      "3d-artifacts"
+    ],
     "topicContributions": [
       {
         "payload": {
           "codecs": [
-            {
-              "artifactKind": "s.stdio.avi",
-              "definitionIdentity": "s.stdio.avi",
-              "descriptorCodecId": "s.stdio.avi.standard.1-0.codec.native-document.v1",
-              "extension": "semio",
-              "factoryId": "stdio.native.avi.v1",
-              "packSchemaHash": "9cf1539f213640bf8dadec0ecea48e514389221e3c2bd94ce22784d0f6f0b640",
-              "runtimeCapabilityId": "s.stdio.avi.standard.1-0.codec.codec-stdio-avi-extension-semio.v1",
-              "schema": "stdio.avi"
-            },
-            {
-              "artifactKind": "s.stdio.bcf",
-              "definitionIdentity": "s.stdio.bcf",
-              "descriptorCodecId": "s.stdio.bcf.standard.2-1.codec.native-document.v1",
-              "extension": "semio",
-              "factoryId": "stdio.native.bcf.v1",
-              "packSchemaHash": "3db82c280974ca9d731e2e307793fa20f8dec869248743cfc9c2e83c7b06c4d0",
-              "runtimeCapabilityId": "s.stdio.bcf.standard.2-1.codec.codec-stdio-bcf-extension-semio.v1",
-              "schema": "stdio.bcf"
-            },
-            {
-              "artifactKind": "s.stdio.bmp",
-              "definitionIdentity": "s.stdio.bmp",
-              "descriptorCodecId": "s.stdio.bmp.standard.v3.codec.native-document.v1",
-              "extension": "bmp",
-              "factoryId": "stdio.native.bmp.v1",
-              "packSchemaHash": "2a06f793b2efde7a3cce95eacb152fe562bc4ce3e7ad4ebb7e41c624a5c56f78",
-              "runtimeCapabilityId": "s.stdio.bmp.standard.v3.codec.codec-stdio-bmp-extension-bmp.v1",
-              "schema": "stdio.bmp"
-            },
-            {
-              "artifactKind": "s.stdio.csv",
-              "definitionIdentity": "s.stdio.csv",
-              "descriptorCodecId": "s.stdio.csv.standard.rfc4180.codec.native-document.v1",
-              "extension": "csv",
-              "factoryId": "stdio.native.csv.v1",
-              "packSchemaHash": "a5b7db2820045d52235b1443d8f75fd4fb1dc1029408e501d2132ae7e7912623",
-              "runtimeCapabilityId": "s.stdio.csv.standard.rfc4180.codec.codec-stdio-csv-extension-csv.v1",
-              "schema": "stdio.csv"
-            },
-            {
-              "artifactKind": "s.stdio.deflate",
-              "definitionIdentity": "s.stdio.deflate",
-              "descriptorCodecId": "s.stdio.deflate.standard.rfc1950.codec.native-document.v1",
-              "extension": "zz",
-              "factoryId": "stdio.native.deflate.v1",
-              "packSchemaHash": "8fb3ab47840a0b86ee612f4dae7b1922f080bb881d24fd691b1cb08b2bcd8035",
-              "runtimeCapabilityId": "s.stdio.deflate.standard.rfc1950.codec.codec-stdio-deflate-extension-zz.v1",
-              "schema": "stdio.deflate"
-            },
-            {
-              "artifactKind": "s.stdio.docx",
-              "definitionIdentity": "s.stdio.docx",
-              "descriptorCodecId": "s.stdio.docx.standard.ecma-376.codec.native-document.v1",
-              "extension": "docx",
-              "factoryId": "stdio.native.docx.v1",
-              "packSchemaHash": "8ab98ce506ac2e5d6b432dc20a85507f723dafe79071b08bdb0a74e18ebd070c",
-              "runtimeCapabilityId": "s.stdio.docx.standard.ecma-376.codec.codec-stdio-docx-extension-docx.v1",
-              "schema": "stdio.docx"
-            },
-            {
-              "artifactKind": "s.stdio.dwg",
-              "definitionIdentity": "s.stdio.dwg",
-              "descriptorCodecId": "s.stdio.dwg.standard.ac1024.codec.native-document.v1",
-              "extension": "dwg",
-              "factoryId": "stdio.native.dwg.v1",
-              "packSchemaHash": "29035528709921a6dadecf2968004525baa90f33690d5dc5e09ee4fe49852bb5",
-              "runtimeCapabilityId": "s.stdio.dwg.standard.ac1018.codec.codec-stdio-dwg-extension-dwg.v1",
-              "schema": "stdio.dwg"
-            },
-            {
-              "artifactKind": "s.stdio.dxf",
-              "definitionIdentity": "s.stdio.dxf",
-              "descriptorCodecId": "s.stdio.dxf.standard.r12.codec.native-document.v1",
-              "extension": "dxf",
-              "factoryId": "stdio.native.dxf.v1",
-              "packSchemaHash": "08a20dae60b12a9e0efa0a57df68b65791d368d2ca17c26c4cf88e1b0b4c3018",
-              "runtimeCapabilityId": "s.stdio.dxf.standard.r12.codec.codec-stdio-dxf-extension-dxf.v1",
-              "schema": "stdio.dxf"
-            },
-            {
-              "artifactKind": "s.stdio.gif",
-              "definitionIdentity": "s.stdio.gif",
-              "descriptorCodecId": "s.stdio.gif.standard.87a.codec.native-document.v1",
-              "extension": "gif",
-              "factoryId": "stdio.native.gif.87a.v1",
-              "packSchemaHash": "8153c839b3d18595c3de0997cb9b3ed9762d28f02d2539cafea2e01695f8e07f",
-              "runtimeCapabilityId": "s.stdio.gif.standard.87a.codec.codec-stdio-gif-extension-gif.v1",
-              "schema": "stdio.gif"
-            },
-            {
-              "artifactKind": "s.stdio.gif",
-              "definitionIdentity": "s.stdio.gif",
-              "descriptorCodecId": "s.stdio.gif.standard.89a.codec.native-document.v1",
-              "extension": "gif",
-              "factoryId": "stdio.native.gif.89a.v1",
-              "packSchemaHash": "a599ebc7a40f24e96e2da48d4b6e78713736c32be12694301b3436fde084f75b",
-              "runtimeCapabilityId": "s.stdio.gif.standard.89a.codec.codec-stdio-gif-89a-extension-gif.v1",
-              "schema": "stdio.gif.89a"
-            },
-            {
-              "artifactKind": "s.stdio.gltf",
-              "definitionIdentity": "s.stdio.gltf",
-              "descriptorCodecId": "s.stdio.gltf.standard.2-0.codec.native-document.v1",
-              "extension": "gltf",
-              "factoryId": "stdio.native.gltf.v1",
-              "packSchemaHash": "f00bfa9ea08ec5235139f7b262adf94c2f53908efbdeae1f98540d23cbf9c01f",
-              "runtimeCapabilityId": "s.stdio.gltf.standard.2-0.codec.codec-stdio-gltf-extension-gltf.v1",
-              "schema": "stdio.gltf"
-            },
-            {
-              "artifactKind": "s.stdio.html",
-              "definitionIdentity": "s.stdio.html",
-              "descriptorCodecId": "s.stdio.html.standard.5.codec.native-document.v1",
-              "extension": "html",
-              "factoryId": "stdio.native.html.v1",
-              "packSchemaHash": "563a275178326c5e528ca2c6a9c5c4b4da8b7e0c83af5d6d49b0ea5b8b0b3e0d",
-              "runtimeCapabilityId": "s.stdio.html.standard.5.codec.codec-stdio-html-extension-html.v1",
-              "schema": "stdio.html"
-            },
-            {
-              "artifactKind": "s.stdio.idml",
-              "definitionIdentity": "s.stdio.idml",
-              "descriptorCodecId": "s.stdio.idml.standard.8-0.codec.native-document.v1",
-              "extension": "idml",
-              "factoryId": "stdio.native.idml.v1",
-              "packSchemaHash": "32afdfb0a01bab498e3b3e63cc557cb8e1b9e5619be657d6bfdbd0993997757e",
-              "runtimeCapabilityId": "s.stdio.idml.standard.8-0.codec.codec-stdio-idml-extension-idml.v1",
-              "schema": "stdio.idml"
-            },
-            {
-              "artifactKind": "s.stdio.jpg",
-              "definitionIdentity": "s.stdio.jpg",
-              "descriptorCodecId": "s.stdio.jpg.standard.jfif-1-01.codec.native-document.v1",
-              "extension": "jpg",
-              "factoryId": "stdio.native.jpg.v1",
-              "packSchemaHash": "c243665f7783cf5feb236fb92a7613c5a3ff10c4b30e26b138f7cbe2bca0d38f",
-              "runtimeCapabilityId": "s.stdio.jpg.standard.jfif-1-01.codec.codec-stdio-jpg-extension-jpg.v1",
-              "schema": "stdio.jpg"
-            },
-            {
-              "artifactKind": "s.stdio.json",
-              "definitionIdentity": "s.stdio.json",
-              "descriptorCodecId": "s.stdio.json.standard.rfc8259.codec.native-document.v1",
-              "extension": "json",
-              "factoryId": "stdio.native.json.v1",
-              "packSchemaHash": "d6934119d75ee476e8935e7381ce17d6306238a8393cb47ade63a1ea5e5d362a",
-              "runtimeCapabilityId": "s.stdio.json.standard.rfc8259.codec.codec-stdio-json-extension-json.v1",
-              "schema": "stdio.json"
-            },
-            {
-              "artifactKind": "s.stdio.las",
-              "definitionIdentity": "s.stdio.las",
-              "descriptorCodecId": "s.stdio.las.standard.1-0.codec.native-document.v1",
-              "extension": "las",
-              "factoryId": "stdio.native.las.v1",
-              "packSchemaHash": "d87bca2d5758e45c87c770de1997f5d92e2b5a080e8ed3802dca83dfa78d404d",
-              "runtimeCapabilityId": "s.stdio.las.standard.1-0.codec.codec-stdio-las-extension-las.v1",
-              "schema": "stdio.las"
-            },
             {
               "artifactKind": "s.stdio.md",
               "definitionIdentity": "s.stdio.md",
@@ -34218,186 +35688,6 @@
               "packSchemaHash": "b1abe95d764849c42fc6c74af61b4efccbaf64881007bf05094c887643a0bbbe",
               "runtimeCapabilityId": "s.stdio.md.standard.commonmark.codec.codec-stdio-md-extension-md.v1",
               "schema": "stdio.md"
-            },
-            {
-              "artifactKind": "s.stdio.mp3",
-              "definitionIdentity": "s.stdio.mp3",
-              "descriptorCodecId": "s.stdio.mp3.standard.mpeg1-layer3.codec.native-document.v1",
-              "extension": "semio",
-              "factoryId": "stdio.native.mp3.v1",
-              "packSchemaHash": "f9b717aff034cbe4b3512df0c279ba08e5d23acb51aedc332ad23cbec39ed5bf",
-              "runtimeCapabilityId": "s.stdio.mp3.standard.mpeg1-layer3.codec.codec-stdio-mp3-extension-semio.v1",
-              "schema": "stdio.mp3"
-            },
-            {
-              "artifactKind": "s.stdio.mp4",
-              "definitionIdentity": "s.stdio.mp4",
-              "descriptorCodecId": "s.stdio.mp4.standard.isobmff.codec.native-document.v1",
-              "extension": "semio",
-              "factoryId": "stdio.native.mp4.v1",
-              "packSchemaHash": "9dad46e23ba09d65169082c99bb33dfccf19ea9047d383ebf7b8f9242e25028d",
-              "runtimeCapabilityId": "s.stdio.mp4.standard.isobmff.codec.codec-stdio-mp4-extension-semio.v1",
-              "schema": "stdio.mp4"
-            },
-            {
-              "artifactKind": "s.stdio.obj",
-              "definitionIdentity": "s.stdio.obj",
-              "descriptorCodecId": "s.stdio.obj.standard.3-0.codec.native-document.v1",
-              "extension": "obj",
-              "factoryId": "stdio.native.obj.v1",
-              "packSchemaHash": "beaa2742cc2a1451a46a0e3fe32b8eb26e214724cfaa64b0691499963ba1415d",
-              "runtimeCapabilityId": "s.stdio.obj.standard.3-0.codec.codec-stdio-obj-extension-obj.v1",
-              "schema": "stdio.obj"
-            },
-            {
-              "artifactKind": "s.stdio.pdf",
-              "definitionIdentity": "s.stdio.pdf",
-              "descriptorCodecId": "s.stdio.pdf.standard.1-4.codec.native-document.v1",
-              "extension": "pdf",
-              "factoryId": "stdio.native.pdf.v1",
-              "packSchemaHash": "b28921d3dd2e9e7b35883cec9e392147dff6904c7b17b27ed2fdcf919f5368c9",
-              "runtimeCapabilityId": "s.stdio.pdf.standard.1-4.codec.codec-stdio-pdf-extension-pdf.v1",
-              "schema": "stdio.pdf"
-            },
-            {
-              "artifactKind": "s.stdio.pdf",
-              "definitionIdentity": "s.stdio.pdf",
-              "descriptorCodecId": "s.stdio.pdf.standard.1-7.codec.native-document.v1",
-              "extension": "pdf",
-              "factoryId": "stdio.native.pdf17.v1",
-              "packSchemaHash": "c233e3e6bdb24c76b0b81d2d8d3e73a220bd5ab137e869a00f4856923cddc7d3",
-              "runtimeCapabilityId": "s.stdio.pdf.standard.1-7.codec.codec-stdio-pdf-1-7-extension-pdf.v1",
-              "schema": "stdio.pdf.1.7"
-            },
-            {
-              "artifactKind": "s.stdio.ply",
-              "definitionIdentity": "s.stdio.ply",
-              "descriptorCodecId": "s.stdio.ply.standard.1-0.codec.native-document.v1",
-              "extension": "ply",
-              "factoryId": "stdio.native.ply.v1",
-              "packSchemaHash": "b68749fcf458b876c161121f83e4fddda3adea098a3d3defd280711c7bacb2ce",
-              "runtimeCapabilityId": "s.stdio.ply.standard.1-0.codec.codec-stdio-ply-extension-ply.v1",
-              "schema": "stdio.ply"
-            },
-            {
-              "artifactKind": "s.stdio.png",
-              "definitionIdentity": "s.stdio.png",
-              "descriptorCodecId": "s.stdio.png.standard.1-2.codec.native-document.v1",
-              "extension": "png",
-              "factoryId": "stdio.native.png.v1",
-              "packSchemaHash": "cbc02a85fcf9bada1be49ad554972160f148cad24f78aad32ceae57d510d633b",
-              "runtimeCapabilityId": "s.stdio.png.standard.1-2.codec.codec-stdio-png-extension-png.v1",
-              "schema": "stdio.png"
-            },
-            {
-              "artifactKind": "s.stdio.pptx",
-              "definitionIdentity": "s.stdio.pptx",
-              "descriptorCodecId": "s.stdio.pptx.standard.ecma-376.codec.native-document.v1",
-              "extension": "pptx",
-              "factoryId": "stdio.native.pptx.v1",
-              "packSchemaHash": "324cd57d07e717ff5db917cbbc716e84ffcc10df177e630980a66142f4bc67b2",
-              "runtimeCapabilityId": "s.stdio.pptx.standard.ecma-376.codec.codec-stdio-pptx-extension-pptx.v1",
-              "schema": "stdio.pptx"
-            },
-            {
-              "artifactKind": "s.stdio.step",
-              "definitionIdentity": "s.stdio.step",
-              "descriptorCodecId": "s.stdio.step.standard.ap214.codec.native-document.v1",
-              "extension": "step",
-              "factoryId": "stdio.native.step.v1",
-              "packSchemaHash": "d0e5d4700932cb916d6b1a5bdb6674fa53cd5691e142f8d6314dd79677c3df92",
-              "runtimeCapabilityId": "s.stdio.step.standard.ap214.codec.codec-stdio-step-extension-step.v1",
-              "schema": "stdio.step"
-            },
-            {
-              "artifactKind": "s.stdio.stl",
-              "definitionIdentity": "s.stdio.stl",
-              "descriptorCodecId": "s.stdio.stl.standard.ascii.codec.native-document.v1",
-              "extension": "stl",
-              "factoryId": "stdio.native.stl.v1",
-              "packSchemaHash": "7cf1c0c897c63144f82cf57d1fa56a101698b8d0e29f66ce2bb49dd10835dbaa",
-              "runtimeCapabilityId": "s.stdio.stl.standard.ascii.codec.codec-stdio-stl-extension-stl.v1",
-              "schema": "stdio.stl"
-            },
-            {
-              "artifactKind": "s.stdio.svg",
-              "definitionIdentity": "s.stdio.svg",
-              "descriptorCodecId": "s.stdio.svg.standard.1-1.codec.native-document.v1",
-              "extension": "svg",
-              "factoryId": "stdio.native.svg.v1",
-              "packSchemaHash": "ce3f048645a3b7b1ce7910c2d2145528ab1e3e4178c8472116e06bb3d16240a8",
-              "runtimeCapabilityId": "s.stdio.svg.standard.1-1.codec.codec-stdio-svg-extension-svg.v1",
-              "schema": "stdio.svg"
-            },
-            {
-              "artifactKind": "s.stdio.tiff",
-              "definitionIdentity": "s.stdio.tiff",
-              "descriptorCodecId": "s.stdio.tiff.standard.6-0.codec.native-document.v1",
-              "extension": "tiff",
-              "factoryId": "stdio.native.tiff.v1",
-              "packSchemaHash": "a03332233369d8b4fe73673352f9eed2c828468b800bec3ab54a47f0d29f5327",
-              "runtimeCapabilityId": "s.stdio.tiff.standard.6-0.codec.codec-stdio-tiff-extension-tiff.v1",
-              "schema": "stdio.tiff"
-            },
-            {
-              "artifactKind": "s.stdio.tsv",
-              "definitionIdentity": "s.stdio.tsv",
-              "descriptorCodecId": "s.stdio.tsv.standard.iana.codec.native-document.v1",
-              "extension": "tsv",
-              "factoryId": "stdio.native.tsv.v1",
-              "packSchemaHash": "3fedd28ec78d3577df922b3bddf0d4c11fc82e796e4e8d08fd2206377beaaa65",
-              "runtimeCapabilityId": "s.stdio.tsv.standard.iana.codec.codec-stdio-tsv-extension-tsv.v1",
-              "schema": "stdio.tsv"
-            },
-            {
-              "artifactKind": "s.stdio.txt",
-              "definitionIdentity": "s.stdio.txt",
-              "descriptorCodecId": "s.stdio.txt.standard.utf-8.codec.native-document.v1",
-              "extension": "txt",
-              "factoryId": "stdio.native.txt.v1",
-              "packSchemaHash": "d416b7a0cf81eff01de894166b9c30e77106920a106bc8406807f9187b519536",
-              "runtimeCapabilityId": "s.stdio.txt.standard.utf-8.codec.codec-stdio-txt-extension-txt.v1",
-              "schema": "stdio.txt"
-            },
-            {
-              "artifactKind": "s.stdio.wav",
-              "definitionIdentity": "s.stdio.wav",
-              "descriptorCodecId": "s.stdio.wav.standard.riff-pcm.codec.native-document.v1",
-              "extension": "semio",
-              "factoryId": "stdio.native.wav.v1",
-              "packSchemaHash": "a90ed01f33ac476750694405d62fc88c077decec3bf5a14d3fbbed2981faf97f",
-              "runtimeCapabilityId": "s.stdio.wav.standard.riff-pcm.codec.codec-stdio-wav-extension-semio.v1",
-              "schema": "stdio.wav"
-            },
-            {
-              "artifactKind": "s.stdio.xlsx",
-              "definitionIdentity": "s.stdio.xlsx",
-              "descriptorCodecId": "s.stdio.xlsx.standard.ecma-376.codec.native-document.v1",
-              "extension": "xlsx",
-              "factoryId": "stdio.native.xlsx.v1",
-              "packSchemaHash": "b81858b598a8d0bdcbcc36b48291e9d3a3f638adf4cac479e5ebce714c9a1a17",
-              "runtimeCapabilityId": "s.stdio.xlsx.standard.ecma-376.codec.codec-stdio-xlsx-extension-xlsx.v1",
-              "schema": "stdio.xlsx"
-            },
-            {
-              "artifactKind": "s.stdio.xml",
-              "definitionIdentity": "s.stdio.xml",
-              "descriptorCodecId": "s.stdio.xml.standard.1-0.codec.native-document.v1",
-              "extension": "xml",
-              "factoryId": "stdio.native.xml.v1",
-              "packSchemaHash": "f49c2064c8186e50901760fc7be69d1ae1ad52978c53a084bceb38975809ceb5",
-              "runtimeCapabilityId": "s.stdio.xml.standard.1-0.codec.codec-stdio-xml-extension-xml.v1",
-              "schema": "stdio.xml"
-            },
-            {
-              "artifactKind": "s.stdio.zip",
-              "definitionIdentity": "s.stdio.zip",
-              "descriptorCodecId": "s.stdio.zip.standard.2-0.codec.native-document.v1",
-              "extension": "zip",
-              "factoryId": "stdio.native.zip.v1",
-              "packSchemaHash": "1007b6c067adf4d961d088cc640268bf897c8ca59109631e9baf4c92cfa9b6c8",
-              "runtimeCapabilityId": "s.stdio.zip.standard.2-0.codec.codec-stdio-zip-extension-zip.v1",
-              "schema": "stdio.zip"
             }
           ],
           "definitions": [
