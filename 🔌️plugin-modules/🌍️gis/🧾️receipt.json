@@ -4,9 +4,9 @@
   "packageId": "semio:gis",
   "profile": "release",
   "target": "wasm32-wasip2",
-  "wasmSha256": "316bc77dc7c52ddca43b3ddfd69d299dab568a8b5980131a92e826c248d86970",
-  "wasmBytes": 214921769,
-  "semanticDescriptorSha256": "87233464c6bbf27d0e3212991eb5fe0a6b07639a4d30075af7da4dd1601ff431",
+  "wasmSha256": "58cb30664e3160e16a231fc4048545e24cf3739dcc4d371653a70138922d6518",
+  "wasmBytes": 214975715,
+  "semanticDescriptorSha256": "2a510452e6639a49796f96e3f4b443cdb1765ceac41865b145d34a8782ba3262",
   "toolchain": "rustc 1.99.0-nightly (9f36de775bc636c8e88c31a173c2bcb6995956a0)",
   "sourceTreeDigest": "038dabf2f7429d5f2e355b672b417f9953f6819efe40477450e0b59cbc1943b9",
   "provenanceSha256": "2f19f1ad69c7f9a6c4e79b72678e2a1777a4045926182cd3e419f77cc0bc97a1"

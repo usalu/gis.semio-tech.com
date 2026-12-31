@@ -1,5 +1,5 @@
 /** @generated semio actor jco component bridge */
-const U64=0xffffffffffffffffn;const currencies=[["maximumItems","copiedItems"],["maximumCopyBytes","copiedBytes"],["maximumCapacityBytes","retainedCapacityBytes"],["maximumReleaseBytes","releasedBytes"]];const ORIGINAL_SELF_ISSUED_GRANT={"maximumItems":1048576,"maximumCopyBytes":67108864,"maximumCapacityBytes":67108864,"maximumReleaseBytes":67108864,"maximumDepth":64};const ORIGINAL_TURN_LOAN_FUEL=1000000;const ORIGINAL_JOB_WORK_FUEL=16777216;const ORIGINAL_JOB_OUTPUT_PAGE_BYTES=16384;const ORIGINAL_JOB_CONTROL_WALL_US=30000000n;const ORIGINAL_JOB_PENDING_PAGES=1024;const ORIGINAL_STOCK_LOW_WATER=4;const ORIGINAL_STOCK_FLOOR=16;const ORIGINAL_STOCK_DEFERRAL=1024;const ORIGINAL_STOCK_RESERVE=32;const ORIGINAL_STOCK_STARVATION=8;const ORIGINAL_SELF_ISSUED_ELAPSED_US=4503599627370496n;function amount(value) {
+const U64=0xffffffffffffffffn;const currencies=[["maximumItems","copiedItems"],["maximumCopyBytes","copiedBytes"],["maximumCapacityBytes","retainedCapacityBytes"],["maximumReleaseBytes","releasedBytes"]];const ORIGINAL_SELF_ISSUED_GRANT={"maximumItems":1048576,"maximumCopyBytes":67108864,"maximumCapacityBytes":67108864,"maximumReleaseBytes":67108864,"maximumDepth":64};const ORIGINAL_TURN_LOAN_FUEL=1000000;const ORIGINAL_JOB_WORK_FUEL=16777216;const ORIGINAL_JOB_OUTPUT_PAGE_BYTES=16384;const ORIGINAL_JOB_CONTROL_WALL_US=30000000n;const ORIGINAL_JOB_PENDING_PAGES=1024;const ORIGINAL_STOCK_LOW_WATER_NUMERATOR=7;const ORIGINAL_STOCK_LOW_WATER_DENOMINATOR=8;const ORIGINAL_STOCK_FLOOR=16;const ORIGINAL_STOCK_DEFERRAL=1024;const ORIGINAL_STOCK_RESERVE=32;const ORIGINAL_STOCK_STARVATION=8;const ORIGINAL_SELF_ISSUED_ELAPSED_US=4503599627370496n;function amount(value) {
   if (!Number.isSafeInteger(value) || value < 0)
     throw Error("original-turn.invalid-amount");
   return value;
@@ -86,17 +86,17 @@ class OriginalOperationSource {
   get tenure() {
     return this.#tenure.operation;
   }
-  #below(divisor) {
+  #below(numerator, denominator) {
     for (const [axis] of currencies) {
-      const floor = Math.ceil(this.#tenure.grant[axis] / divisor);
+      const floor = Math.ceil(this.#tenure.grant[axis] * numerator / denominator);
       if (this.#remaining[axis] < floor)
         return [axis, this.#remaining[axis], floor];
     }
-    const floor = Math.ceil(this.#tenure.fuel / divisor);
+    const floor = Math.ceil(this.#tenure.fuel * numerator / denominator);
     return this.#fuel < floor ? ["fuel", this.#fuel, floor] : void 0;
   }
   get lowWater() {
-    return this.#below(ORIGINAL_STOCK_LOW_WATER) !== void 0;
+    return this.#below(ORIGINAL_STOCK_LOW_WATER_NUMERATOR, ORIGINAL_STOCK_LOW_WATER_DENOMINATOR) !== void 0;
   }
   get reserveFuel() {
     return Math.ceil(this.#tenure.fuel / ORIGINAL_STOCK_RESERVE);
@@ -106,7 +106,7 @@ class OriginalOperationSource {
   }
   requireStock(cause) {
     this.#reserved = !0;
-    const below = this.#below(ORIGINAL_STOCK_FLOOR);
+    const below = this.#below(1, ORIGINAL_STOCK_FLOOR);
     if (below !== void 0)
       throw new OriginalStockExhausted(below[0], BigInt(below[1]), BigInt(below[2]), cause);
     if (this.operationClockUs() >= this.deadlineUs)
@@ -544,7 +544,7 @@ class OriginalStockSuccession {
   #reactor;
   #kernel;
   #held;
-  #jobs = new Set;
+  #jobs = new Map;
   #successor;
   #refusal;
   #wait = 0;
@@ -562,11 +562,16 @@ class OriginalStockSuccession {
     return this.#refusal;
   }
   started(job) {
-    this.#jobs.add(job);
+    this.#jobs.set(job, [this.#source.retainedRemaining, this.#source.fuelRemaining]);
   }
   settled(job) {
+    const before = this.#jobs.get(job);
     this.#jobs.delete(job);
     this.#wait = 0;
+    if (!before)
+      return;
+    const [grant, fuel] = before, left = this.#source.retainedRemaining;
+    console.debug(`[original-stock] job ${job} spent items=${grant.maximumItems - left.maximumItems} copy=${grant.maximumCopyBytes - left.maximumCopyBytes} capacity=${grant.maximumCapacityBytes - left.maximumCapacityBytes} release=${grant.maximumReleaseBytes - left.maximumReleaseBytes} fuel=${fuel - this.#source.fuelRemaining}`);
   }
   observeTurn(fruitless) {
     this.#fruitless = fruitless ? this.#fruitless + 1 : 0;
@@ -1072,17 +1077,21 @@ async function contentAddressedCoreUrl(base, name) {
   return url.href;
 }
 
-export async function createActorApi(actorId, activationGeneration, originalAdmission, operationClockUs, originalReturn, coreModule, component = null, guestTrace = false) {
+export async function createActorApi(actorId, activationGeneration, acquireOriginal, operationClockUs, coreModule, component = null, guestTrace = false) {
   if (typeof activationGeneration !== "bigint" || activationGeneration <= 0n || activationGeneration > 0xffffffffffffffffn) throw new Error("actor-close.invalid-activation-generation");
+  if (typeof acquireOriginal !== "function") throw new Error("original-bootstrap.activation-acquisition-required");
   if (typeof coreModule !== "function") throw new Error("actor-core-module.loader-required");
   const base = componentBaseFor(component);
   const [hostModule, factory] = await Promise.all([import(versionedUrl("./🟨️.js")), import(versionedUrl("./" + base + ".js"))]);
   if (typeof factory.instantiate !== "function" || typeof hostModule.createActorHost !== "function") throw new Error("actor-component.not-a-factory: the staged component must be a jco instantiation factory (--instantiation async) with a host factory");
   const hostShim = hostModule.createActorHost(actorId, activationGeneration);
   const recorder = guestTrace === true ? guestTraceRecorder({ actorId, activationGeneration, component, wasmSha256: await componentWasmSha256(base) }, GUEST_TRACE_MAXIMUM_CALLS) : undefined;
-  const instance = await factory.instantiate(async (name) => coreModule(await contentAddressedCoreUrl(base, name)), { ...factory.wasiImports, "./🟨️.js": recorder ? recorder.host(hostShim) : hostShim });
+  const instance = await factory.instantiate(async (name) => coreModule(await contentAddressedCoreUrl(base, name)), { ...hostShim.__shortcutImports(factory.wasiImports), "./🟨️.js": recorder ? recorder.host(hostShim) : hostShim });
   const { reactor, jobs, checkpoint, describe, codec } = pluginStagedGuest(recorder ? recorder.exports(instance) : instance);
   hostShim.__bindOriginalClock(operationClockUs);
+  const channelRefusal = admitGuestChannelVersion(await reactor.channelVersion(), HOST_CHANNEL);
+  if (channelRefusal !== null) throw Object.assign(new Error(`${channelRefusal.code}: ${channelRefusal.message}`), { fault: channelRefusal });
+  const { admission: originalAdmission, returned: originalReturn } = acquireOriginal();
   const originalSource = new OriginalOperationSource(originalAdmission, () => hostShim.operationClockUs());
   let refusalDetail;
   const terminalPollErrors = new WeakSet();
@@ -1154,8 +1163,6 @@ export async function createActorApi(actorId, activationGeneration, originalAdmi
       if (!contextReady && call.spent.copiedItems === 0n && call.spent.copiedBytes === 0n && call.spent.retainedCapacityBytes === 0n && call.spent.releasedBytes === 0n) throw Object.assign(new Error("original-turn.context-held"), { originalCall: call });
     }
   }
-  const channelRefusal = admitGuestChannelVersion(await reactor.channelVersion(), HOST_CHANNEL);
-  if (channelRefusal !== null) throw Object.assign(new Error(`${channelRefusal.code}: ${channelRefusal.message}`), { fault: channelRefusal });
   return {
     originalSource,
     isTerminalPollError: (error) => typeof error === "object" && error !== null && terminalPollErrors.has(error),
