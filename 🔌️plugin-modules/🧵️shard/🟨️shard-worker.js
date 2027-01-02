@@ -62,7 +62,7 @@ self.addEventListener("error", (event) => reportWorkerFault("error", event && ev
 self.addEventListener("unhandledrejection", (event) => reportWorkerFault("unhandledrejection", event && event.reason, null));
 
 const actors = new Map(); // actorId -> { api, moduleUrl }
-const activatingActors = new Set();
+const activatingActors = new Map();
 let lastActivationGeneration = 0n;
 const inFlightTurnActors = new Set();
 // 🚦️ One crossing at a time per actor: a later turn, frame or codec message WAITS behind the running one (FIFO) instead of being refused, because prototype turns last seconds and
@@ -381,16 +381,18 @@ class ShardCoreModules {
   constructor(compile) {
     this.compile = compile;
   }
-  acquire(holder, url, seed, memoryBytes = null) {
-    const key = `${memoryBytes}:${url}`;
+  acquire(holder, url, seed, memoryBytes = null, mode = "normal") {
+    const key = `${mode}:${memoryBytes}:${url}`;
     let entry = this.entries.get(key);
     if (entry === void 0) {
       if (seed === void 0)
         this.compilations += 1;
-      const created = { url, memoryBytes, module: seed === void 0 ? this.compile(url, memoryBytes) : Promise.resolve(seed), ready: seed, holders: new Set };
+      const controller = new AbortController, created = { url, memoryBytes, module: seed === void 0 ? this.compile(url, memoryBytes, controller.signal, mode) : Promise.resolve(seed), ready: seed, settled: seed !== void 0, controller, holders: new Set };
       created.module.then((module) => {
         created.ready = module;
+        created.settled = !0;
       }, () => {
+        created.settled = !0;
         if (this.entries.get(key) === created)
           this.entries.delete(key);
       });
@@ -406,6 +408,8 @@ class ShardCoreModules {
       if (!entry.holders.delete(holder) || entry.holders.size > 0)
         continue;
       this.entries.delete(key);
+      if (!entry.settled)
+        entry.controller.abort();
       released.push(entry.url);
     }
     return released;
@@ -417,8 +421,8 @@ class ShardCoreModules {
         seeds.push([entry.url, entry.ready]);
     return seeds;
   }
-  holders(url, memoryBytes = null) {
-    return this.entries.get(`${memoryBytes}:${url}`)?.holders.size ?? 0;
+  holders(url, memoryBytes = null, mode = "normal") {
+    return this.entries.get(`${mode}:${memoryBytes}:${url}`)?.holders.size ?? 0;
   }
 }
 async function trackBootDownload(url, request, channel) {
@@ -646,7 +650,7 @@ const compilePublishedCoreModule = async function compilePublishedCoreModuleV1(r
   }
 };
 function createPackedCoreLoaderV1(policy, scope, assetRoot = "/") {
-  const running = new Set;
+  const running = new Map;
   let channel, writes = 0, pruning = !1;
   const manifests = new Map;
   function fault(code, part, cause) {
@@ -655,24 +659,21 @@ function createPackedCoreLoaderV1(policy, scope, assetRoot = "/") {
   async function readManifest(url) {
     if (url.protocol !== "http:" && url.protocol !== "https:")
       return null;
-    const signal = AbortSignal.timeout(policy.stallMs);
-    try {
-      const response = await fetch(url.href, { cache: "no-cache", signal });
-      if (response.status === 404)
-        return null;
-      if (!response.ok)
-        throw fault("network", policy.manifestFile);
-      if (!(response.headers.get("content-type") ?? "").includes("json"))
-        return null;
-      const value = await response.json();
-      if (value?.schema !== policy.manifestSchema || !Array.isArray(value.files))
-        throw fault("corrupt", policy.manifestFile);
-      return value.files;
-    } catch (error) {
-      if (signal.aborted)
-        throw fault("network", policy.manifestFile, error);
-      throw error;
-    }
+    const signal = AbortSignal.timeout(policy.stallMs), response = await fetch(url.href, { cache: "no-cache", signal }).catch((error) => {
+      throw fault("network", policy.manifestFile, error);
+    });
+    if (response.status === 404)
+      return null;
+    if (!response.ok)
+      throw fault("network", policy.manifestFile);
+    if (!(response.headers.get("content-type") ?? "").includes("json"))
+      return null;
+    const value = await response.json().catch((error) => {
+      throw fault(error instanceof SyntaxError ? "corrupt" : "network", policy.manifestFile, error);
+    });
+    if (value?.schema !== policy.manifestSchema || !Array.isArray(value.files))
+      throw fault("corrupt", policy.manifestFile);
+    return value.files;
   }
   function interruptible(work, signal, timeout) {
     return new Promise((resolve, reject) => {
@@ -718,17 +719,32 @@ function createPackedCoreLoaderV1(policy, scope, assetRoot = "/") {
       return;
     channel = new BroadcastChannel(policy.channel + ":" + scope);
     channel.onmessage = (event) => {
-      if (event.data?.kind === "cancel")
-        for (const controller of running)
-          controller.abort();
+      const message = event.data;
+      if (!message || typeof message !== "object" || Array.isArray(message) || Object.keys(message).sort().join(",") !== "action,attempt,kind,operationId" || message.kind !== "deferred-load-command" || typeof message.operationId !== "string" || !Number.isSafeInteger(message.attempt) || message.attempt < 0 || !["retry", "cancel"].includes(message.action))
+        return;
+      const current = running.get(message.operationId);
+      if (!current)
+        return;
+      const same = current.attempt === message.attempt, racingCancel = message.action === "cancel" && current.previousRetry === message.attempt && current.attempt === message.attempt + 1;
+      if (!same && !racingCancel)
+        return;
+      if (message.action === "cancel") {
+        current.previousRetry = void 0;
+        current.decide?.("cancel");
+        current.controller.abort();
+      } else if (current.decide) {
+        current.previousRetry = current.attempt;
+        current.decide("retry");
+      }
     };
   }
-  async function compileEntry(base, entry, controller, compile, collected) {
+  async function compileEntry(base, entry, controller, compile, collected, emit) {
     const { signal } = controller;
     let cacheUsable = !0;
     const optional = async (work) => {
       try {
-        return await interruptible(work, signal, Math.min(policy.stallMs, policy.cacheReadMs));
+        signal.throwIfAborted();
+        return await interruptible(work(), signal, Math.min(policy.stallMs, policy.cacheReadMs));
       } catch (error) {
         signal.throwIfAborted();
         cacheUsable = !1;
@@ -740,7 +756,8 @@ function createPackedCoreLoaderV1(policy, scope, assetRoot = "/") {
       if (signal.aborted && stage !== "cancelled" || !force && Date.now() - reportedAt < 100)
         return;
       reportedAt = Date.now();
-      channel?.postMessage({ kind: "load", file: entry.path, stage, loadedBytes, totalBytes: entry.encodedBytes, unpackedBytes, sizeBytes: entry.bytes, code, part });
+      if (stage !== "failed" && stage !== "cancelled")
+        emit({ file: entry.path, stage, loadedBytes, totalBytes: entry.encodedBytes, unpackedBytes, sizeBytes: entry.bytes, ...code ? { code } : {}, ...part ? { part } : {} });
     }, unpack = async (use) => {
       const halt = new AbortController, stopped = halt.signal, drop = () => halt.abort();
       signal.addEventListener("abort", drop);
@@ -759,9 +776,9 @@ function createPackedCoreLoaderV1(policy, scope, assetRoot = "/") {
       }), readPart = async (part) => {
         const url = new URL(part.path.split("/").map(encodeURIComponent).join("/"), base);
         url.searchParams.set("h", part.sha256.slice(0, 32));
-        const cacheKey = new URL("/" + policy.cachePrefix + encodeURIComponent(part.sha256), base).href, hit = cache && cacheUsable ? await optional(cache.match(cacheKey)) : void 0;
+        const cacheKey = new URL("/" + policy.cachePrefix + encodeURIComponent(part.sha256), base).href, hit = cache && cacheUsable ? await optional(() => cache.match(cacheKey)) : void 0;
         if (hit) {
-          const held = await optional(hit.arrayBuffer());
+          const held = await optional(() => hit.arrayBuffer());
           if (held?.byteLength === part.bytes) {
             const kept = new Uint8Array(held);
             if (await verified(kept, part)) {
@@ -820,7 +837,7 @@ function createPackedCoreLoaderV1(policy, scope, assetRoot = "/") {
             if (!overflow && await verified(bytes, part)) {
               if (cache && cacheUsable && writes < policy.parallelParts) {
                 writes += 1;
-                cache.put(cacheKey, new Response(bytes)).catch(() => {
+                Promise.resolve().then(() => cache.put(cacheKey, new Response(bytes))).catch(() => {
                   return;
                 }).finally(() => {
                   writes -= 1;
@@ -871,6 +888,8 @@ function createPackedCoreLoaderV1(policy, scope, assetRoot = "/") {
         }
       }, { highWaterMark: 0 }).pipeThrough(new DecompressionStream("gzip")).pipeThrough(new TransformStream({
         transform(chunk, stream) {
+          if (chunk.byteLength > entry.bytes - unpackedBytes)
+            throw failure = fault("corrupt", entry.path);
           unpackedBytes += chunk.byteLength;
           report(!1);
           stream.enqueue(chunk);
@@ -900,7 +919,7 @@ function createPackedCoreLoaderV1(policy, scope, assetRoot = "/") {
       return bytes;
     };
     try {
-      cache = typeof caches > "u" ? void 0 : await optional(caches.open(policy.cachePrefix + entry.sha256));
+      cache = await optional(() => typeof caches > "u" ? Promise.resolve(void 0) : caches.open(policy.cachePrefix + entry.sha256));
       let module;
       try {
         module = await unpack((unpacked) => compile(new Response(unpacked, { headers: { "Content-Type": "application/wasm" } })));
@@ -929,74 +948,223 @@ function createPackedCoreLoaderV1(policy, scope, assetRoot = "/") {
         await caches.delete(name);
   }
   return {
-    async load(coreUrl, compile, collected) {
+    async load(coreUrl, compile, collected, owner, progress) {
       const core = new URL(coreUrl), base = new URL(assetRoot, core), directory = decodeURIComponent(base.pathname), path = decodeURIComponent(core.pathname);
       if (!path.startsWith(directory))
         return null;
-      listen();
-      const controller = new AbortController;
-      running.add(controller);
-      let started = !1, entry;
+      const relativePath = path.slice(directory.length);
+      if (!progress)
+        listen();
+      const controller = new AbortController, operationId = globalThis.crypto.randomUUID(), operation = { controller, attempt: 0, decide: void 0 };
+      let revision = 0, entry, latest = { file: relativePath, loadedBytes: 0, totalBytes: 0, unpackedBytes: 0, sizeBytes: 0 };
+      const emit = (row) => {
+        latest = { file: row.file, loadedBytes: row.loadedBytes, totalBytes: row.totalBytes, unpackedBytes: row.unpackedBytes, sizeBytes: row.sizeBytes };
+        if (progress)
+          progress({ kind: "load", ...row });
+        else
+          channel?.postMessage({ kind: "deferred-load", operationId, attempt: operation.attempt, revision: revision++, ...row });
+      }, abort = () => controller.abort();
+      owner?.addEventListener("abort", abort, { once: !0 });
+      if (owner?.aborted)
+        abort();
+      if (!progress)
+        running.set(operationId, operation);
+      emit({ file: relativePath, stage: "loading", loadedBytes: 0, totalBytes: 0, unpackedBytes: 0, sizeBytes: 0 });
       try {
-        const url = new URL(policy.manifestFile, base), key = url.href;
-        let manifest = manifests.get(key);
-        if (!manifest) {
-          manifest = readManifest(url).catch((error) => {
-            manifests.delete(key);
-            throw error;
-          });
-          manifests.set(key, manifest);
-        }
-        const files = await interruptible(manifest, controller.signal);
-        if (!files)
-          return null;
-        entry = files.find((file) => file.path === path.slice(directory.length));
-        if (!entry)
-          return null;
-        const found = entry, run = () => {
-          started = !0;
-          return compileEntry(url, found, controller, compile, collected);
-        }, unguarded = (refusal) => !controller.signal.aborted && refusal.name === "SecurityError" ? run() : Promise.reject(refusal);
-        channel?.postMessage({ kind: "load", file: entry.path, stage: "loading", loadedBytes: 0, totalBytes: entry.encodedBytes, unpackedBytes: 0, sizeBytes: entry.bytes });
-        const module = typeof navigator < "u" && navigator.locks ? await navigator.locks.request(policy.cachePrefix + entry.sha256, { signal: controller.signal }, run).catch(unguarded) : await run();
-        if (!pruning) {
-          pruning = !0;
-          prune(files).catch(() => {
-            return;
-          }).finally(() => {
-            pruning = !1;
-          });
-        }
-        return module;
-      } catch (error) {
-        if (!started && controller.signal.aborted) {
-          if (entry)
-            channel?.postMessage({ kind: "load", file: entry.path, stage: "cancelled", loadedBytes: 0, totalBytes: entry.encodedBytes, unpackedBytes: 0, sizeBytes: entry.bytes, code: "cancelled" });
-          throw fault("cancelled");
-        }
-        throw error;
+        for (;; )
+          try {
+            controller.signal.throwIfAborted();
+            const url = new URL(policy.manifestFile, base), key = url.href;
+            let manifest = manifests.get(key);
+            if (!manifest) {
+              manifest = readManifest(url).catch((error) => {
+                manifests.delete(key);
+                throw error;
+              });
+              manifests.set(key, manifest);
+            }
+            const files = await interruptible(manifest, controller.signal);
+            if (!files) {
+              emit({ file: relativePath, stage: "ready", loadedBytes: 0, totalBytes: 0, unpackedBytes: 0, sizeBytes: 0 });
+              return null;
+            }
+            entry = files.find((file) => file.path === relativePath);
+            if (!entry) {
+              emit({ file: relativePath, stage: "ready", loadedBytes: 0, totalBytes: 0, unpackedBytes: 0, sizeBytes: 0 });
+              return null;
+            }
+            const found = entry, run = () => compileEntry(url, found, controller, compile, collected, emit), unguarded = (refusal) => !controller.signal.aborted && refusal.name === "SecurityError" ? run() : Promise.reject(refusal);
+            emit({ file: entry.path, stage: "loading", loadedBytes: 0, totalBytes: entry.encodedBytes, unpackedBytes: 0, sizeBytes: entry.bytes });
+            const module = typeof navigator < "u" && navigator.locks ? await navigator.locks.request(policy.cachePrefix + entry.sha256, { signal: controller.signal }, run).catch(unguarded) : await run();
+            if (!pruning) {
+              pruning = !0;
+              prune(files).catch(() => {
+                return;
+              }).finally(() => {
+                pruning = !1;
+              });
+            }
+            return module;
+          } catch (error) {
+            const found = error && typeof error === "object" && "code" in error ? error : void 0, typed = controller.signal.aborted ? fault("cancelled") : found && ["missing", "corrupt", "incomplete", "network", "insecure", "compile"].includes(found.code) ? found : fault("compile", void 0, error), common = { ...latest, ...typed.part ? { part: typed.part } : {} };
+            if (progress || !channel || !["network", "incomplete"].includes(typed.code)) {
+              emit({ ...common, stage: typed.code === "cancelled" ? "cancelled" : "failed", ...typed.code === "cancelled" ? {} : { code: typed.code } });
+              throw typed;
+            }
+            const choice = new Promise((resolve) => {
+              const finish = (action) => {
+                controller.signal.removeEventListener("abort", aborted);
+                operation.decide = void 0;
+                resolve(action);
+              }, aborted = () => finish("cancel");
+              operation.decide = finish;
+              controller.signal.addEventListener("abort", aborted, { once: !0 });
+              if (controller.signal.aborted)
+                aborted();
+            });
+            emit({ ...common, stage: "paused", code: typed.code });
+            if (await choice === "cancel") {
+              emit({ ...common, stage: "cancelled" });
+              throw fault("cancelled");
+            }
+            operation.attempt++;
+            revision = 0;
+          }
       } finally {
-        running.delete(controller);
+        owner?.removeEventListener("abort", abort);
+        running.delete(operationId);
       }
     },
     close() {
+      for (const operation of running.values())
+        operation.controller.abort();
       channel?.close();
+    }
+  };
+}
+function isPackedDeferredLoadCommand(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value))
+    return !1;
+  const command = value;
+  if (Object.keys(command).length !== 4 || !Object.hasOwn(command, "kind") || !Object.hasOwn(command, "operationId") || !Object.hasOwn(command, "attempt") || !Object.hasOwn(command, "action"))
+    return !1;
+  const { kind, operationId, attempt, action } = command;
+  return kind === "deferred-load-command" && typeof operationId === "string" && operationId.length > 0 && operationId.length <= 256 && [...operationId].length <= 128 && typeof attempt === "number" && Number.isSafeInteger(attempt) && attempt >= 0 && (action === "retry" || action === "cancel");
+}
+async function loadDeferredPackedCoreV1(loader, channelName, coreUrl, compile, collected, owner) {
+  const channel = new BroadcastChannel(channelName), controller = new AbortController, operationId = crypto.randomUUID();
+  let attempt = 0, revision = 0, previousRetry, paused, terminal = !1, last = { file: decodeURIComponent(new URL(coreUrl).pathname).slice(1), loadedBytes: 0, totalBytes: 0, unpackedBytes: 0, sizeBytes: 0 };
+  const emit = (stage, code, part) => {
+    if (terminal)
+      return;
+    channel.postMessage({ kind: "deferred-load", operationId, attempt, revision: revision++, ...last, stage, ...code === void 0 ? {} : { code }, ...part === void 0 ? {} : { part } });
+    if (stage === "ready" || stage === "cancelled" || stage === "failed")
+      terminal = !0;
+  }, abort = () => {
+    controller.abort(Object.assign(Error("packed-core.cancelled"), { code: "cancelled" }));
+    const wake = paused;
+    paused = void 0;
+    wake?.("cancel");
+  };
+  owner?.addEventListener("abort", abort, { once: !0 });
+  if (owner?.aborted)
+    abort();
+  channel.onmessage = (event) => {
+    const value = event.data;
+    if (!isPackedDeferredLoadCommand(value) || value.operationId !== operationId)
+      return;
+    const current = value.attempt === attempt, racingCancel = value.action === "cancel" && previousRetry === value.attempt && attempt === value.attempt + 1;
+    if (!current && !racingCancel)
+      return;
+    if (value.action === "cancel") {
+      previousRetry = void 0;
+      abort();
+      return;
+    }
+    const wake = paused;
+    if (wake) {
+      previousRetry = attempt;
+      paused = void 0;
+      wake("retry");
+    }
+  };
+  try {
+    for (;; )
+      try {
+        controller.signal.throwIfAborted();
+        emit("loading");
+        const result = await loader.load(coreUrl, compile, collected, controller.signal, (event) => {
+          last = { file: event.file, loadedBytes: event.loadedBytes, totalBytes: event.totalBytes, unpackedBytes: event.unpackedBytes, sizeBytes: event.sizeBytes };
+          if (event.stage === "loading" || event.stage === "unpacking" || event.stage === "preparing")
+            emit(event.stage);
+        });
+        controller.signal.throwIfAborted();
+        emit("ready");
+        return result;
+      } catch (error) {
+        const code = error.code;
+        if (controller.signal.aborted || code === "cancelled") {
+          emit("cancelled");
+          throw error;
+        }
+        if (code !== "network" && code !== "missing" && code !== "incomplete") {
+          emit("failed", code ?? "compile", error.part);
+          throw error;
+        }
+        if (await new Promise((resolve) => {
+          paused = resolve;
+          emit("paused", code, error.part);
+          if (controller.signal.aborted)
+            abort();
+        }) === "cancel") {
+          emit("cancelled");
+          throw Object.assign(Error("packed-core.cancelled"), { code: "cancelled" });
+        }
+        attempt++;
+        revision = 0;
+      }
+  } finally {
+    owner?.removeEventListener("abort", abort);
+    channel.close();
+  }
+}
+function createStaticSiteCoreLoaderV1(routes) {
+  return {
+    async load(url, compile, _collected, signal, report) {
+      const owner = signal ?? new AbortController().signal;
+      owner.throwIfAborted();
+      const transfer = routes.open(new URL(url), { recovery: "deferred", signal: owner, report: report ?? (() => {}) });
+      if (!transfer)
+        return null;
+      try {
+        return await compile(transfer.response);
+      } catch (error) {
+        const failure = transfer.failure();
+        transfer.cancel();
+        if (owner.aborted)
+          throw Object.assign(Error("static-site.cancelled"), { code: "cancelled" });
+        throw failure ?? Object.assign(Error("static-site.compile", { cause: error }), { code: "compile" });
+      }
     }
   };
 }
 const shardLocation = self.location?.href;
 const shardAssetRoot = shardLocation && /^https?:/.test(shardLocation) ? new URL("../../", shardLocation).pathname : "/";
+const packedScope = self.name?.startsWith("semio-packed:") ? self.name.slice("semio-packed:".length) : undefined;
 const packedCores = createPackedCoreLoaderV1({"manifestFile":"🧾️packed.json","manifestSchema":"semio.web.packed-files/v1","channel":"semio.packed-load.v1","cachePrefix":"semio-packed/","partBytes":8388608,"parallelParts":3,"attempts":5,"retryDelayMs":500,"stallMs":30000,"cacheReadMs":100,"minimumPackedBytes":1048576,"hostFileBytes":100000000,"hostSiteBytes":1000000000}, self.name?.startsWith("semio-packed:") ? self.name.slice("semio-packed:".length) : undefined, shardAssetRoot);
-const coreModules = new ShardCoreModules(async (url, grant) => {
+const coreModules = new ShardCoreModules(async (url, grant, signal, recovery) => {
   const memoryBytes = grant ?? undefined;
-  const compile = (bytes) => memoryBytes === undefined
+  const address = new URL(url);
+  const gzipped = address.pathname.endsWith(".wasm.gz.bin");
+  const compile = (bytes) => memoryBytes === undefined && !gzipped
     ? WebAssembly.compileStreaming(bytes)
     : compilePublishedCoreModule(bytes, url, memoryBytes, grantWasmMemoryStream);
-  const address = new URL(url);
-  const packed = typeof self.__semioRoutes === "function" ? null : await packedCores.load(url, compile, memoryBytes === undefined ? (bytes) => WebAssembly.compile(bytes) : undefined);
+  const collected = memoryBytes === undefined ? (bytes) => WebAssembly.compile(bytes) : undefined;
+  const deferred = recovery === "deferred" && packedScope && typeof BroadcastChannel === "function";
+  const staticCore = deferred && self.__semioCore?.has(address) ? createStaticSiteCoreLoaderV1(self.__semioCore) : null;
+  const packed = staticCore ? await loadDeferredPackedCoreV1(staticCore, "semio.packed-load.v1" + ":" + packedScope, url, compile, collected, signal) : typeof self.__semioRoutes === "function" ? null : deferred ? await loadDeferredPackedCoreV1(packedCores, "semio.packed-load.v1" + ":" + packedScope, url, compile, collected, signal) : await packedCores.load(url, compile, collected, signal);
   if (packed !== null) return packed;
-  const response = await trackBootDownload(url, fetch(url), "semio.boot-progress");
-  const gzipped = address.pathname.endsWith(".wasm.gz.bin");
+  const response = await trackBootDownload(url, fetch(url, { signal }), "semio.boot-progress");
   if (!gzipped && memoryBytes === undefined) return WebAssembly.compileStreaming(response);
   const source = gzipped && response.ok && response.body ? new Response((function boundedCoreInputV1(input) {
   const reader = input.getReader();
@@ -1037,21 +1205,24 @@ const coreModules = new ShardCoreModules(async (url, grant) => {
   return compilePublishedCoreModule(source, url, memoryBytes, grantWasmMemoryStream);
 });
 const coreModuleHolder = (actorId, activationGeneration) => actorId + "#" + activationGeneration;
-function actorCoreModules(actorId, activationGeneration, seeds, memoryBytes) {
+function actorCoreModules(actorId, activationGeneration, seeds, memoryBytes, pending, recovery) {
   const holder = coreModuleHolder(actorId, activationGeneration);
   const seeded = new Map(Array.isArray(seeds) ? seeds : []);
   return async (url) => {
-    const module = await coreModules.acquire(holder, url, seeded.get(url), memoryBytes ?? null);
+    if (pending.cancelled) throw new Error("actor-close.activation-cancelled");
+    const module = await coreModules.acquire(holder, url, seeded.get(url), memoryBytes ?? null, recovery);
+    if (pending.cancelled) throw new Error("actor-close.activation-cancelled");
     self.postMessage({ kind: "core-module", actorId, activationGeneration, url, module });
     return module;
   };
 }
 
-async function loadActor(actorId, activationGeneration, moduleUrl, component, originalAdmission, seeds, guestTrace, memoryBytes, adoption) {
+async function loadActor(actorId, activationGeneration, moduleUrl, component, originalAdmission, seeds, guestTrace, memoryBytes, adoption, recovery) {
   if (typeof activationGeneration !== "bigint" || activationGeneration <= lastActivationGeneration || activationGeneration > 0xffffffffffffffffn) throw new Error("actor-close.invalid-activation-generation");
   if (actors.has(actorId) || activatingActors.has(actorId)) throw new Error("actor-close.activation-already-owned");
   lastActivationGeneration = activationGeneration;
-  activatingActors.add(actorId);
+  const pending = { activationGeneration, cancelled: false, adoption };
+  activatingActors.set(actorId, pending);
   adoption.accepted = true;
   try {
     // 🫀️ The three await boundaries of the longest turn this worker ever runs: the dynamic import
@@ -1066,19 +1237,23 @@ async function loadActor(actorId, activationGeneration, moduleUrl, component, or
     faultPhase = "instantiate";
     postBeat("module-ready");
     const acquireOriginal = () => {
-      if (!adoption.open || adoption.adopted) throw new Error("original-bootstrap.activation-acquisition-unavailable");
+      if (pending.cancelled || !adoption.open || adoption.adopted) throw new Error("original-bootstrap.activation-acquisition-unavailable");
       adoption.adopted = true;
       return { admission: originalAdmission, returned: { receipt: receipt => self.postMessage({ kind: "original-turn-receipt", actorId, activationGeneration, receipt }), hold: refusal => self.postMessage({ kind: "original-producer-held", actorId, activationGeneration, operation: originalAdmission.operation, generation: originalAdmission.generation, refusal }), succeed: () => requestSuccession(actorId, activationGeneration, originalAdmission) } };
     };
-    const api = await bridge.createActorApi(actorId, activationGeneration, acquireOriginal, operationClockUs, actorCoreModules(actorId, activationGeneration, seeds, memoryBytes), component, guestTrace);
+    const api = await bridge.createActorApi(actorId, activationGeneration, acquireOriginal, operationClockUs, actorCoreModules(actorId, activationGeneration, seeds, memoryBytes, pending, recovery), component, guestTrace);
     if (!adoption.adopted) throw new Error("original-bootstrap.admission-not-adopted");
     faultPhase = "actor-ready";
     postBeat("actor-ready");
     const entry = { api, moduleUrl, component, activationGeneration, pendingAssets: [] };
     actors.set(actorId, entry);
+    if (pending.cancelled) {
+      await closeOriginalActor(actorId, activationGeneration);
+      throw new Error("actor-close.activation-cancelled");
+    }
     return entry;
   } catch (failure) {
-    coreModules.release(coreModuleHolder(actorId, activationGeneration));
+    if (!actors.has(actorId)) coreModules.release(coreModuleHolder(actorId, activationGeneration));
     throw failure;
   } finally {
     adoption.open = false;
@@ -1202,6 +1377,12 @@ self.addEventListener("message", async (event) => {
     return;
   }
   if (kind === "dispose") {
+    const pending = activatingActors.get(msg.actorId);
+    if (pending && pending.activationGeneration === msg.activationGeneration) {
+      pending.cancelled = true;
+      if (!pending.adoption.adopted) coreModules.release(coreModuleHolder(msg.actorId, msg.activationGeneration));
+      return;
+    }
     const actor = actors.get(msg.actorId);
     if (!actor || actor.activationGeneration !== msg.activationGeneration || actor.disposeInProgress) return;
     actor.disposeRequested = true;
@@ -1240,7 +1421,7 @@ self.addEventListener("message", async (event) => {
   try {
     if (kind === "activate") {
       adoption = { accepted: false, adopted: false, open: true };
-      const entry = await loadActor(actorId, msg.activationGeneration, msg.moduleUrl, msg.component ?? null, msg.originalAdmission, msg.coreModules, msg.guestTrace === true, msg.memoryBytes, adoption);
+      const entry = await loadActor(actorId, msg.activationGeneration, msg.moduleUrl, msg.component ?? null, msg.originalAdmission, msg.coreModules, msg.guestTrace === true, msg.memoryBytes, adoption, msg.recovery === "deferred" ? "deferred" : "normal");
       entry.pendingAssets = msg.assets ?? [];
       reply(requestId, undefined);
       return;
@@ -1351,8 +1532,14 @@ self.addEventListener("message", async (event) => {
         actor.awaitedJobs?.delete(String(msg.job));
         reply(requestId, await actor.api.cancelJob(msg.job));
         break;
+      case "retireSegmentedDownload":
       case "takeSegmentedDownloadChunk": {
         if (!Number.isSafeInteger(msg.instanceId) || msg.instanceId < 0 || typeof msg.operationId !== "bigint" || msg.operationId <= 0n || msg.operationId > ((1n << 64n) - 1n)) throw new Error("segmented-download-authority-invalid");
+        if (msg.kind === "retireSegmentedDownload") {
+          await actor.api.retireSegmentedDownload(msg.instanceId, msg.operationId);
+          reply(requestId, undefined);
+          break;
+        }
         const chunk = await actor.api.takeSegmentedDownloadChunk(msg.instanceId, msg.operationId);
         // 📤️ One bound per refusal, never one "limit" for four different violations: a chunk of the wrong
         // TYPE is a wire-adaptation defect (the guest's `option<list<u8>>` reaching this worker as jco's

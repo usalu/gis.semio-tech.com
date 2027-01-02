@@ -1,5 +1,5 @@
 /** @generated semio actor jco component bridge */
-const U64=0xffffffffffffffffn;const currencies=[["maximumItems","copiedItems"],["maximumCopyBytes","copiedBytes"],["maximumCapacityBytes","retainedCapacityBytes"],["maximumReleaseBytes","releasedBytes"]];const ORIGINAL_SELF_ISSUED_GRANT={"maximumItems":1048576,"maximumCopyBytes":67108864,"maximumCapacityBytes":67108864,"maximumReleaseBytes":67108864,"maximumDepth":64};const ORIGINAL_TURN_LOAN_FUEL=1000000;const ORIGINAL_JOB_WORK_FUEL=16777216;const ORIGINAL_JOB_OUTPUT_PAGE_BYTES=16384;const ORIGINAL_JOB_CONTROL_WALL_US=30000000n;const ORIGINAL_JOB_PENDING_PAGES=1024;const ORIGINAL_STOCK_LOW_WATER_NUMERATOR=7;const ORIGINAL_STOCK_LOW_WATER_DENOMINATOR=8;const ORIGINAL_STOCK_FLOOR=16;const ORIGINAL_STOCK_DEFERRAL=1024;const ORIGINAL_STOCK_RESERVE=32;const ORIGINAL_STOCK_STARVATION=8;const ORIGINAL_SELF_ISSUED_ELAPSED_US=4503599627370496n;function amount(value) {
+const U64=0xffffffffffffffffn;const currencies=[["maximumItems","copiedItems"],["maximumCopyBytes","copiedBytes"],["maximumCapacityBytes","retainedCapacityBytes"],["maximumReleaseBytes","releasedBytes"]];const ORIGINAL_SELF_ISSUED_GRANT={"maximumItems":1048576,"maximumCopyBytes":67108864,"maximumCapacityBytes":67108864,"maximumReleaseBytes":67108864,"maximumDepth":4096};const ORIGINAL_TURN_LOAN_FUEL=1000000;const ORIGINAL_JOB_WORK_FUEL=16777216;const ORIGINAL_JOB_OUTPUT_PAGE_BYTES=16384;const ORIGINAL_JOB_CONTROL_WALL_US=30000000n;const ORIGINAL_JOB_PENDING_PAGES=1024;const ORIGINAL_STOCK_LOW_WATER_NUMERATOR=7;const ORIGINAL_STOCK_LOW_WATER_DENOMINATOR=8;const ORIGINAL_STOCK_FLOOR=16;const ORIGINAL_STOCK_DEFERRAL=1024;const ORIGINAL_STOCK_RESERVE=32;const ORIGINAL_STOCK_STARVATION=8;const ORIGINAL_SELF_ISSUED_ELAPSED_US=4503599627370496n;function amount(value) {
   if (!Number.isSafeInteger(value) || value < 0)
     throw Error("original-turn.invalid-amount");
   return value;
@@ -621,7 +621,7 @@ class OriginalStockSuccession {
   }
   async advance() {
     const source = this.#source;
-    if (!(source.lowWater || this.starved) || source.cancelled || source.outstanding || this.#held.size > 0 || this.#jobs.size > 0)
+    if (!(source.lowWater || this.starved) || source.cancelled || source.outstanding || this.#held.size > 0)
       return;
     if (this.#wait > 0) {
       this.#wait -= 1;
@@ -883,7 +883,7 @@ const {admitActorCodecRequestV1,admitActorCodecAnswerV1,actorCodecAnswer:codecAn
   }
   return { admitActorCodecRequestV1, admitActorCodecAnswerV1, actorCodecAnswer };
 })();
-const HOST_CHANNEL = 28;
+const HOST_CHANNEL = 29;
 const admitGuestChannelVersion = function admitGuestChannelVersion(guest, host) {
   if (guest === host)
     return null;
@@ -1243,6 +1243,7 @@ export async function createActorApi(actorId, activationGeneration, acquireOrigi
     startJob: async (job, kind, input) => fundedJob(undefined, async (funds) => { jobsStarted = true; await funds.start({ reactor, jobs }, job, kind, input); succession.started(job); }),
     stepJob: async (job, budget, control = {}) => fundedJob(budget, async (funds) => { const step = await funds.step(jobs, job, { ...control, held: heldOutput }); if (step.status !== "running") succession.settled(job); return step; }),
     cancelJob: async (job) => fundedJob(undefined, async (funds) => { const cancelled = await funds.cancel(jobs, job, { held: heldOutput }); succession.settled(job); return cancelled; }, true),
+    retireSegmentedDownload: (instanceId, operationId) => jobs.retireSegmentedDownload(instanceId, operationId),
     takeSegmentedDownloadChunk: async (instanceId, operationId) => optionValue(await jobs.takeSegmentedDownloadChunk(instanceId, operationId)),
     checkpoint: () => unreceipted(undefined, (budget) => checkpoint.checkpoint(budget)),
     restore: (state) => unreceipted({ operation: "restore", state }, (budget) => checkpoint.restore(budget)),

@@ -4025,7 +4025,7 @@
                 },
                 {
                   "claims": [],
-                  "descriptorSha256": "dc6fd56326663d7a068c96081cb8c5f35fdb8b33849f0de3e0e16f434197e769",
+                  "descriptorSha256": "946ea4b2d93e4fc961ed0fcb18a8c73a174aea0d1d122363899d0528892c910c",
                   "executable": true,
                   "identity": "s.stdio.gltf.standard.2-0.codec.native-document.v1",
                   "kind": "codec",
@@ -12630,7 +12630,7 @@
   "descriptorVersion": 1,
   "execution": "isolated",
   "executionProtocol": {
-    "appChannelVersion": 28
+    "appChannelVersion": 29
   },
   "manifest": {
     "apps": [
@@ -17210,6 +17210,96 @@
                   "en": "Tells the program that a window lost focus, lost the pointer capture of a gesture or is about to close, so an open gesture there ends without a trace."
                 }
               },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "file",
+            "id": "beginFileImportStaging",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Dateiimport beginnen",
+                "en": "Begin File Import Staging"
+              },
+              "reuse": {
+                "de": "Dateiimport beginnen",
+                "en": "Begin File Import Staging"
+              }
+            },
+            "semantics": {
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "square",
+            "id": "cancelFileImportStaging",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Dateiimport abbrechen",
+                "en": "Cancel File Import Staging"
+              },
+              "reuse": {
+                "de": "Dateiimport abbrechen",
+                "en": "Cancel File Import Staging"
+              }
+            },
+            "semantics": {
               "effects": {
                 "destructive": false,
                 "external": false,
@@ -24157,6 +24247,96 @@
                 ]
               }
             }
+          },
+          {
+            "args": [],
+            "iconId": "file",
+            "id": "beginFileImportStaging",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Dateiimport beginnen",
+                "en": "Begin File Import Staging"
+              },
+              "reuse": {
+                "de": "Dateiimport beginnen",
+                "en": "Begin File Import Staging"
+              }
+            },
+            "semantics": {
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "square",
+            "id": "cancelFileImportStaging",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Dateiimport abbrechen",
+                "en": "Cancel File Import Staging"
+              },
+              "reuse": {
+                "de": "Dateiimport abbrechen",
+                "en": "Cancel File Import Staging"
+              }
+            },
+            "semantics": {
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
           }
         ],
         "artifactKinds": [],
@@ -28836,6 +29016,96 @@
                   "en": "Tells the program that a window lost focus, lost the pointer capture of a gesture or is about to close, so an open gesture there ends without a trace."
                 }
               },
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "file",
+            "id": "beginFileImportStaging",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Dateiimport beginnen",
+                "en": "Begin File Import Staging"
+              },
+              "reuse": {
+                "de": "Dateiimport beginnen",
+                "en": "Begin File Import Staging"
+              }
+            },
+            "semantics": {
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "square",
+            "id": "cancelFileImportStaging",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Dateiimport abbrechen",
+                "en": "Cancel File Import Staging"
+              },
+              "reuse": {
+                "de": "Dateiimport abbrechen",
+                "en": "Cancel File Import Staging"
+              }
+            },
+            "semantics": {
               "effects": {
                 "destructive": false,
                 "external": false,
@@ -35345,6 +35615,96 @@
                 ]
               }
             }
+          },
+          {
+            "args": [],
+            "iconId": "file",
+            "id": "beginFileImportStaging",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Dateiimport beginnen",
+                "en": "Begin File Import Staging"
+              },
+              "reuse": {
+                "de": "Dateiimport beginnen",
+                "en": "Begin File Import Staging"
+              }
+            },
+            "semantics": {
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
+          },
+          {
+            "args": [],
+            "iconId": "square",
+            "id": "cancelFileImportStaging",
+            "inPalette": false,
+            "kind": "view",
+            "label": {
+              "native": {
+                "de": "Dateiimport abbrechen",
+                "en": "Cancel File Import Staging"
+              },
+              "reuse": {
+                "de": "Dateiimport abbrechen",
+                "en": "Cancel File Import Staging"
+              }
+            },
+            "semantics": {
+              "effects": {
+                "destructive": false,
+                "external": false,
+                "reads": [
+                  "config:{self}"
+                ],
+                "reversible": false
+              },
+              "execution": {
+                "cancellable": false,
+                "class": "interactive",
+                "expectedRevision": false,
+                "idempotency": "none",
+                "interactiveJob": "migrated",
+                "preview": "none",
+                "undo": {
+                  "kind": "none"
+                }
+              },
+              "policy": {
+                "approval": "never",
+                "scopes": [
+                  "artifacts.read",
+                  "shell.observe"
+                ]
+              }
+            }
           }
         ],
         "artifactKinds": [],
@@ -39909,7 +40269,7 @@
                 },
                 {
                   "claims": [],
-                  "descriptorSha256": "dc6fd56326663d7a068c96081cb8c5f35fdb8b33849f0de3e0e16f434197e769",
+                  "descriptorSha256": "946ea4b2d93e4fc961ed0fcb18a8c73a174aea0d1d122363899d0528892c910c",
                   "executable": true,
                   "identity": "s.stdio.gltf.standard.2-0.codec.native-document.v1",
                   "kind": "codec",
